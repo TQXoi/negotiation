@@ -1,0 +1,19 @@
+{
+ "q05_by_ordinal": [
+  0.3101,
+  0.3996,
+  0.4285,
+  0.4983,
+  0.6534,
+  0.6585
+ ],
+ "n_by_ordinal": [
+  5540,
+  5425,
+  4034,
+  2133,
+  1221,
+  360
+ ],
+ "fitted_on": "Simple_Env logs + fit-pool on-policy runs, items outside first-128 (paper's 802 training items)"
+}

@@ -1,3 +1,7 @@
+> **2026-12-03 当前代码提取版：请从 [active_code/](active_code/README.md) 开始。**
+> 包含各环境当前入口、baseline、SimpleEnv Z3/F3/L3、必要小产物和中文修改指南。
+> 原根目录保留为前次发布；这次新增的可独立阅读/运行源码根目录是 `active_code/`。
+
 # Negotiation Final：Belief-Usable Planning for Language Negotiation
 
 这是当前研究的**唯一后续开发目录**。旧代码、历史报告和完整原始实验记录保存在同级的 `../negotiation_past/`；模型权重、conda/venv 和仍需调用的上游 AgenticPay 代码没有搬动。`/work5/qixint/negotiation` 是指向本目录的兼容软链接。

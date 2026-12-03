@@ -1,0 +1,56 @@
+{
+ "s": 0.02,
+ "rho": 0.4302869811553147,
+ "controller": {
+  "k_open": 0.5246852239184565,
+  "open_lo": 0.2,
+  "open_hi": 0.6,
+  "open_default": 0.37,
+  "beta": 1.5321109064323366,
+  "delta": 0.019483937988198956,
+  "w_a": 0.08117049636672051,
+  "w_l": 1.0,
+  "w_h": 1.9932790646255103,
+  "h_ref": 0.026930396744178103,
+  "stop_q": 0.7147670629837357,
+  "last_q": 0.507859274309796,
+  "last_cap": 0.97,
+  "concede_step": 0.02,
+  "use_language": true,
+  "language_mode": "change",
+  "hazard_mode": "excess",
+  "walk_cap_tol": 0.06935970467875822,
+  "min_step": 0.01,
+  "accept_early_from": 3,
+  "accept_horizon": 1,
+  "accept_q": 0.5552969111072094
+ },
+ "meta": {
+  "F1": "checkpoints/bpg/concession_F_20261124",
+  "walk_v3": "checkpoints/bpg/walk_v3_20261125/walk_hazard_v3.json",
+  "F3_best": {
+   "k_open": 0.5247,
+   "beta": 1.5321,
+   "delta": 0.0195,
+   "w_a": 0.0812,
+   "w_h": 1.9933,
+   "stop_q": 0.7148,
+   "last_q": 0.5079,
+   "walk_cap_tol": 0.0694,
+   "h_ref": 0.0269,
+   "accept_horizon": 1.0,
+   "accept_q": 0.5553
+  },
+  "simulated_mean_saving": {
+   "OG": 0.1535,
+   "Z": 0.1471,
+   "Z2": 0.1489,
+   "Z3": 0.1529,
+   "Z3_no_early_accept": 0.1492,
+   "F": 0.152,
+   "F2": 0.1573,
+   "F3_before_search": 0.1603,
+   "F3": 0.1613
+  }
+ }
+}

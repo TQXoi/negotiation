@@ -1,0 +1,30 @@
+{
+  "schema_version": "scenario_cost_prior_v1",
+  "variant": "price_only_random128",
+  "fitted_on": "amazonhistoryprice 930 minus a random 128-item holdout",
+  "n": 755,
+  "features": [
+    "1",
+    "log(reference_price)",
+    "log(reference_price)^2"
+  ],
+  "use_quadratic": true,
+  "categories": [],
+  "beta": [
+    0.14218041667977688,
+    0.12721673937787764,
+    -0.006504416570518132
+  ],
+  "recalibration": {
+    "slope": 1.0,
+    "intercept": 0.0
+  },
+  "residual_sd_cv": 0.19328677979748313,
+  "cv_mae": 0.15814039893684562,
+  "cv_r2": 0.1309325985738662,
+  "constant_mae": 0.17111225067968297,
+  "clip": [
+    0.1,
+    1.05
+  ]
+}

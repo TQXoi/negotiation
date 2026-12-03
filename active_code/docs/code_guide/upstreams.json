@@ -1,0 +1,51 @@
+[
+  {
+    "name": "agenticpay",
+    "url": "https://github.com/SafeRL-Lab/AgenticPay.git",
+    "commit": "1a347cfae215649ae1eefe128787f7ac8bcb3863",
+    "destination": "external_upstreams/AgenticPay",
+    "license": "MIT"
+  },
+  {
+    "name": "marketplace",
+    "url": "https://github.com/microsoft/multi-agent-marketplace.git",
+    "commit": "9a651c7632685e4aeb2956dfe315df0cec6e8a92",
+    "destination": "external_upstreams/magentic-marketplace",
+    "license": "MIT"
+  },
+  {
+    "name": "agora",
+    "url": "https://github.com/ericoh929/Agorabench.git",
+    "commit": "fe5c64097cd341efaaa7105dfffcbc0b45d18833",
+    "destination": "external_upstreams/Agorabench",
+    "license": "No license file; reference/checkout only, not redistributed"
+  },
+  {
+    "name": "anl-agents",
+    "url": "https://github.com/autoneg/anl-agents.git",
+    "commit": "37e581d7d335abdd5b5449c19cac50864d18187d",
+    "destination": "external_upstreams/ANL/official/anl-agents",
+    "license": "See upstream; fetched separately"
+  },
+  {
+    "name": "anl-2025-platform",
+    "url": "https://github.com/autoneg/anl2025.git",
+    "commit": "2a4bc1f283f9231d8b2d560620b8bfbde52c93aa",
+    "destination": "external_upstreams/ANL/official/anl-2025-platform",
+    "license": "See upstream; fetched separately"
+  },
+  {
+    "name": "anl-platform-current",
+    "url": "https://github.com/autoneg/anl.git",
+    "commit": "c328991481ce4e00ce2202e21b61b85f83cba16b",
+    "destination": "external_upstreams/ANL/official/anl-platform-current",
+    "license": "See upstream; fetched separately"
+  },
+  {
+    "name": "negmas",
+    "url": "https://github.com/yasserfarouk/negmas.git",
+    "commit": "7d38bbc056b2eb50717d3166c7347a7886bd1ebf",
+    "destination": "external_upstreams/ANL/official/negmas",
+    "license": "See upstream; fetched separately"
+  }
+]

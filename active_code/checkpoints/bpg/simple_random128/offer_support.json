@@ -1,0 +1,19 @@
+{
+ "q05_by_ordinal": [
+  0.3101,
+  0.3998,
+  0.4452,
+  0.527,
+  0.6582,
+  0.724
+ ],
+ "n_by_ordinal": [
+  7522,
+  7363,
+  5842,
+  3600,
+  2035,
+  571
+ ],
+ "fitted_on": "Simple_Env logs, items outside the random-128 split"
+}

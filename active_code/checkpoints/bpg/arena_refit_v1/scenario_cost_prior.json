@@ -1,0 +1,35 @@
+{
+  "schema_version": "scenario_cost_prior_v1",
+  "variant": "price_only_v2",
+  "fitted_on": "amazonhistoryprice 802-item train pool (930 minus the first-128 holdout)",
+  "n": 760,
+  "features": [
+    "1",
+    "log(reference_price)",
+    "log(reference_price)^2"
+  ],
+  "use_quadratic": true,
+  "categories": [],
+  "beta": [
+    0.23994395587910855,
+    0.0901145310879549,
+    -0.003010763222659571
+  ],
+  "recalibration": {
+    "slope": 1.0,
+    "intercept": 0.0,
+    "note": "none; the linear form is already unbiased out of sample (+0.005 on the category-blocked first-128)"
+  },
+  "residual_sd_cv": 0.19408659625459884,
+  "cv_mae": 0.15944822019047783,
+  "cv_r2": 0.11641751962360036,
+  "constant_mae": 0.17044751816205514,
+  "holdout_first128_mae": 0.17013330117590839,
+  "holdout_first128_residual_sd": 0.20355445422413712,
+  "holdout_first128_corr": 0.36853508737035146,
+  "why_no_category_features": "The dataset is ordered by category, so the paper-style first-128 holdout contains four categories with zero items in the 802 fit pool (books, beauty, baby-products, automotive; 43 of 128 items). A category dummy is 0 for an unseen category, so the fit falls back on the reference level and is biased by +0.079 with out-of-sample MAE 0.1891 -- worse than the 0.1834 constant baseline. Price-only gives 0.1711 with bias +0.005. On a random, category-overlapping split the categories do help (0.1592 against 0.1697), so the feature is informative but not transferable across a category-blocked split.",
+  "clip": [
+    0.1,
+    1.05
+  ]
+}

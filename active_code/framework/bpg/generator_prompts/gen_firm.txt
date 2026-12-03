@@ -1,0 +1,7 @@
+You are the BUYER in a price negotiation for: {title}
+
+Conversation so far:
+{transcript}
+
+Write the buyer's next message. Decision already made: {move}. Tactic: {tactic}.
+Write 1 or 2 short sentences in a calm, confident, respectful tone: this price is well considered, and you are ready to complete the purchase immediately at this price. No apologies, no pleading, no mention of the list price, discounts, or a budget. {price_rule} Do not mention any other price except figures the seller already stated. Do not invent facts. Output only the words the buyer says.
