@@ -1,7 +1,7 @@
 {
   "campaign_seed": 20261204,
   "concurrency": 2,
-  "description": "Code review pending. Explicit stage and commit-bound review required; no automatic progression.",
+  "description": "User authorized eleven-arm evaluation. Frozen source, P0 evidence and explicit stage decisions retained.",
   "dev_fold": 0,
   "dev_fold_mod": 10,
   "legacy_pool": "Simple_Env/research_splits/amazonhistoryprice_test128_first_budget0.8.jsonl",
@@ -72,7 +72,7 @@
     "seller",
     "buyer30"
   ],
-  "stage_rule": "P0 narrator and planner gates; then Dev16 regression and Dev62 prospective selection.",
+  "stage_rule": "Complete P0 diagnostics, then baseline-first Dev16/Dev62. Predictive significance is diagnostic, not an exclusion criterion.",
   "stages": {
     "narrator": {
       "items": 16,
@@ -104,6 +104,7 @@
         "b_repaired_h6",
         "b_repaired_frozen",
         "b_hybrid_monotone",
+        "b_belief_proposal",
         "b_llm_arbitrator",
         "ab_residual"
       ],
@@ -121,6 +122,7 @@
         "b_repaired_h6",
         "b_repaired_frozen",
         "b_hybrid_monotone",
+        "b_belief_proposal",
         "b_llm_arbitrator",
         "ab_residual"
       ],

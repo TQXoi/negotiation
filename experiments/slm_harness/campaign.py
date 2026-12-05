@@ -85,7 +85,9 @@ def plan(config,stage=None):
                             for mode in (NARRATOR_MODES if name=='narrator' else [config.get('narrator_mode')]):
                                 j=dict(stage=name,item=str(row['item_id']),persona=persona,rollout=rollout,arm=arm,model=model,narrator_mode=mode)
                                 j['job_id']=digest(j)[:20];all_jobs.append(j)
-    all_jobs.sort(key=lambda j:(j['rollout'],j['stage'],j['item'],j['persona'],j['arm'],str(j['narrator_mode']),j['model']))
+    # Complete Direct then OG before the harness arms within each rollout.
+    order={name:i for i,name in enumerate([*ARMS,*P0_ARMS])}
+    all_jobs.sort(key=lambda j:(j['rollout'],j['stage'],order[j['arm']],j['item'],j['persona'],str(j['narrator_mode']),j['model']))
     namespace=digest(dict(git_commit=revision,protocol=config['protocol'],narrator=config.get('narrator_mode'),counter_option=config.get('counter_option')))
     return dict(schema=2,protocol=config['protocol'],git_commit=revision,cache_namespace=namespace,
                 config=config,stages=names,splits=splits,jobs=all_jobs,source_hashes=source_hashes(),
@@ -108,8 +110,10 @@ def validate_p0_evidence(evidence,revision,mode,personas=None):
     probe=json.loads(Path(evidence['probes']).read_text())
     if personas is not None and (probe.get('personas')!=personas or probe.get('narrator_mode')!=mode):
         raise ValueError('Probe persona/narrator mismatch')
-    if probe.get('git_commit')!=revision or not probe.get('complete') or not probe.get('gate_pass'):
-        raise ValueError('Counterfactual probe improvement gate has not passed')
+    if probe.get('git_commit')!=revision or not probe.get('complete'):
+        raise ValueError('Counterfactual probe evidence is incomplete')
+    # The user requested completing all variants before selecting architectures.
+    # Predictive improvement (gate_pass) remains reported, not a filter on testing B.
 
 
 def apply_review(config,path,stage):

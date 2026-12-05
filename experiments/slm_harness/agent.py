@@ -1,4 +1,4 @@
-"""Ten public-only study arms; price decisions are independent of narration.
+"""Eleven public-only study arms; price decisions are independent of narration.
 
 Archived methods live in Git tag archive/dev16-rlvr-20261204, not duplicate files.
 """
@@ -11,6 +11,7 @@ from .core import Action,ResponseBelief,json_object,merge_proposals,structured_c
 class Arm:
     policy: str = 'search'
     candidates: str = 'structured'
+    proposal_belief: bool = False
     online: bool = True
     depth: int = 6
     counter_option: bool = False  # To be locked after the approved P0 factorial test.
@@ -29,6 +30,7 @@ ARMS={
     'b_repaired_h6':BASE,
     'b_repaired_frozen':replace(BASE,online=False),
     'b_hybrid_monotone':replace(BASE,candidates='hybrid'),
+    'b_belief_proposal':replace(BASE,candidates='hybrid',proposal_belief=True),
     'b_llm_arbitrator':replace(BASE,chooser='llm'),
     'ab_residual':replace(BASE,policy='residual'),
 }
@@ -70,11 +72,20 @@ class HarnessBuyer:
     def bank(self,s):
         a=self.arm
         if a.candidates=='structured':return structured_candidates(s,a.k,a.min_step),{}
+        payload=dict(state=s.prompt_view(),k=2)
+        if a.proposal_belief:
+            references=[x for x in structured_candidates(s,a.k,a.min_step) if x.kind=='offer']
+            payload['belief']=dict(summary=self.belief.proposal_summary(s),
+                reference_offers=[dict(**x.public(),**self.belief.predict(x,s)) for x in references],
+                caveat='Uncertain action/price-only estimates, not seller private facts. Propose diverse complements; final selection is separate.')
+        rows=[];error=None
         try:
-            rows=json_object(self.client.ask('propose',dict(state=s.prompt_view(),k=2),temperature=.7,max_tokens=4000))['offers']
+            rows=json_object(self.client.ask('propose',payload,temperature=.7,max_tokens=4000))['offers']
             if not isinstance(rows,list):raise ValueError('offers must be list')
-        except (ValueError,KeyError,TypeError):rows=[]
-        return merge_proposals(s,rows,'hybrid',a.k,a.min_step)
+        except (ValueError,KeyError,TypeError) as exc:rows=[];error=str(exc)
+        bank,trace=merge_proposals(s,rows,'hybrid',a.k,a.min_step)
+        trace.update(proposal_belief=payload.get('belief'),proposed_offers=rows,proposal_parse_error=error)
+        return bank,trace
 
     def table(self,s,bank):
         return [dict(id=i,**a.public(),**self.belief.predict(a,s),

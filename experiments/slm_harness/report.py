@@ -10,7 +10,8 @@ from .metrics import paired_interval
 from .monitor import metrics
 
 PAIRS=[('a_base','og'),('a_cap','a_base'),('a_feedback','a_cap'),
-       ('b_repaired_h6','b_repaired_frozen'),('b_hybrid_monotone','b_repaired_h6'),('b_llm_arbitrator','b_repaired_h6')]
+       ('b_repaired_h6','b_repaired_frozen'),('b_hybrid_monotone','b_repaired_h6'),
+       ('b_belief_proposal','b_hybrid_monotone'),('b_llm_arbitrator','b_repaired_h6')]
 
 
 def aggregate(records):

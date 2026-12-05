@@ -29,7 +29,7 @@ def audit():
     from experiments.slm_harness.campaign import plan
     config=json.loads((ROOT/'experiments/slm_harness/configs/dev78.json').read_text());m,_=plan(config)
     stage_counts={stage:sum(j['stage']==stage for j in m['jobs']) for stage in m['stages']}
-    assert stage_counts==dict(narrator=288,planner=288,dev16=1920,dev62=7440)
+    assert stage_counts==dict(narrator=288,planner=288,dev16=2112,dev62=8184)
     return dict(archive_manifest_sha256=EXPECTED,archive_source_files_verified=len(manifest['source_hashes']),
         archived_episodes_verified=len(old['episode_hashes']),changed_archived_episodes=changed,
         forbidden_tracked_files=forbidden,tracked_files_over_1MB=large,stage_job_counts=stage_counts,

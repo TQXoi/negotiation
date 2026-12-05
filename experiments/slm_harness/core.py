@@ -225,3 +225,12 @@ class ResponseBelief:
         return dict(observations=self.observations,rho=self.rho,alpha=self.alpha,beta=self.beta,
                     entropy=float(-np.sum(self.weights*np.log(np.maximum(self.weights,1e-15)))),
                     aspiration_end=float(self.weights@self.grid[:,1]),patience_multiplier=float(self.weights@self.grid[:,3]))
+
+    def proposal_summary(self,s):
+        """Read-only posterior summaries in dollars; no language extraction or private labels."""
+        def quantiles(values):
+            order=np.argsort(values);cdf=np.cumsum(self.weights[order])
+            return {name:float(values[order[min(int(np.searchsorted(cdf,q)),len(order)-1)]]*s.budget)
+                    for name,q in [('q10',.1),('q50',.5),('q90',.9)]}
+        return dict(**self.summary(),current_acceptance_threshold=quantiles(self.aspiration(s.round,s.horizon)),
+                    final_acceptance_threshold=quantiles(self.grid[:,1]),units='price in dollars; thresholds are model hypotheses')

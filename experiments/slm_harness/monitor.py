@@ -108,11 +108,42 @@ def snapshot(out):
     return data,text
 
 
+def snapshot_campaign(out):
+    """Combine stage snapshots for the existing dashboard, preserving their denominators."""
+    out=Path(out);status=json.loads((out/'pipeline_status.json').read_text())
+    manifest=json.loads((out/'pipeline_manifest.json').read_text());config=manifest['config']
+    summaries=[];paired=[];requests=defaultdict(int);reports=[];gpus=[];services={}
+    for name,spec in config['stages'].items():
+        if (out/name/'manifest.json').exists():
+            data,report=snapshot(out/name);summaries.extend(data['results']);paired.extend(data['paired_results']);reports.append(report)
+            gpus=data['gpus'];services=data['services']
+            for key,value in data['requests'].items():requests[key]+=value
+            if name==status['stage']:status['active_jobs']=data['status'].get('active_jobs',[])
+        else:
+            for model in ('buyer','buyer30'):
+                for persona in config['personas']:
+                    for arm in spec['arms']:
+                        for mode in ('natural_t10','firm_t03','minimal') if name=='narrator' else (None,):
+                            summaries.append(dict(stage=name,model=model,persona=persona,
+                                arm=arm+('@'+mode if mode else ''),expected=spec['items']*spec['rollouts'],**metrics([])))
+    if not gpus:
+        try:gpus=gpu_inventory()
+        except Exception as exc:gpus=[dict(error=str(exc))]
+    if (out/'services/servers.json').exists():services=json.loads((out/'services/servers.json').read_text())
+    stamp=datetime.now(ZoneInfo('Asia/Shanghai'));data=dict(time=stamp.isoformat(timespec='seconds'),status=status,
+        gpus=gpus,services=services,requests=dict(requests),results=summaries,paired_results=paired)
+    text='# 十一个方案实验进度\n\n'+data['time']+'\n\n状态：'+status['state']+' / '+status['stage']+'\n\n'+'\n\n'.join(reports)
+    atomic_json(out/'monitor/latest.json',data);(out/'monitor/latest.md').write_text(text)
+    hourly=out/'monitor'/('report_'+stamp.strftime('%Y%m%d_%H')+'.md')
+    if not hourly.exists() or status['state'] in ('complete','stopped','failed'):hourly.write_text(text)
+    return data,text
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--out',required=True);p.add_argument('--watch',action='store_true');a=p.parse_args()
     out=Path(a.out);next_report=0
     while True:
-        data,text=snapshot(out);terminal=data['status'].get('state') in ('complete','stopped','failed','process_missing')
+        data,text=(snapshot_campaign(out) if (out/'pipeline_status.json').exists() else snapshot(out));terminal=data['status'].get('state') in ('complete','stopped','failed','process_missing')
         if time.monotonic()>=next_report or terminal:
             name=datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y%m%d_%H%M%S')
             (out/'monitor'/f'report_{name}.md').write_text(text)

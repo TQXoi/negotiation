@@ -30,7 +30,7 @@ def test_all_arms_public_actions(name):
     c=Client();b=FormalHarness(name,c,'minimal',True)
     for s in [state(),state(3,[110,90],[30,40]),state(6,[95,95,95,95,95],[30,42,55,67,80])]:
         a,t,tr=b.decide(s);assert a.valid(s);assert t==minimal_talk(a)
-    allowed={'propose'} if name=='b_hybrid_monotone' else {'choose'} if name=='b_llm_arbitrator' else set()
+    allowed={'propose'} if name in ('b_hybrid_monotone','b_belief_proposal') else {'choose'} if name=='b_llm_arbitrator' else set()
     assert {x[0] for x in c.calls}<=allowed
 
 
@@ -42,6 +42,33 @@ def test_online_frozen_only_one_factor():
     s=state(5,[None]*4,[30,40,50,60]);b.decide(s);f.decide(s)
     assert b.belief.rho<=.22 and f.belief.rho==.5
     b.decide(state());assert b.belief.rho==.5 and b.belief.observations==0
+
+
+def test_belief_proposal_is_only_extra_information():
+    left=asdict(ARMS['b_hybrid_monotone']);right=asdict(ARMS['b_belief_proposal'])
+    assert {k for k in left if left[k]!=right[k]}=={'proposal_belief'}
+    class Recording(Client):
+        def ask(self,task,data,**kwargs):
+            self.calls.append((task,data,kwargs))
+            return '{"offers":[{"price":63},{"price":77}]}'
+    s=state(3,[110,90],[30,40]);clients=[];buyers=[];traces=[]
+    for name in ('b_hybrid_monotone','b_belief_proposal'):
+        c=Recording();b=FormalHarness(name,c,'minimal',True)
+        action,_,trace=b.decide(s);clients.append(c);buyers.append(b);traces.append(trace)
+    first,second=[c.calls[0] for c in clients]
+    assert len(clients[0].calls)==len(clients[1].calls)==1
+    assert first[0]==second[0]=='propose' and first[2]==second[2]==dict(temperature=.7,max_tokens=4000)
+    assert first[1]=={k:v for k,v in second[1].items() if k!='belief'}
+    info=second[1]['belief'];assert info['summary']['observations']==2
+    assert len(info['reference_offers'])==6
+    assert info['summary']['current_acceptance_threshold']['q10']<=info['summary']['current_acceptance_threshold']['q90']
+    assert 'seller_cost' not in json.dumps(info)
+    # Equal proposed prices must yield exactly equal candidate scores and choice.
+    assert traces[0]['candidates']==traces[1]['candidates'] and traces[0]['chosen_id']==traces[1]['chosen_id']
+    np.testing.assert_array_equal(buyers[0].belief.weights,buyers[1].belief.weights)
+    assert traces[0]['proposal_belief'] is None and traces[1]['proposal_belief']==info
+    before=buyers[1].belief.weights.copy();buyers[1].belief.proposal_summary(s)
+    np.testing.assert_array_equal(before,buyers[1].belief.weights)
 
 
 def test_cap_feedback_and_independent_accept():
@@ -80,14 +107,16 @@ def test_residual_threshold_and_first_round():
 
 def test_dev_splits_and_rollout_ids():
     config=json.loads(CONFIG.read_text());m,_=plan(config)
-    assert len(ARMS)==10
+    assert len(ARMS)==11
     assert {j['persona'] for j in m['jobs']}=={'neutral','begging','insulting'}
-    assert len([j for j in m['jobs'] if j['stage'] in ('dev16','dev62')])==9360
+    assert len([j for j in m['jobs'] if j['stage'] in ('dev16','dev62')])==10296
     sets={k:set(v['selected_ids']) for k,v in m['splits'].items()}
     assert len(sets['dev62'])==62 and len(sets['dev16'])==16 and not sets['dev62']&sets['dev16']
     old=json.loads(Path('runs/slm_harness/rlvr_20261204/manifest.json').read_text())
     assert sets['dev16']==set(old['splits']['ab_dev16']['selected_ids'])
     assert len({j['job_id'] for j in m['jobs']})==len(m['jobs'])
+    first_rollout=[j['arm'] for j in m['jobs'] if j['stage']=='dev16' and j['rollout']==0 and j['model']=='buyer']
+    assert first_rollout[:48]==['direct']*48 and first_rollout[48:96]==['og']*48
     config['stages']['dev62']['pool']='legacy'
     with pytest.raises(ValueError,match='First-128'):plan(config,'dev62')
 

@@ -150,7 +150,7 @@ def diagnostic_gate(plan,records):
     per_persona={p:p in details and all(ci[1]<0 for ci in details[p]['ci95']) for p in personas}
     passed=bool(per_persona) and len(records)==plan['seller_calls'] and all(per_persona.values())
     return dict(gate_pass=passed,persona_gate_pass=per_persona,paired_item_intervals=details,
-        gate_rule='Each configured persona: upper paired 95% bounds <0 for Brier AND immediate-regret deltas. Counter/reject frequencies reported without assumed ordering. No fitting; failed gates block expansion.')
+        gate_rule='Each configured persona: upper paired 95% bounds <0 for Brier AND immediate-regret deltas. Counter/reject frequencies reported without assumed ordering. No fitting; significance is diagnostic and does not exclude main variants.')
 
 
 def run(config_path,archive,out,review):
