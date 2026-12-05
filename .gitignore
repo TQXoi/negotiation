@@ -124,3 +124,8 @@ client_metrics_*.json
 **/pdf_extracted_text.txt
 **/analysis.json
 **/response_events.jsonl
+/local_artifacts/
+Simple_Env/research_splits/amazonhistoryprice_all930_budget0.8.jsonl
+Simple_Env/research_splits/amazonhistoryprice_train802_first128complement_budget0.8.jsonl
+CaSiNo_Env/data/casino/casino.json
+CaSiNo_Env/data/casino/casino_train.json
