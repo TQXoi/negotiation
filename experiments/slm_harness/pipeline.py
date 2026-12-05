@@ -123,8 +123,13 @@ def execute(config_path,out,gpus,dashboard_port):
                     stage(name,rollout)
                     write_report(out,out/'report',pdf=False)
                 stage_records(out,name,revision)
-            try:write_report(out,out/'report',pdf=True)
-            except ImportError as exc:atomic_json(out/'report/pdf_pending.json',dict(reason=str(exc)))
+            # PDF-only dependencies may contain a different NumPy: isolate them
+            # from the experiment process and all pinned model runtimes.
+            pdfenv=dict(os.environ,PYTHONPATH='/tmp/bpg_pdf_deps_20261203:'+str(Path.cwd()))
+            result=subprocess.run([sys.executable,'-m','experiments.slm_harness.report','--out',str(out),
+                '--report-dir',str(out/'report'),'--pdf'],env=pdfenv,capture_output=True,text=True)
+            if result.returncode:
+                atomic_json(out/'report/pdf_pending.json',dict(reason=result.stderr[-4000:],returncode=result.returncode))
             status('complete','dev62',reason='All eleven variants complete; architecture and language-belief decisions deferred to trajectory review.')
         except BaseException as exc:
             status('stopped' if (out/'STOP').exists() else 'failed',

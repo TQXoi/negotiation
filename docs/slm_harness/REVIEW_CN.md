@@ -125,7 +125,7 @@ Dev16 沿用原 16 件；Dev62 是同一固定 78 件开发池中其余 62 件�
 
 ## 7. 本次离线验收记录
 
-- `python -m pytest -q experiments/slm_harness/tests`：**82 passed**，包括十一臂真实环境适配器的固定回包联调（不连接模型），以及 Direct 提示词/隐藏成本隔离回归。
+- `python -m pytest -q experiments/slm_harness/tests`：**83 passed**，包括十一臂真实环境适配器的固定回包联调（不连接模型），以及 Direct 提示词/隐藏成本隔离回归。
 - 历史 Narrator SQLite 重放：3,237 条独立请求，零新模型调用，解析门槛通过；动作锁回退仍如上单列。
 - 冻结状态计划：48 状态，6/5/5 轮次分层 × 三种性格；当前新轨迹尚不存在，未选点、未采样新卖方。旧 32 状态仍可只读用于离线回归测试，不作为本轮执行来源。
 - [integrity_audit.json](integrity_audit.json)：归档标签 75 个源码哈希匹配；历史 1,296 条 episode 的 SHA256 与此前报告完全一致；manifest 未变；新实验目录不存在。
@@ -142,3 +142,5 @@ Dev16 沿用原 16 件；Dev62 是同一固定 78 件开发池中其余 62 件�
 新增首要配对对照：`b_belief_proposal - b_hybrid_monotone`。提议阶段增加的信息不更新 belief；posterior 仍只读公开动作与价格。两臂共享同一提议提示模板，区别仅是新臂有 belief 数据字段；实际输入 token 增加单列成本。轨迹记录 proposal_belief、原始 proposed_offers、解析失败、投影/补齐次数、最终候选响应概率/EV、chosen_id、锁定动作与卖方后续回应。完整原始模型请求/回复保存在本阶段 SQLite。
 
 后台每分钟更新全阶段观测，每小时保存汇报与前端快照。新前端端口为 18746（仅本机监听），不会覆盖旧 18745 实验页面。STOP 文件、版本变动、服务异常或完整性错误停止后续任务并释放本项目模型服务；输出达到 4000 token 仍按截断结果评分。完成后输出 MD、图与 PDF（若 PDF 依赖缺失则显式记录待补状态）。
+
+首次启动在任何模型推理前因 PDF 依赖的 NumPy 通过 PYTHONPATH 污染 vLLM 而失败，日志保留在 runs/slm_harness/startup_failures/。已将模型进程环境与 PDF 子进程完全分离，不改权重、不更改实验策略。

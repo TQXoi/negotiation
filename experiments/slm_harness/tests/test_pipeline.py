@@ -10,6 +10,14 @@ from experiments.slm_harness.data import atomic_json
 from experiments.slm_harness.monitor import snapshot_campaign
 
 
+def test_model_environment_does_not_inherit_report_dependencies():
+    from experiments.slm_harness.serve import model_runtime_env
+    with patch.dict('os.environ',{'PYTHONPATH':'/tmp/pdf-deps','PYTHONHOME':'/tmp/other-python'}):
+        env=model_runtime_env(CUDA_VISIBLE_DEVICES='4')
+    assert 'PYTHONPATH' not in env and 'PYTHONHOME' not in env
+    assert env['PYTHONNOUSERSITE']=='1' and env['CUDA_VISIBLE_DEVICES']=='4'
+
+
 def test_control_choices_and_counter_tie():
     records=[]
     for mode in ('natural_t10','firm_t03','minimal'):

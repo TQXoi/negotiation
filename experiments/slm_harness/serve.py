@@ -16,6 +16,14 @@ from .data import atomic_json
 from .transport import digest
 
 
+def model_runtime_env(**overrides):
+    """Do not let report/tool dependencies override the pinned vLLM environment."""
+    env=dict(os.environ)
+    for key in ('PYTHONPATH','PYTHONHOME'):env.pop(key,None)
+    env.update(PYTHONNOUSERSITE='1',**overrides)
+    return env
+
+
 def gpu_inventory():
     cmd=['nvidia-smi','--query-gpu=index,uuid,name,memory.total,memory.used,utilization.gpu','--format=csv,noheader,nounits']
     result=subprocess.run(cmd,check=True,capture_output=True,text=True,timeout=15)
@@ -67,11 +75,11 @@ def serve(config,out,python,gpus=(2,0)):
             if not (path/'config.json').is_file() or not list(path.glob('*.safetensors')):raise ValueError('Local model incomplete')
             runtime=p.get('runtime_python',python)
             if runtime not in versions:
-                versions[runtime]=subprocess.run([runtime,'-c','from importlib.metadata import version; print(version("vllm"))'],check=True,capture_output=True,text=True,timeout=30).stdout.strip()
+                versions[runtime]=subprocess.run([runtime,'-c','from importlib.metadata import version; print(version("vllm"))'],env=model_runtime_env(),check=True,capture_output=True,text=True,timeout=30).stdout.strip()
             # These vLLM versions require numeric CUDA_VISIBLE_DEVICES. Verify that
             # PCI ordering maps that number to the intended physical UUID first.
             selected=subprocess.run([runtime,'-c','import torch; print(torch.cuda.get_device_properties(0).uuid)'],
-                env=dict(os.environ,CUDA_DEVICE_ORDER='PCI_BUS_ID',CUDA_VISIBLE_DEVICES=str(gpu)),
+                env=model_runtime_env(CUDA_DEVICE_ORDER='PCI_BUS_ID',CUDA_VISIBLE_DEVICES=str(gpu)),
                 check=True,capture_output=True,text=True,timeout=30).stdout.strip()
             if selected.removeprefix('GPU-')!=inventory[gpu]['uuid'].removeprefix('GPU-'):
                 raise RuntimeError(f'CUDA/NVML GPU mapping mismatch for GPU {gpu}')
@@ -97,7 +105,7 @@ def serve(config,out,python,gpus=(2,0)):
                 if p.get('language_model_only'):command.append('--language-model-only')
                 if p.get('enforce_eager'):command.append('--enforce-eager')
                 cache=out/'cache'/role;cache.mkdir(parents=True,exist_ok=True)
-                env=dict(os.environ,CUDA_DEVICE_ORDER='PCI_BUS_ID',CUDA_VISIBLE_DEVICES=str(gpu),HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',
+                env=model_runtime_env(CUDA_DEVICE_ORDER='PCI_BUS_ID',CUDA_VISIBLE_DEVICES=str(gpu),HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',
                          OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',TOKENIZERS_PARALLELISM='false',
                          HF_HOME=str(cache/'hf'),VLLM_CACHE_ROOT=str(cache/'vllm'),TRITON_CACHE_DIR=str(cache/'triton'),
                          TORCHINDUCTOR_CACHE_DIR=str(cache/'inductor'))
