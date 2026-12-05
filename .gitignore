@@ -137,3 +137,4 @@ CaSiNo_Env/data/casino/casino_train.json
 /docs/reports/**/assets/
 /docs/reports/**/results.json
 /docs/reports/**/pdf_validation.json
+/docs/reports/slm_harness_dev78/

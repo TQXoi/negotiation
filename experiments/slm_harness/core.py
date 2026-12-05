@@ -215,8 +215,10 @@ class ResponseBelief:
                 savings=np.maximum(0,1-quotes)
                 counter=np.sum(np.array([.25,.5,.25])[:,None,None]*np.maximum(savings,value[None,:,:]),axis=0)
             value=p['accept']*np.maximum(0,1-schedule[r][:,None])+p['counter']*counter+p['reject']*value
-            # After cap there is no legal active offer; counter acceptance above remains available one turn earlier.
-            value=np.where(schedule[r][:,None]<=.94+1e-9,value,0.)
+            # Continuations stop at .92B. A supplied first offer above .92B is
+            # still evaluated, but cannot create a rising continuation below
+            # that cap. Counter acceptance remains available one turn earlier.
+            value=np.where(schedule[r][:,None]<=max(x,.92)+1e-9,value,0.)
         return float(np.max(value@self.weights))
 
     def summary(self):

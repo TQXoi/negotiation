@@ -1,0 +1,11 @@
+{
+  "git_commit": "REPLACE_WITH_REVIEWED_CLEAN_HEAD",
+  "approved_stages": [],
+  "narrator_mode": null,
+  "counter_option": null,
+  "p0_evidence": {
+    "narrator": "runs/slm_harness/dev78_20261205/narrator",
+    "planner": "runs/slm_harness/dev78_20261205/planner",
+    "probes": "runs/slm_harness/dev78_20261205/probes/summary.json"
+  }
+}
