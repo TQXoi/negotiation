@@ -1,0 +1,170 @@
+[
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_full_episodes.jsonl",
+    "sha256": "3d4cad976426a456fe916c9b00f6933b74a3dffdb3f49667fba0fee4a354b9b9"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_prior_episodes.jsonl",
+    "sha256": "6d39a1b2be76cb4632182b28d088f867703693a621e0b6d7b1235639dd8c598a"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_schedule_episodes.jsonl",
+    "sha256": "6d4184b6dc2a104664da12ab4352c85240a1ae0ed3de7406375470fa07c32619"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_prior_no_schedule_episodes.jsonl",
+    "sha256": "60ab39e2dd571453f92c0822371bdaedd9110618b6486196ffdc23bc193d5ca8"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_language_episodes.jsonl",
+    "sha256": "c8d027955ab914a28390dd01144467218f570206ea47fe9a6baba421559e7bcc"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_action_signal_episodes.jsonl",
+    "sha256": "4122ac205dc0b819f369842162a0860a2a3c69f1b4f5a9ff2a99e9f97e44d321"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_frozen_belief_episodes.jsonl",
+    "sha256": "ee02886db21653fbafc57ae6a26c6ff4776030a9b8f0ab7866690fff0f11b93e"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_risk_episodes.jsonl",
+    "sha256": "e7c9c1dc1499cdf3af761c3982aca4e9d5e126e26ac95082e6901ef38a20b34f"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_early_accept_episodes.jsonl",
+    "sha256": "5fccd5d59c3825549e3cb4f15ca306a4db4bbe2f73e0057c4a17d142cb315e8c"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_min_step_episodes.jsonl",
+    "sha256": "d8e6ae3a580e515f0e20cc05abb94107d79b1031eee61bf83aad1d5d0ffbbc77"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_belief_bounds_episodes.jsonl",
+    "sha256": "2d743f18e8cacbd5228dcd7460c880a3ad28ba34a575d3752e352061e72d3e37"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_terminal_accept_episodes.jsonl",
+    "sha256": "20713a0d953b6dfcfe4ff4d0a2bee921d7ce3f4f0d6c51de4de29932db18d78a"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_template_generator_episodes.jsonl",
+    "sha256": "575183671681eb370fd322441d72379c1f0b093d3cad31dc580deaedcf477b3c"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/z3_skeleton_only_episodes.jsonl",
+    "sha256": "86237285d257e7e76f1f0a41d4711d53456649a7378d197e8667465a68a2a82b"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/neutral/online/og_narrator_v2_episodes.jsonl",
+    "sha256": "b5205656aa7968f51b9fe0dc306351f856036861995ea9eb67816fe01cae5d62"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_full_episodes.jsonl",
+    "sha256": "563722f5b263b4383ac34baeee5ea755a875fdbc4318fdcd41b9eac9754cc029"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_prior_episodes.jsonl",
+    "sha256": "e58c139b4eb4fae642f3bd0468ac4420e0236ea76e81458a297212a595df0721"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_schedule_episodes.jsonl",
+    "sha256": "5e3a402835237b63aa582f678e72ee74f527e5bcfa6b2a5179c7f76671d5730e"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_prior_no_schedule_episodes.jsonl",
+    "sha256": "cdfd06e8cd095164bbd21b67a0893ffad0ed76430722164231ac09bc2a765b35"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_language_episodes.jsonl",
+    "sha256": "26fa1356b0dabb61c235b344f6a0113adde13ecf7338652ee8204a42729ad3e7"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_action_signal_episodes.jsonl",
+    "sha256": "98a5a7a186175545cecb39b86378534aff69ac21cc11ebe7565d57fbf08dd584"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_frozen_belief_episodes.jsonl",
+    "sha256": "f3a8ddb9418c86f15130e8dd2565308f62613276b965c44fc839a554fe3914c5"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_risk_episodes.jsonl",
+    "sha256": "c148696330ac681c2f7d08b37833016acc15dc97c2d5853d35e5e9c1f48f605d"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_early_accept_episodes.jsonl",
+    "sha256": "2f37f5d133a341b6a03c860b0b51cdd738e9ccbe96d0cc7373610293f9c17d82"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_min_step_episodes.jsonl",
+    "sha256": "d748daf56c2739823b511d971dd14f2d22556caff6a4b67a69d8b5646bbff0aa"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_belief_bounds_episodes.jsonl",
+    "sha256": "57dbc7308937df118eb29643a9cf387504d8923026283fd3ee2ccb40510a5ebd"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_terminal_accept_episodes.jsonl",
+    "sha256": "70515857fded28d06e6ce8e38fb0182d807225bc70fd6c79c3df7f79854e5bd0"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_template_generator_episodes.jsonl",
+    "sha256": "804c9d942295dbe9fd094dc21bef10bcece78b24aeaf3320afe309a76f5e09cb"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_skeleton_only_episodes.jsonl",
+    "sha256": "60e548cc05d6a78d4f66bb5413da08fe795d5e3e707967cff0891e4a50147a5a"
+  },
+  {
+    "path": "runs/component_ablation_20261128/online_pilot/unyielding/online/og_narrator_v2_episodes.jsonl",
+    "sha256": "fda62858dead68c32b9baedb536b0a1d62d16fdc7db47e5680b3e3f7fb6c11bc"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/calls.jsonl",
+    "sha256": "2cbd965870b7b019481774b3e37253865966293e22e3ad04506f7f7afbe08a9c"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/neutral_r1_bpg.json",
+    "sha256": "f901770962a0e3a1ec50938ad275d38fee138fb0d5c1f4e8208512397461063b"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/neutral_r1_direct.json",
+    "sha256": "29655bbbd46f44ef708664a90f2a54e736377968a222b9789428e29767c8c9de"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/neutral_r3_bpg.json",
+    "sha256": "cb676118cab44cac44918c35917dad5a4ee3b64073a6062eeb830cd37d68cb4d"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/neutral_r3_direct.json",
+    "sha256": "18af61127983acf62a3f2acfdaaa808dae6b4ddc981fed4c942f632d3e7440f3"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/neutral_r5_bpg.json",
+    "sha256": "56e5ce51cd45456359caac9269254b0bc75fcaaec936d8f944b6a5400ffc7aec"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/neutral_r5_direct.json",
+    "sha256": "a40fbc640059ca2522fcb1b5094feb29bdcbc76d77a335ecff755afb58fbd82d"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/unyielding_r3_bpg.json",
+    "sha256": "2c6f0e85e814f46435195cee8604e83b19e2df175cc73fb3c48abf7221b0e0d1"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/unyielding_r3_direct.json",
+    "sha256": "82a2be35f9239f9291a7eecbf4d937c1660c83e2a4bf4bb6a23c0622ef73e7a2"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/unyielding_r5_bpg.json",
+    "sha256": "451485a85103dea0992428665945ecbe29c064aa50abac44891fb5da9af60496"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/unyielding_r5_direct.json",
+    "sha256": "534b754c2b2bb5fb0ce8c9be97a1d5a7c561901cb348c36ca867698e50aceccf"
+  },
+  {
+    "path": "runs/frontier_smoke_20261128/seller_probe.json",
+    "sha256": "a96fae55fbe396a04ae5968fc69ae586bfee91d8213294b29208b42aa00e59f6"
+  }
+]

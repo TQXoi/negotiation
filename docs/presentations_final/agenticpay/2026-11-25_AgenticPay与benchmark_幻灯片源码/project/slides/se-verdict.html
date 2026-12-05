@@ -1,0 +1,17 @@
+<section id="se-verdict">
+<div class="head"><p class="eyebrow">01 · SimpleEnv · 结论</p><h2>Story 1 成立；Story 2 的拟合目前没有额外收益</h2></div>
+<table class="tbl small">
+<tr class="h"><th style="width:16%">95% 区间</th><th style="width:28%">Z3 − OG</th><th style="width:28%">F3 − Z3（拟合的价值）</th><th style="width:28%">Z3 − L3</th></tr>
+<tr><td>neutral</td><td><b>+0.067</b> [+0.008, +0.123]</td><td>−0.012 [−0.048, +0.025]</td><td>−0.032 [−0.074, +0.009]</td></tr>
+<tr><td>begging</td><td><b>+0.164</b> [+0.107, +0.219]</td><td>−0.018 [−0.067, +0.031]</td><td>+0.038 [−0.014, +0.093]</td></tr>
+<tr><td>insulting</td><td><b>+0.125</b> [+0.075, +0.177]</td><td>+0.027 [−0.031, +0.083]</td><td>−0.039 [−0.093, +0.019]</td></tr>
+<tr><td>unyielding</td><td><b>+0.039</b> [+0.023, +0.056]</td><td>−0.003 [−0.022, +0.017]</td><td>−0.026 [−0.053, +0.000]</td></tr>
+</table>
+<div class="cards">
+<div class="card accent"><p class="lbl">Story 1 · 成立</p><p class="txt">Z3 不碰任何目标对局，四种性格下都显著优于 OG，与 L3 的差距都不显著；比上一版 Z 在 neutral 高 0.106，主要靠少走人。</p></div>
+<div class="card"><p class="lbl">Story 2 · 目前不成立</p><p class="txt">F3 与 Z3 在四种性格下都没有显著差别。收益来自规则本身，不来自拟合；F3 在模拟器上搜出的参数让步偏慢，最后一轮被走人更多。</p></div>
+<div class="card"><p class="lbl">Story 3 · 参照</p><p class="txt">L3 在 neutral 仍最好，但用了成本标签。换性格后走人率 26%–29%，降幅和 Z3、F3 没有显著差别。</p></div>
+</div>
+<div class="pg"></div>
+<aside>结论分三条。第一，story 1 成立：Z3 完全不用任何目标环境对局，在四种性格下都显著优于 OG，和用了成本标签的 L3 相比差距都不显著，begging 下还略高。和上一版免拟合 Z 相比，扣掉两次运行之间的漂移，neutral 高 0.106，主要是走人率从 32% 降到 25%。第二，story 2 目前不成立：F3 和 Z3 在四种性格下都没有显著差别，说明这一版的收益来自规则本身，比如走人风险随轮次上升、提前成交，而不是来自拟合。F3 的参数是在模拟器上搜出来的，模拟器偏好慢让步，结果在线上最后一轮被走人更多。第三，L3 在中性卖方下仍然最好，但它用了成本标签；换性格后走人率 26% 到 29%，从中性到人设的降幅和 Z3、F3 相比没有显著差别。所以"新结构更不依赖卖方模型"这一条这次也没有被证明。区间都是按商品聚类的自助法 95% 区间，判定标准在第一次运行前写定。</aside>
+</section>

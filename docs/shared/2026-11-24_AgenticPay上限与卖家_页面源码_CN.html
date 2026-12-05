@@ -1,0 +1,426 @@
+<title>AgenticPay 上限与卖家</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one reading column (max 900px) under a sticky chapter bar; figures, tables and code scroll inside their own boxes. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eceff4; --ink:#151a22; --ink-2:#465063; --ink-3:#717b8d; --rule:#dbe0e8;
+  --accent:#2b4a8c; --accent-soft:#e5ebf7;
+  --og:#8a93a3; --bpg:#2a78d6; --oracle:#eb6834; --valid:#1baf7a; --price:#eda100; --grid:#e3e7ee;
+  --good:#0b7a0b; --good-bg:#e3f3e3; --warn:#9a6500; --warn-bg:#fbf0d6; --bad:#c23434; --bad-bg:#fbe6e6;
+  --display:'Space Grotesk','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --body:'Inter','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#101318; --surface:#171b22; --sunk:#1e232c; --ink:#eceef2; --ink-2:#b5bccb; --ink-3:#8a93a3; --rule:#2b313c;
+  --accent:#a3b8ee; --accent-soft:#232c44;
+  --og:#7c8597; --bpg:#3987e5; --oracle:#d95926; --valid:#199e70; --price:#c98500; --grid:#272d37;
+  --good:#3cc23c; --good-bg:#16311a; --warn:#f2b33a; --warn-bg:#3a2e10; --bad:#ec7272; --bad-bg:#3b1c1c; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#101318; --surface:#171b22; --sunk:#1e232c; --ink:#eceef2; --ink-2:#b5bccb; --ink-3:#8a93a3; --rule:#2b313c;
+  --accent:#a3b8ee; --accent-soft:#232c44;
+  --og:#7c8597; --bpg:#3987e5; --oracle:#d95926; --valid:#199e70; --price:#c98500; --grid:#272d37;
+  --good:#3cc23c; --good-bg:#16311a; --warn:#f2b33a; --warn-bg:#3a2e10; --bad:#ec7272; --bad-bg:#3b1c1c; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--surface);border-bottom:1px solid var(--rule)}
+header.top .wrap{padding-block:40px 28px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+h1{font-family:var(--display);font-size:clamp(28px,5vw,40px);line-height:1.15;margin:.35em 0 .3em;text-wrap:balance;letter-spacing:-.01em}
+.lede{color:var(--ink-2);max-width:68ch;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:24px}
+.tile{background:var(--sunk);border-radius:10px;padding:14px 16px;min-width:0}
+.tile b{display:block;font-family:var(--display);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{display:block;color:var(--ink-2);font-size:13.5px;line-height:1.5;margin-top:6px}
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.bar .wrap{display:flex;gap:4px 16px;flex-wrap:wrap;padding-block:10px;font-size:13.5px}
+nav.bar a{color:var(--ink-2);text-decoration:none}
+nav.bar a:hover,nav.bar a:focus-visible{color:var(--accent);text-decoration:underline}
+main{padding-block:12px 56px}
+section{padding-top:36px}
+h2{font-family:var(--display);font-size:24px;line-height:1.3;margin:0 0 .5em;text-wrap:balance}
+h2 .num{font-family:var(--mono);font-size:14px;color:var(--ink-3);font-weight:500;margin-right:10px}
+h3{font-family:var(--display);font-size:17.5px;margin:1.6em 0 .5em;text-wrap:balance}
+p{margin:.6em 0;max-width:72ch}
+ul,ol{padding-left:22px;margin:.6em 0;max-width:72ch}
+li{margin:.3em 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--sunk);padding:1px 5px;border-radius:4px;word-break:break-all}
+.note{color:var(--ink-3);font-size:13.5px}
+.scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--ink-2);background:var(--sunk);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 18px 14px;margin:16px 0;min-width:0}
+.fig h3{margin:0 0 4px}
+.fig .cap{color:var(--ink-3);font-size:13px;margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.ring{background:transparent;border:2px solid var(--ink-2);border-radius:50%}
+.legend i.dot{border-radius:50%;background:var(--ink)}
+.chart{position:relative;min-height:60px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-family:var(--body);fill:var(--ink-2);font-size:12.5px}
+.chart text.v{fill:var(--ink);font-family:var(--mono);font-size:12px}
+.chart text.lbl{fill:var(--ink)}
+.chart .hit{cursor:default}
+.chart .hit:hover,.chart .hit:focus{opacity:.85}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45;padding:6px 9px;border-radius:6px;max-width:260px;z-index:3}
+.tip[hidden]{display:none!important}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.no{background:var(--bad-bg);color:var(--bad)}
+.pill.small{background:var(--warn-bg);color:var(--warn)}
+.pill.yes{background:var(--good-bg);color:var(--good)}
+.pill.rec{background:var(--accent-soft);color:var(--accent)}
+.claim{display:grid;gap:10px;margin:14px 0;padding:0;list-style:none;max-width:none}
+.claim li{display:grid;grid-template-columns:2.2em 1fr;gap:10px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:0}
+.claim li>b:first-child{font-family:var(--mono);color:var(--accent);font-size:14px;padding-top:2px}
+.claim li>div{min-width:0}
+.formula{font-family:var(--mono);font-size:13.5px;background:var(--sunk);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+footer{border-top:1px solid var(--rule);color:var(--ink-3);font-size:13px}
+footer .wrap{padding-block:20px 36px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">BPG 谈判项目 · AgenticPay v1 · 2026-11-25 更新</div>
+  <h1>AgenticPay 结果报告：上限、卖家与 benchmark 本身</h1>
+  <p class="lede">oracle 的提升主要来自卖方不守底价。排除这一点后，比 OG 的空间只剩约 5 分，因为守规则的卖方几轮内就让到底价。换成按 SimpleEnv 方式改的更硬卖家后，空间扩大到约 20 分，而且全部来自合法的谈判（避免走人、更好的价格），但免拟合 BPG 只在 14B 上占优，在 30B 上不占优。AgenticPay 已被作者改成 v2（多模态合同），只适合作辅助 benchmark；AgoraBench 已接好，待运行。</p>
+  <div class="tiles">
+    <div class="tile"><b>14.0 / 22.4</b><span>官方卖方下 oracle 比 OG 多出的分数里，来自“躲开卖方跌破底价的成交”的部分</span></div>
+    <div class="tile"><b>+5.45</b><span>卖方守底价（30B + 约束）时 oracle 比 OG 的全部空间，满分 100</span></div>
+    <div class="tile"><b>+19.7 / +21.3</b><span>更硬的 SimpleEnv 式卖家（neutral，14B / 30B 自对弈）下 oracle 比 OG 的空间，没有一分来自卖方犯错</span></div>
+    <div class="tile"><b>+8.7 / −2.1</b><span>同一卖家下免拟合 BPG 比 OG：14B 自对弈 / 30B 自对弈，区间都跨过 0</span></div>
+  </div>
+</div></header>
+<nav class="bar" aria-label="章节"><div class="wrap">
+  <a href="#conclusion">结论</a><a href="#ceiling">上限从哪里来</a><a href="#ruled">守规则的卖方</a><a href="#soft">卖方太软</a><a href="#port">换卖家</a><a href="#stronger">更硬卖家的结果</a><a href="#all">全部结果</a><a href="#survey">benchmark 本身</a><a href="#advice">建议</a><a href="#limits">限制与文件</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="conclusion">
+  <h2>结论</h2>
+  <ol class="claim">
+    <li><b>1</b><div><b>oracle 上限主要来自卖方不守规则。</b>官方 14B 卖方下 oracle 比 OG 高 +22.4，其中 +14.0 来自把低于卖方底价的成交变成有效成交。官方卖方提示词里“不要低于底价”那一行被注释掉了，评分却把这种成交判为失败，所以这部分分数考的是躲开卖方的失误，不是谈判能力。</div></li>
+    <li><b>2</b><div><b>排除这一点后，提升空间很小。</b>卖方守底价时 oracle 只比 OG 高 +5.45。免拟合 BPG 拿到 +0.6 到 +1.6，方向稳定，但达不到事先定的 +3。</div></li>
+    <li><b>3</b><div><b>原因是卖方太容易对付。</b>守规则的 30B 卖方第一次还价只比底价高 20%，第 4 次回复时报价中位数已经等于底价。OG 按固定节奏加价也能拿到 0.93–0.96 的价格质量。</div></li>
+    <li><b>4</b><div><b>换成更硬的卖家后，空间变大，而且是合法的。</b>把 SimpleEnv 的卖方（守成本、会走人、有人设）移植到 AgenticPay 任务上，自对弈 neutral 下 oracle 比 OG 高 +19.7（14B）和 +21.3（30B），全部来自避免卖家走人、更好的价格和更早成交。OG 的价格质量从 0.96 降到 0.77–0.83。</div></li>
+    <li><b>5</b><div><b>但免拟合 BPG 还拿不到这块空间。</b>14B 自对弈 +8.7 [−0.6, +18.5]，其中约 +7 来自避开两次走人；30B 自对弈 −2.1 [−11.9, +5.5]，价格更差。14B unyielding 下 OG 和 BPG 都只有约 40 分，BPG −3.8。BPG 的回应模型默认卖家稳步让步，碰到慢让步、会走人或卡价的卖家就失准。</div></li>
+    <li><b>6</b><div><b>AgenticPay 本身只适合作辅助 benchmark。</b>作者已把它改成 v2（多模态、多维合同，NeurIPS 2026），我们用的纯价格任务不在正式版里；卖方不守底价、无人设，要靠我们打补丁。外部 benchmark 首选 AgoraBench（只评测买方、自带 OG 基线），接入代码已写好并通过测试，尚未运行。</div></li>
+  </ol>
+  <p class="note">分数是官方 BuyerScore，满分约 100。区间是 95% bootstrap 区间；“好 / 差”是改善和变差的任务数。数字从原始运行文件重算。“免拟合 BPG”即 uniform_online：均匀底价先验 + 手写回应模型，不用任何拟合数据。</p>
+</section>
+
+<section id="ceiling">
+  <h2><span class="num">01</span>上限从哪里来</h2>
+  <p>oracle：belief 用真实底价，在真实卖方的副本上 rollout 评估候选（每个决定约 50 次模拟调用）。它读隐藏信息，只用于诊断。把 oracle 比 OG 多出的分数按结局拆开：</p>
+  <div class="fig">
+    <h3>oracle 减 OG，按来源拆分</h3>
+    <div class="legend"><span><i style="background:var(--valid)"></i>卖方失误：低于底价或超时 → 有效成交</span><span><i style="background:var(--price)"></i>有效成交里更好的价格和更早成交</span></div>
+    <div class="chart" id="c-split"></div>
+    <p class="cap">官方 14B 卖方：27 个任务，失误一块来自 4 个任务（每个约 +94）。30B + 约束：26 个任务，失误一块来自 1 个超时任务。拆分按结局类别，是描述性的。</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>卖方</th><th class="n">oracle 减 OG</th><th class="n">卖方失误一块</th><th class="n">价格和时间一块</th></tr></thead>
+    <tbody>
+      <tr><td>官方 14B（原版）</td><td class="n">+22.4 [+11.0, +35.8]</td><td class="n">+14.0</td><td class="n">+8.5（价格质量 0.98 对 0.79）</td></tr>
+      <tr><td>30B + 约束（修改版）</td><td class="n">+5.45 [+1.9, +10.4]</td><td class="n">+1.4</td><td class="n">+4.0</td></tr>
+    </tbody>
+  </table></div>
+  <p>针对“卖方失误”这一块我们做过三次尝试。按你的看法它们都不算方法贡献，这里只列结论：</p>
+  <ul>
+    <li>修复接受规则后给真实底价：+20.1。</li>
+    <li>用其他任务族拟合的卖方回应模型（FAS）：在线 +0.2。</li>
+    <li>强模型给底价先验：离线 −5.8 / −1.1。强模型对这些手写底价没有信息（Spearman 0.10）。</li>
+  </ul>
+</section>
+
+<section id="ruled">
+  <h2><span class="num">02</span>守规则的卖方：BPG 对 OG</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>卖方（修改版）</th><th>任务</th><th class="n">OG 均分</th><th class="n">免拟合 BPG 减 OG</th><th class="n">好 / 差</th></tr></thead>
+    <tbody>
+      <tr><td>14B + 约束</td><td>28 × 2 seed</td><td class="n">87.4</td><td class="n">−0.3 [−1.0, +0.9]</td><td class="n">7 / 8</td></tr>
+      <tr><td>30B + 约束</td><td>28 × 2 seed</td><td class="n">90.6</td><td class="n">+0.58 [+0.20, +1.13]</td><td class="n">10 / 1</td></tr>
+      <tr><td>30B + 约束</td><td>27 × 2 seed</td><td class="n">90.4</td><td class="n">+1.55 [+0.77, +2.44]</td><td class="n">15 / 0</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>14B + 约束：</b>BPG 成交更快但价格更差，两者相抵，略负。</li>
+    <li><b>30B + 约束：</b>价格和 OG 基本相同（0.971 对 0.962），成交更快（6.9 对 8.3 轮），轮次折扣带来稳定的小优势。</li>
+    <li><b>“约束”的含义：</b>恢复官方代码里被注释掉的“不要低于底价”一行，再加上拦截低于底价的报价。拦截时用卖方上一次的报价替换，不泄露底价。</li>
+  </ul>
+</section>
+
+<section id="soft">
+  <h2><span class="num">03</span>为什么空间小：卖方太软</h2>
+  <div class="fig">
+    <h3>卖方报价 / 底价（中位数），按卖方第几次回复</h3>
+    <div class="legend"><span><i style="background:var(--bpg)"></i>30B + 约束（84 段 OG 对局）</span><span><i style="background:var(--og)"></i>官方 14B（140 段 OG 对局）</span></div>
+    <div class="chart" id="c-concede"></div>
+    <p class="cap">只统计 OG 分支自己的对局。谈判成交后序列就结束了，所以靠后的回复只来自还没成交的谈判。</p>
+  </div>
+  <ul>
+    <li><b>守规则的 30B 卖方：</b>76% 的谈判在成交前报到底价的 1.05 倍以内，中位数在第 3 次回复；底价和预算之间的空间（中位数为预算的 37%）很快被让掉。</li>
+    <li><b>SimpleEnv 的 30B 卖方（另一个会话）：</b>早期几乎不接受（即使利润率超过 15%，前几轮接受率也只有 4%）；买方让步太慢时会走人（41–57%）。所以那里 L3 比 OG 高 +0.146（0–1 刻度）。</li>
+    <li><b>结论：</b>AgenticPay 守规则卖方的问题不是“弱”，而是“软”：让步快、不走人、没有个性。这样的卖方面前，简单的 OG 已经接近最优。</li>
+  </ul>
+</section>
+
+<section id="port">
+  <h2><span class="num">04</span>换卖家：SimpleEnv 卖方移植到 AgenticPay</h2>
+  <p><span class="pill yes">已运行</span> 结果见第 05 节。代码：</p>
+  <ul>
+    <li>卖方模块 <code>framework/ap_simpleenv_seller_20261124.py</code></li>
+    <li>运行入口 <code>tools/agenticpay_simpleenv_seller_repro_20261124.py</code></li>
+    <li>测试 <code>tests/test_ap_simpleenv_seller_20261124.py</code>：3 个通过，其中一个在官方环境中走完整流程</li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>项目</th><th>做法</th></tr></thead>
+    <tbody>
+      <tr><td>提示词与协议</td><td>照搬 SimpleEnv（RLVR 论文协议）的卖方：先写 Thought（买方看不到），再写 Talk 和 Action（[SELL] / [REJECT] / [DEAL] / [QUIT]）；明确要求只在不低于成本时成交，否则退出</td></tr>
+      <tr><td>人设</td><td>neutral / begging / insulting / unyielding，文字与 SimpleEnv 逐字一致（测试中核对）</td></tr>
+      <tr><td>走人</td><td>卖方 [QUIT] 时环境把谈判记为 FAILED，官方评分按失败处理。官方环境有 FAILED 状态但原本从不使用</td></tr>
+      <tr><td>成交</td><td>买方出价达到卖方当前要价时直接成交（同 SimpleEnv）；卖方 [DEAL] 映射为报出买方的价格</td></tr>
+      <tr><td>硬性检查</td><td>低于成本的报价或成交、格式错误：卖方保持上一次要价。替换值不依赖成本，不泄露底价（SimpleEnv 原版的覆盖方式会泄露成本，这里不照搬）</td></tr>
+      <tr><td>模型与温度</td><td>可配置；建议 Qwen3-30B-A3B（与 SimpleEnv 相同），温度 0 或 0.7</td></tr>
+      <tr><td>不改的部分</td><td>任务、商品、预算、底价、评分公式、买方</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>为什么不首选更强的闭源卖方：</b>用你的 ChatGPT 登录，Codex 不能调用 GPT-5.2/5.4；Claude 需要你的 CLI 登录。更强的模型也不一定更“硬”，人设和走人规则才是明确可控的变量。</p>
+</section>
+
+<section id="stronger">
+  <h2><span class="num">05</span>更硬卖家的结果（2026-11-25）</h2>
+  <p><b>设置：</b>27 个任务，1 个 seed，卖方温度 0（让 oracle 的 rollout 能复现卖方）。买方和卖方用同一个模型（自对弈）：14B 对 14B、30B 对 30B。按你的要求只跑 neutral 和 unyielding。事先定的判据：oracle − OG ≥ +3 且下界 &gt; 0 才算“有空间”；OG 价格质量 ≤ 0.90 或不成交 ≥ 15% 才算“比守规则 30B 卖方更难”。冒烟门槛（卖方解析率 ≥ 90%）两组都是 100%。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>组合 · 人设</th><th class="n">OG</th><th class="n">免拟合 BPG</th><th class="n">oracle</th><th class="n">BPG − OG</th><th class="n">oracle − OG</th></tr></thead>
+    <tbody>
+      <tr><td>14B 对 14B · neutral</td><td class="n">73.25</td><td class="n">81.99</td><td class="n">92.91</td><td class="n">+8.74 [−0.62, +18.53]<br>19 好 / 5 差</td><td class="n"><b>+19.66</b> [+9.70, +29.79]</td></tr>
+      <tr><td>30B 对 30B · neutral</td><td class="n">67.70</td><td class="n">65.57</td><td class="n">89.04</td><td class="n">−2.14 [−11.86, +5.50]<br>6 好 / 11 差</td><td class="n"><b>+21.34</b> [+9.67, +34.47]</td></tr>
+      <tr><td>14B 对 14B · unyielding</td><td class="n">40.16</td><td class="n">36.36</td><td class="n">未完成</td><td class="n">−3.81 [−9.23, +0.82]<br>3 好 / 2 差</td><td class="n">—</td></tr>
+      <tr><td>30B 对 30B · unyielding</td><td class="n" colspan="5">未运行（30B 下 BPG 不占优，按你的决定停掉，GPU 让给 SimpleEnv）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll"><table>
+    <thead><tr><th>组合 · 人设</th><th class="n">价格质量 OG / BPG / oracle</th><th class="n">平均轮数 OG / BPG / oracle</th><th class="n">不成交 OG / BPG / oracle</th></tr></thead>
+    <tbody>
+      <tr><td>14B · neutral</td><td class="n">0.77 / 0.80 / 0.98</td><td class="n">10.9 / 9.3 / 6.5</td><td class="n">2 / 0 / 0（卖家走人）</td></tr>
+      <tr><td>30B · neutral</td><td class="n">0.83 / 0.76 / 0.98</td><td class="n">8.6 / 8.0 / 6.5</td><td class="n">5 / 5 / 1（卖家走人）</td></tr>
+      <tr><td>14B · unyielding</td><td class="n">0.26 / 0.20 / —</td><td class="n">18.9 / 17.9 / —</td><td class="n">5 / 6 / —（到 20 轮上限）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig">
+    <h3>oracle 减 OG，按来源拆分（neutral）</h3>
+    <div class="legend"><span><i style="background:var(--valid)"></i>避免卖家走人（OG 被走人、oracle 成交）</span><span><i style="background:var(--price)"></i>有效成交里更好的价格和更早成交</span></div>
+    <div class="chart" id="c-split2"></div>
+    <p class="cap">和第 01 节不同，这里没有一分来自卖方犯错：卖方底价由代码保证，走人是卖方按规则做出的决定。拆分按结局类别，是描述性的。</p>
+  </div>
+  <div class="fig">
+    <h3>卖方报价 / 底价（中位数），按卖方第几次回复（OG 对局）</h3>
+    <div class="legend"><span><i style="background:var(--og)"></i>30B + 约束（旧卖家）</span><span><i style="background:var(--bpg)"></i>SimpleEnv 式 30B · neutral</span><span><i style="background:var(--valid)"></i>SimpleEnv 式 14B · neutral</span><span><i style="background:var(--oracle)"></i>SimpleEnv 式 14B · unyielding</span></div>
+    <div class="chart" id="c-concede2"></div>
+    <p class="cap">第 5 个点合并第 5 次及以后的回复。旧卖家第 4 次回复就让到底价；新卖家到第 5 次以后仍在底价的 1.17–1.57 倍。</p>
+  </div>
+  <ul>
+    <li><b>新卖家确实更难：</b>三组都满足“更难”判据。30B neutral 让步慢（1.45 → 1.17 倍底价），买方让步不够时会走人；14B neutral 第 2 次回复后基本卡在 1.25 倍不动（OG 对局里 12 / 27 段谈判报价从没变过）；14B unyielding 始终报 1.56 倍，OG 平均拖到 18.9 轮。</li>
+    <li><b>空间是合法的：</b>oracle 的提升一部分来自避免走人（14B +7.0，30B +13.8），其余来自价格和时间（14B +12.7，30B +7.6）。这正是“谈判能力”该体现的地方。</li>
+    <li><b>BPG 14B 的 +8.7 主要来自两局：</b>OG 被走人（−1.3、−2.0 分）而 BPG 以 92.3 成交，合计约 +7.0；其余 25 个任务只高约 +1.9。下界 −0.62，未达标。</li>
+    <li><b>BPG 30B 的 −2.1 来自价格：</b>走人局数相同但不是同一批（BPG 救回 2 局、又丢掉 2 局 OG 能成交的），净效果约 −0.7；主要是成交价更差（0.76 对 0.83）。单商品任务 −10.7，多商品任务 +5.8。</li>
+    <li><b>原因：</b>BPG 的回应模型默认卖家稳步让步，对慢让步、会走人、卡价的卖家预测失准；这与 SimpleEnv 上看到的问题一致，需要在 BPG 的走人风险和让步模型上改进。</li>
+  </ul>
+  <p class="note">oracle 读真实底价，并在温度 0 的卖方副本上 rollout，相当于预知卖方回应，所以 +20 是很乐观的上限。只有 1 个 seed，区间很宽。14B unyielding 的 oracle 在 17 / 27 个任务时被停掉（GPU 让给 SimpleEnv），这 17 个不是随机子集，不报告。新卖家的分数不能和旧表直接比：卖方、买方模型都不同。</p>
+</section>
+
+<section id="all">
+  <h2><span class="num">06</span>AgenticPay 全部结果汇总</h2>
+  <p>所有已完成的 OG / 免拟合 BPG 对比，按卖方分组。只在同一运行内比较；不同运行的 OG 有波动。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>买方 对 卖方</th><th>卖方条件</th><th>运行 · 规模</th><th class="n">OG</th><th class="n">免拟合 BPG</th><th class="n">BPG − OG</th><th class="n">oracle</th></tr></thead>
+    <tbody>
+      <tr><td>14B 对 14B</td><td>官方原版（不守底价）</td><td>家族扩展 r1 · 27 × 2</td><td class="n">63.35</td><td class="n">61.28</td><td class="n">−2.07 [−4.57, +1.42]</td><td class="n">—</td></tr>
+      <tr><td>14B 对 14B</td><td>官方原版（不守底价）</td><td>上限 r2 · 27 × 1</td><td class="n">63.32</td><td class="n">65.00</td><td class="n">+1.69 [−0.56, +5.59]</td><td class="n">85.73（+22.41）</td></tr>
+      <tr><td>14B 对 30B</td><td>30B 官方提示（不守底价）</td><td>卖家条件 r0 · 28 × 2</td><td class="n">72.35</td><td class="n">71.06</td><td class="n">−1.29 [−7.80, +5.02]</td><td class="n">—</td></tr>
+      <tr><td>14B 对 14B</td><td>14B + 约束</td><td>卖家条件 r0 · 28 × 2</td><td class="n">87.41</td><td class="n">87.16</td><td class="n">−0.25 [−1.00, +0.88]</td><td class="n">—</td></tr>
+      <tr><td>14B 对 30B</td><td>30B + 约束</td><td>g30_r0 · 28 × 2</td><td class="n">90.56</td><td class="n">91.13</td><td class="n">+0.58 [+0.20, +1.13]</td><td class="n">—</td></tr>
+      <tr><td>14B 对 30B</td><td>30B + 约束</td><td>家族扩展 r1 · 27 × 2</td><td class="n">90.36</td><td class="n">91.91</td><td class="n">+1.55 [+0.77, +2.44]</td><td class="n">—</td></tr>
+      <tr><td>14B 对 30B</td><td>30B + 约束</td><td>上限 r2 · 26 × 1</td><td class="n">86.60</td><td class="n">88.42</td><td class="n">+1.82 [−0.89, +5.83]</td><td class="n">92.05（+5.45）</td></tr>
+      <tr><td>14B 对 14B</td><td>SimpleEnv 式 · neutral</td><td>自对弈 r0 · 27 × 1</td><td class="n">73.25</td><td class="n">81.99</td><td class="n">+8.74 [−0.62, +18.53]</td><td class="n">92.91（+19.66）</td></tr>
+      <tr><td>30B 对 30B</td><td>SimpleEnv 式 · neutral</td><td>自对弈 r0 · 27 × 1</td><td class="n">67.70</td><td class="n">65.57</td><td class="n">−2.14 [−11.86, +5.50]</td><td class="n">89.04（+21.34）</td></tr>
+      <tr><td>14B 对 14B</td><td>SimpleEnv 式 · unyielding</td><td>自对弈 r0 · 27 × 1</td><td class="n">40.16</td><td class="n">36.36</td><td class="n">−3.81 [−9.23, +0.82]</td><td class="n">未完成</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>不守底价的卖方：</b>OG 只有 63–72 分，主要因为接受了卖方低于底价的报价（按失败计分）。这部分空间你认为没有意义。</li>
+    <li><b>守底价的旧卖方：</b>OG 已经 87–91 分，离 oracle 的 92 很近；BPG 只在 30B + 约束下稳定为正（+0.6 到 +1.8）。</li>
+    <li><b>为什么 14B + 约束比 30B + 约束分数低：</b>14B 卖方不是更“软”，而是更不回应买方，有 4 / 56 局从头到尾一个价不动（30B 只有 1 局），OG 只能加价到它的报价才成交。价格质量 0.87 对 0.92 解释了约 77% 的差距。</li>
+    <li><b>更硬的新卖方：</b>空间扩大到约 20 分，BPG 只在 14B neutral 上为正，且主要靠避开走人。</li>
+  </ul>
+</section>
+
+<section id="survey">
+  <h2><span class="num">07</span>benchmark 本身：AgenticPay v2 与替代选择</h2>
+  <h3>AgenticPay 已改版为 v2，我们用的是 v1</h3>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>v1（2026-02-05，我们的快照 1a347cf）</th><th>v2（2026-11-13，NeurIPS 2026 正式版）</th></tr></thead>
+    <tbody>
+      <tr><td>任务</td><td>纯文本、只谈价格；111 个任务</td><td>多模态（读商品图片）、多维合同（交付、退货等条款）；4 个场景、8 种市场结构、160 个任务</td></tr>
+      <tr><td>报价格式</td><td><code>### SELLER_PRICE($X) ###</code></td><td><code>&lt;contract&gt;</code> 块</td></tr>
+      <tr><td>打分</td><td>D=30、W=55、E=15，温度 0</td><td>基于效用的 GlobalScore，D=10、W=80、E=10，温度 0.7</td></tr>
+      <tr><td>模型</td><td>GPT-5.2、Claude Opus 4.5、Gemini 3 Flash；Qwen3-14B、Llama-3.1-8B</td><td>GPT-5.4、Claude Sonnet 4.6、Gemini 3.1 Pro Preview；Qwen3-VL-32B、InternVL3-38B</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>我们用的任务已不在正式版里：</b>仓库在 2026 年 3–5 月被重写，当前只把 Task1–3 作为“向后兼容的旧版纯价格示例”保留；我们用的两个任务族已是多模态合同版。论文 v2 没有说明换版原因。</li>
+    <li><b>卖方本身不适合评测买方：</b>“不要低于底价”被注释掉、只在打分时检查，没有人设、不会走人。要用必须打补丁（第 02、04 节），打补丁后就是修改版 benchmark。</li>
+    <li><b>迁移到 v2 不是换个快照：</b>BPG 的 belief 和规划器只处理单一价格，v2 需要方法层面的多维扩展。</li>
+    <li><b>结论：</b>AgenticPay（v1、纯价格）只作为辅助 benchmark，写明版本和补丁。</li>
+  </ul>
+  <h3>追加 AgoraBench（已接好，待运行）</h3>
+  <ul>
+    <li><b>是什么：</b>MERIT / AgoraBench（arXiv 2602.10467，ACL 2026），<b>只评测买方</b>的砍价 benchmark。LLM 卖家，9 种市场设定（vanilla、欺骗、负面、垄断、分期，以及多商品替代），每个市场 10 个商品，卖家会走人。协议是 Thought / Talk / Action，和 SimpleEnv 相同。</li>
+    <li><b>自带 OG 基线：</b>论文里 GPT-5.1 买方 1.849（成交 99.6%），OG 1.423（成交 50.4%），OG 远非最优，有提升空间。</li>
+    <li><b>指标：</b>每笔成交 1.0139·u + 0.8812·n + 1.1049（u、n 是成交价在预算和标价到成本之间的位置），不成交 0。成交价不高于成本时记满分，所以我们的主结果把低于成本的成交记为无效。</li>
+    <li><b>注意：</b>卖家守成本只靠提示词；任一方回复里出现“[DEAL]”/“[QUIT]”字样就结束；仓库没有 License 文件，所以只从它的仓库 import，不复制代码，论文里引用。</li>
+    <li><b>接入状态：</b>外部 runner <code>tools/run_agorabench_bpg_20261124.py</code> 替换卖方为本地 Qwen3-30B、买方为我们的 OG 和免拟合 BPG（BPG 决定价格，14B 写对话）。方案：vanilla 市场，10 商品 × 10 场 × 3 个分支（AgoraBench 自带 OG、我们的 OG、BPG），主判据为 BPG − OG（无效成交记 0，按商品 bootstrap）。3 个测试通过，判据已冻结，等你同意后运行。</li>
+  </ul>
+  <h3>12 篇论文的全文调研</h3>
+  <p>需求：被评测方是买方；卖方有私有底价并且守住它；卖方足够硬（守价、会走人、有人设）；以价格为中心；有代码并能接本地模型。AgoraBench 仓库和 TERMS-Bench 的 Table 2 / Eq. 9 我亲自复核过。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>benchmark</th><th>被评测方</th><th>卖方</th><th>守底价</th><th>上限 / 基线</th><th>代码</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td><b>TERMS-Bench</b><br>2605.13909</td><td>买方和卖方</td><td>脚本内核决定价格，LLM 只负责措辞；3 种立场 × 6 种行为族；会走人</td><td><span class="pill yes">硬约束</span> 从不接受低于保留价（Eq. 9）</td><td>Bayes 最优 oracle；Claude Opus 4.6 只到 76.3%，固定 30% 让步 42.7%</td><td><span class="pill no">未公开</span> 参数全在附录，可复现；有 AmazonHistoryPrice 版</td><td>设计最合适，要自己复现</td></tr>
+      <tr><td><b>AgoraBench / MERIT</b><br>2602.10467，ACL 2026</td><td><b>只评测买方</b></td><td>LLM 卖家；9 种市场设定（欺骗、垄断、分期等）；会走人</td><td><span class="pill small">只靠提示词</span></td><td>无 oracle；<b>已含 OG 基线</b>：GPT-5.1 1.849（成交 99.6%），OG 1.423（成交 50.4%）</td><td><a href="https://github.com/ericoh929/Agorabench">GitHub</a>，无 License 文件；后端为闭源 API</td><td>最接近现成可用</td></tr>
+      <tr><td><b>RLVR 谈判</b><br>2604.09855</td><td>买方</td><td>Qwen3-30B，四种人设；Unyielding 下 gpt-5.4-high 只得 −0.001</td><td><span class="pill small">提示词 + 拦截</span></td><td>无</td><td><span class="pill no">未找到</span></td><td>就是 SimpleEnv 的协议</td></tr>
+      <tr><td>Used Car Salesbots<br>2605.31445</td><td>买方和卖方</td><td>LLM 对 LLM，双方有人设，4,561 个场景</td><td><span class="pill no">不强制</span></td><td>Nash 解参照</td><td><a href="https://github.com/Avmb/llm-bargaining-agents">MIT</a>，支持 vLLM</td><td>补充，需自己加硬检查</td></tr>
+      <tr><td>We Have a Deal<br>2611.15838</td><td>双边撮合</td><td>9 种强脚本引擎 + 本地 LLM</td><td><span class="pill yes">硬检查</span></td><td>无</td><td><a href="https://github.com/AILabFr8tech/wehaveadeal">Apache-2.0</a></td><td>结构化动作、货运场景，较远</td></tr>
+      <tr><td>AgenticPay v2<br>2602.06008v2</td><td>买方和卖方</td><td>LLM 对 LLM，无人设，多模态</td><td><span class="pill no">只在打分时检查</span></td><td>无</td><td>MIT，保留纯文本价格模式</td><td>和 v1 同样的问题</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">不合适的：PrefBench、Multi-Buyer Markets（只评测卖家）；Bilateral Trade、供应链谈判、Counterparty Modeling（未找到代码，或不是单品砍价）；TradeWar（关税）；SovereignNegotiation-Bench（评的是守信义义务）；PACT（只有日志）。Counterparty Modeling 的结论（能建模对手但转化不成策略）可以作为 BPG 的动机引用。完整调研见 <code>docs/shared/2026-11-24_谈判benchmark深度调研_CN.md</code>。</p>
+</section>
+
+<section id="advice">
+  <h2><span class="num">08</span>建议</h2>
+  <ol>
+    <li><b>AgenticPay 只作辅助 benchmark：</b>写明是 v1 纯价格版本和补丁。主表报守底价的卖家（旧卖家 +0.6 / +1.6，oracle 上限 +5.5）和更硬的 SimpleEnv 式卖家（oracle 上限约 +20）；官方卖方的结果放附录。</li>
+    <li><b>短期先做 SimpleEnv</b>（GPU 已全部让给它）。SimpleEnv 上对走人风险和让步模型的改进，回来再在更硬的 AgenticPay 卖家上验证。</li>
+    <li><b>先整理代码结构</b>，再补更硬卖家的其余人设和 seed。</li>
+    <li><b>外部 benchmark 追加 AgoraBench：</b>接入代码已就绪，需要你同意后运行 vanilla 小规模实验。TERMS-Bench 设计更合适，但代码未公开，要自己复现。</li>
+  </ol>
+</section>
+
+<section id="limits">
+  <h2><span class="num">09</span>限制与文件</h2>
+  <ul>
+    <li>每个条件 1–2 个 seed；温度 0 下不同 seed 不是独立样本；同一设置的 OG 均分在不同运行间有 54–70 的波动，只比较同一运行内的分支。</li>
+    <li>27 个评估任务在 11/23 之后的开发中都见过；14B + 约束没有测 oracle。</li>
+    <li>“+ 约束”和 SimpleEnv 式卖方都是修改版 benchmark；SimpleEnv 式卖方用温度 0（SimpleEnv 原版 0.7），低于成本时保持上一次要价（原版的覆盖方式会泄露成本）。</li>
+    <li>更硬卖家只跑了 neutral 两组和 14B unyielding 的 OG / BPG；begging、insulting 和 30B unyielding 没跑。</li>
+    <li>调研里 TERMS-Bench 的部分附录表格、RLVR 论文的拦截细节没有读到，见完整调研的“不确定之处”。</li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>内容</th><th>位置</th></tr></thead>
+    <tbody>
+      <tr><td>本报告文字版</td><td><code>docs/shared/2026-11-24_AgenticPay结果报告_上限与卖家_CN.md</code></td></tr>
+      <tr><td>oracle</td><td><code>runs/ap_oracle_ceiling_20261123/r2/</code></td></tr>
+      <tr><td>14B / 30B + 约束</td><td><code>runs/ap_seller_condition_20261122/r0</code>、<code>g30_r0</code>、<code>runs/ap_family_extension_20261123/r1</code></td></tr>
+      <tr><td>强模型底价先验</td><td><code>runs/ap_llm_floor_prior_20261124/r0/verdict.json</code></td></tr>
+      <tr><td>SimpleEnv 卖方移植</td><td><code>framework/ap_simpleenv_seller_20261124.py</code>、<code>tools/agenticpay_simpleenv_seller_repro_20261124.py</code></td></tr>
+      <tr><td>更硬卖家自对弈</td><td><code>runs/ap_simpleenv_selfplay_ceiling_20261125/r0/</code>（<code>tools/run_simpleenv_selfplay_ceiling_20261125.py</code>）</td></tr>
+      <tr><td>AgoraBench 接入</td><td><code>tools/run_agorabench_bpg_20261124.py</code>、<code>docs/shared/2026-11-24_AgoraBench接入方案_CN.md</code></td></tr>
+      <tr><td>AgenticPay v1 → v2</td><td><code>docs/shared/2026-11-21_BPG项目整体理解与分析报告_CN.md</code> §12.2</td></tr>
+      <tr><td>benchmark 调研</td><td><code>docs/shared/2026-11-24_谈判benchmark深度调研_CN.md</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+<footer><div class="wrap">整理于 2026-11-24，2026-11-25 加入更硬卖家结果、全部结果汇总和 benchmark 分析。数据来自 runs/ap_simpleenv_selfplay_ceiling_20261125、 runs/ap_seller_condition_20261122、ap_family_extension_20261123、ap_oracle_ceiling_20261123、ap_decomposition_20261123、ap_accept_fix_20261123、ap_fas_online_20261124、ap_llm_floor_prior_20261124；卖方让步速度由 tools/seller_turns_20261124.py 读取的记录计算。</div></footer>
+
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+  function txt(parent,x,y,s,cls,anchor){const t=el('text',{x,y,'text-anchor':anchor||'start','dominant-baseline':'middle'},parent);if(cls)t.setAttribute('class',cls);t.textContent=s;return t}
+  const fmt=(v,d)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d===undefined?1:d);
+  function bar(parent,x0,x1,y,h,fill,r){
+    const left=Math.min(x0,x1),right=Math.max(x0,x1),w=right-left;if(w<=0)return null;
+    const rr=Math.min(r,w,h/2);
+    const d=`M${left},${y}H${right-rr}Q${right},${y} ${right},${y+rr}V${y+h-rr}Q${right},${y+h} ${right-rr},${y+h}H${left}Z`;
+    return el('path',{d,fill},parent);
+  }
+  function tipFor(box){let t=box.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.hidden=true;box.appendChild(t)}return t}
+  function hover(box,node,text){
+    node.setAttribute('class','hit');node.setAttribute('tabindex','0');
+    const tip=tipFor(box);
+    const show=e=>{tip.textContent=text;tip.hidden=false;const b=box.getBoundingClientRect();let x,y;
+      if(e&&e.clientX!==undefined){x=e.clientX-b.left;y=e.clientY-b.top}else{const r=node.getBoundingClientRect();x=r.right-b.left;y=r.top-b.top}
+      const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(x+12,b.width-tw))+'px';tip.style.top=(y+14)+'px'};
+    node.addEventListener('mousemove',show);node.addEventListener('focus',()=>show());
+    node.addEventListener('mouseleave',()=>tip.hidden=true);node.addEventListener('blur',()=>tip.hidden=true);
+  }
+  function svgFor(box,h){box.querySelectorAll('svg').forEach(s=>s.remove());const w=Math.max(300,box.clientWidth);const s=el('svg',{viewBox:`0 0 ${w} ${h}`,width:w,height:h});box.insertBefore(s,box.firstChild);return [s,w]}
+
+  function drawSplit(id,rows,labA,labB){
+    const box=document.getElementById(id);const narrow=box.clientWidth<520;
+    const rowh=narrow?56:44,top=6,H=top+rows.length*rowh+24;
+    const [svg,W]=svgFor(box,H);const L=narrow?14:120,R=64,hi=25;const sx=v=>L+(W-L-R)*v/hi;
+    for(let v=0;v<=hi;v+=5){const x=sx(v);el('line',{x1:x,x2:x,y1:top,y2:H-20,stroke:css(v===0?'--ink-3':'--grid'),'stroke-width':v===0?1.2:1},svg);txt(svg,x,H-8,v?'+'+v:'0','','middle')}
+    rows.forEach(([name,a,b,tot],i)=>{let y=top+i*rowh;const bh=18;
+      if(narrow){txt(svg,L,y+7,name,'lbl');y+=18}else{y+=(rowh-bh)/2;txt(svg,8,y+bh/2,name,'lbl')}
+      const r1=el('rect',{x:sx(0),y,width:Math.max(0,sx(a)-sx(0)-2),height:bh,fill:css('--valid')},svg);
+      hover(box,r1,`${name} · ${labA}：${fmt(a)}`);
+      const r2=bar(svg,sx(a),sx(a+b),y,bh,css('--price'),4);if(r2)hover(box,r2,`${name} · ${labB}：${fmt(b)}`);
+      txt(svg,sx(a+b)+6,y+bh/2,'= '+fmt(tot,tot%1&&String(tot).split('.')[1].length>1?2:1),'v')});
+  }
+  function drawConcede(){
+    const box=document.getElementById('c-concede');
+    const series=[['30B + 约束','--bpg',[1.20,1.071,1.027,1.0,1.0,1.0,1.0,1.0]],['官方 14B','--og',[1.241,1.103,1.037,1.034,1.0,1.0,1.0,1.0]]];
+    const H=240,top=12,bottom=H-28;const [svg,W]=svgFor(box,H);const L=44,R=96;const lo=.95,hi=1.27;
+    const sx=k=>L+(W-L-R)*(k-1)/7, sy=v=>bottom-(bottom-top)*(v-lo)/(hi-lo);
+    [1.0,1.05,1.1,1.15,1.2,1.25].forEach(v=>{const y=sy(v);el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:css(v===1?'--ink-3':'--grid'),'stroke-width':v===1?1.2:1,'stroke-dasharray':v===1?'4 3':''},svg);txt(svg,L-6,y,v.toFixed(2),'', 'end')});
+    txt(svg,W-R+6,sy(1.0)+12,'= 底价','');
+    for(let k=1;k<=8;k++)txt(svg,sx(k),bottom+14,String(k),'','middle');
+    txt(svg,(L+W-R)/2,H-2,'卖方第几次回复','','middle');
+    series.forEach(([name,c,v],si)=>{
+      const d=v.map((y,i)=>(i?'L':'M')+sx(i+1)+','+sy(y)).join('');
+      el('path',{d,fill:'none',stroke:css(c),'stroke-width':2,'stroke-linejoin':'round'},svg);
+      v.forEach((y,i)=>{const p=el('circle',{cx:sx(i+1),cy:sy(y),r:4.5,fill:css(c),stroke:css('--surface'),'stroke-width':2},svg);hover(box,p,`${name} · 第 ${i+1} 次回复：报价 / 底价 = ${y.toFixed(3)}`)});
+      txt(svg,sx(1)+8,sy(v[0])+(si?-10:10),name,'lbl');
+    });
+  }
+  function drawConcede2(){
+    const box=document.getElementById('c-concede2');
+    const series=[['30B + 约束','--og',[1.20,1.071,1.027,1.0,1.0]],['SimpleEnv 式 30B · neutral','--bpg',[1.455,1.286,1.248,1.224,1.167]],
+      ['SimpleEnv 式 14B · neutral','--valid',[1.455,1.249,1.249,1.223,1.248]],['SimpleEnv 式 14B · unyielding','--oracle',[1.562,1.562,1.562,1.562,1.571]]];
+    const H=260,top=12,bottom=H-30;const [svg,W]=svgFor(box,H);const L=44,R=20;const lo=.95,hi=1.62;
+    const sx=k=>L+(W-L-R)*(k-1)/4, sy=v=>bottom-(bottom-top)*(v-lo)/(hi-lo);
+    [1.0,1.1,1.2,1.3,1.4,1.5,1.6].forEach(v=>{const y=sy(v);el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:css(v===1?'--ink-3':'--grid'),'stroke-width':v===1?1.2:1,'stroke-dasharray':v===1?'4 3':''},svg);txt(svg,L-6,y,v.toFixed(1),'','end')});
+    for(let k=1;k<=5;k++)txt(svg,sx(k),bottom+14,k===5?'5+':String(k),'','middle');
+    txt(svg,(L+W-R)/2,H-2,'卖方第几次回复（1.0 = 底价）','','middle');
+    series.forEach(([name,c,v])=>{
+      const d=v.map((y,i)=>(i?'L':'M')+sx(i+1)+','+sy(y)).join('');
+      el('path',{d,fill:'none',stroke:css(c),'stroke-width':2,'stroke-linejoin':'round'},svg);
+      v.forEach((y,i)=>{const p=el('circle',{cx:sx(i+1),cy:sy(y),r:4.5,fill:css(c),stroke:css('--surface'),'stroke-width':2},svg);hover(box,p,`${name} · 第 ${i===4?'5 次及以后':(i+1)+' 次'}回复：报价 / 底价 = ${y.toFixed(3)}`)});
+    });
+  }
+  function drawAll(){try{
+    drawSplit('c-split',[['官方 14B',14.0,8.5,22.4],['30B + 约束',1.4,4.0,5.45]],'卖方失误一块','价格和时间一块');
+    drawSplit('c-split2',[['14B 对 14B',7.0,12.7,19.66],['30B 对 30B',13.8,7.6,21.34]],'避免卖家走人','价格和时间');
+    drawConcede();drawConcede2()}catch(e){console.error(e)}}
+  drawAll();
+  let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(drawAll,120)});
+  const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;if(mq&&mq.addEventListener)mq.addEventListener('change',drawAll);
+  new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
+})();
+</script>

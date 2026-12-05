@@ -1,0 +1,31 @@
+# Marketplace：询问成本消融与冻结跨域验证
+
+状态：needs_attention；北京时间：2026-11-13T02:52:59.471236+08:00。
+
+## 诊断与有限计划
+
+先等待 pilot_r1 的 3 方法 × 3 seed 完整运行，不修改其冻结源文件。另保留 v1_nocost：只去掉 v0 规划中的 0.02×客户价值这一人工询问成本，其余 belief 假设、reader、消息模板、动作预算均不变。
+动机来自代码级诊断：五个未知条件按 0.5 独立相乘，满足概率为 0.03125。对参考总价 36.47 的示例，即使没有已有方案，v0 的询问净收益仍为 -0.319，可能直接放弃。v1 消除此停止原因；并不保证预测或收益一定更好。
+开发消融用 mexican_3_9 与 2026111311/12/13 三个新 seed；统一增加已用预算和被拦截消息反馈后，重新运行 official、fixed_batch、bpg_v0、bpg_nocost 四组，共 36 个客户任务。原 pilot_r1 保留作诊断，不能替代这轮重新对齐的控制组。三客户规模只做诊断，不做显著性结论。
+预定扩展门槛：v1 的总效用和需求满足数均不低于 official 与 fixed_batch，且运行通过审计、无失败 LLM 调用。未通过则保留结果并结束本轮有限实验。门槛不是统计优越性或等效性证据。
+通过后冻结迁移到官方 contractors/contractors_10_30：10 客户、30 商家，official / fixed_batch / bpg_nocost × 3 新 seed（2026111321/22/23），90 个客户任务。保持原配置、最多 3 个联系商家；不看测试分数再调整版本。
+本队列最多新增 126 个客户任务；失败/负结果不按收益重跑。等待旧队列最多 3 小时，每个市场运行最多 30 分钟。仅使用空闲 GPU，排除 GPU4。
+
+## 信息与比较限制
+
+全部运行不读取离线训练 prior；概率/价格不确定性仍是人工假设。搜索仅取公开字段、reader 仅取收到的消息。价格协商不是本次任务；保留上游定价规则与评分。统一修复提案计数器、采用同步回复调度，不称原论文异步结果复现。
+相同交互上限不等于相同实际推理开销，保留 buyer/seller/reader token 日志。v1 胜过 official 也不自动说明动态 belief 优于简单批量询问，必须同时看 fixed_batch。
+
+| 阶段/方法 | 完整市场 | 客户任务 | 平均效用 | 满足需求 | 购买 | LLM 失败 |
+|---|---:|---:|---:|---:|---:|---:|
+| 原冻结小场景/bpg | 1 | 3 | 7.790 | 2 | 2 | 0 |
+| 原冻结小场景/official | 1 | 3 | 21.143 | 3 | 3 | 0 |
+| 原冻结小场景/fixed_batch | 1 | 3 | 21.260 | 3 | 3 | 0 |
+
+原始记录与版本快照：/work5/qixint/negotiation_final/runs/magentic_migration_20261113/nocost_followup_r0
+
+```json
+{
+  "error": "Traceback (most recent call last):\n  File \"/work5/qixint/negotiation_final/tools/marketplace/continue_experiments.py\", line 158, in main\n    if old['stage']=='needs_attention':raise RuntimeError('Original pilot needs inspection; follow-up not started')\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Original pilot needs inspection; follow-up not started\n"
+}
+```

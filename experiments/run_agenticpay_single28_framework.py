@@ -875,6 +875,17 @@ def patch_module(
             "universal_framework_v60_resilient_multiseller_settlement":
                 "universal_framework_v37_rolling_public_contract_state",
         }.get(_requested_variant, _requested_variant)
+        if variant == "locked_price_planner":
+            # Native buyer produces the envelope for whichever task family this is;
+            # the wrapper overwrites only the number.  See
+            # experiments/agenticpay_framework/locked_price_buyer.py for why the lock is
+            # a rewrite rather than a fresh render.
+            from experiments.agenticpay_framework.locked_price_buyer import wrap_native_buyer
+
+            return wrap_native_buyer(
+                inner=BuyerAgent(*args, **kwargs),
+                buyer_max_price=kwargs.get("buyer_max_price"),
+            )
         if variant == "repo_native":
             return BuyerAgent(*args, **kwargs)
         if variant in BASELINE_BUYER_VARIANTS:

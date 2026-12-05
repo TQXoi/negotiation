@@ -1,0 +1,1941 @@
+{
+  "checked_cst": "2026-11-18T23:52:33.536606+08:00",
+  "scope": "Read-only evidence audit; no new experiment launched on Nov 18.",
+  "runs": {
+    "ap_iterative_20261109": {
+      "status_path": "/work5/qixint/negotiation_final/runs/ap_iterative_20261109/status.json",
+      "sha256": "857b95545e4c9612881bbefc516bf1364738cf2c3e561a64329ce6e0e1e3ee7b",
+      "stage": "complete",
+      "updated": "2026-11-09T04:40:29.026179+08:00",
+      "groups": {
+        "smoke1/primary/v1": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 2174,
+          "mean": 70.09465178571429
+        },
+        "smoke1/primary/og": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 8820,
+          "mean": 89.95638563646429
+        },
+        "smoke1/primary/r1_dynamics": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 2170,
+          "mean": 70.09465178571429
+        },
+        "smoke1/primary/r1_guard": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 9655,
+          "mean": 91.36297265110714
+        },
+        "round1/primary/v1": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 36743,
+          "mean": 72.77662217237786
+        },
+        "round1/single_buyer_multi_product/v1": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 12,
+          "buyer_tokens": 33966,
+          "mean": 71.72514784925116
+        },
+        "round1/primary/og": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 103678,
+          "mean": 77.83475851837221
+        },
+        "round1/single_buyer_multi_product/og": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 83021,
+          "mean": 83.20885949465503
+        },
+        "round1/primary/r1_dynamics": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 47304,
+          "mean": 76.2466918278017
+        },
+        "round1/single_buyer_multi_product/r1_dynamics": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 14,
+          "buyer_tokens": 35699,
+          "mean": 86.16787296003228
+        },
+        "round1/primary/r1_guard": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 10,
+          "buyer_tokens": 63614,
+          "mean": 60.93941408775091
+        },
+        "round1/single_buyer_multi_product/r1_guard": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 12,
+          "buyer_tokens": 50789,
+          "mean": 78.3903402160535
+        },
+        "smoke2/primary/r2_combined": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 9685,
+          "mean": 91.36297265110714
+        },
+        "smoke2/primary/r2_reconfirm": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 2171,
+          "mean": 70.09465178571429
+        },
+        "round2/primary/v1": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 12,
+          "buyer_tokens": 38567,
+          "mean": 68.8146219534464
+        },
+        "round2/single_buyer_multi_product/v1": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 31547,
+          "mean": 79.86074054918994
+        },
+        "round2/primary/og": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 97917,
+          "mean": 78.77108487967429
+        },
+        "round2/single_buyer_multi_product/og": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 87569,
+          "mean": 82.74136266591128
+        },
+        "round2/primary/r1_dynamics": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 14,
+          "buyer_tokens": 53116,
+          "mean": 82.00573229563575
+        },
+        "round2/single_buyer_multi_product/r1_dynamics": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 14,
+          "buyer_tokens": 40107,
+          "mean": 86.03964609066605
+        },
+        "round2/primary/r2_combined": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 64031,
+          "mean": 80.84730915232882
+        },
+        "round2/single_buyer_multi_product/r2_combined": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 12,
+          "buyer_tokens": 55803,
+          "mean": 78.55592734932578
+        },
+        "round2/primary/r2_reconfirm": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 14,
+          "buyer_tokens": 47881,
+          "mean": 80.53232546593455
+        },
+        "round2/single_buyer_multi_product/r2_reconfirm": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 41253,
+          "mean": 79.05801225390026
+        },
+        "confirmation/primary/v1": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 37,
+          "buyer_tokens": 117356,
+          "mean": 70.47734313799333
+        },
+        "confirmation/single_buyer_multi_product/v1": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 38,
+          "buyer_tokens": 111976,
+          "mean": 76.12706428373608
+        },
+        "confirmation/primary/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 37,
+          "buyer_tokens": 260600,
+          "mean": 77.46359815507573
+        },
+        "confirmation/single_buyer_multi_product/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 36,
+          "buyer_tokens": 252214,
+          "mean": 76.31345264772625
+        },
+        "confirmation/primary/r1_dynamics": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 39,
+          "buyer_tokens": 173653,
+          "mean": 74.36314966745542
+        },
+        "confirmation/single_buyer_multi_product/r1_dynamics": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 40,
+          "buyer_tokens": 118105,
+          "mean": 80.23930801004315
+        },
+        "transfer/unseen_seller/v1": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 30,
+          "positive": 24,
+          "buyer_tokens": 715447,
+          "mean": 43.42925058034323
+        },
+        "transfer/unseen_seller/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 27,
+          "positive": 23,
+          "buyer_tokens": 747854,
+          "mean": 42.70588324583578
+        },
+        "transfer/unseen_seller/r1_dynamics": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 31,
+          "positive": 23,
+          "buyer_tokens": 744386,
+          "mean": 40.320426166517066
+        }
+      },
+      "results": null,
+      "new_episodes_override": null
+    },
+    "ap_reconfirm_followup_20261109": {
+      "status_path": "/work5/qixint/negotiation_final/runs/ap_reconfirm_followup_20261109/status.json",
+      "sha256": "2c7e1c0c7ee296b1d552fec4ab068221e546125744885075576bcc730727d3e1",
+      "stage": "complete",
+      "updated": "2026-11-09T05:05:04.178430+08:00",
+      "groups": {
+        "transfer/unseen_seller/v1": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 30,
+          "positive": 24,
+          "buyer_tokens": 715447,
+          "mean": 43.42925058034323
+        },
+        "transfer/unseen_seller/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 27,
+          "positive": 23,
+          "buyer_tokens": 747854,
+          "mean": 42.70588324583578
+        },
+        "transfer/unseen_seller/r1_dynamics": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 31,
+          "positive": 23,
+          "buyer_tokens": 744386,
+          "mean": 40.320426166517066
+        },
+        "transfer_repair/unseen_seller/r2_reconfirm": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 31,
+          "positive": 25,
+          "buyer_tokens": 698936,
+          "mean": 43.55280593127939
+        }
+      },
+      "results": null,
+      "new_episodes_override": 42
+    },
+    "ap_llama_repair_20261110": {
+      "status_path": "/work5/qixint/negotiation_final/runs/ap_llama_repair_20261110/status.json",
+      "sha256": "0a03c2de6d6cbd6c2a16927618201a0a747e29d1705a1484529e4b4c3361a23b",
+      "stage": "complete",
+      "updated": "2026-11-10T04:53:37.825417+08:00",
+      "groups": {
+        "smoke/unseen_seller/v1": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 28396,
+          "mean": 90.02479736318486
+        },
+        "smoke/unseen_seller/og": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 0,
+          "positive": 0,
+          "buyer_tokens": 69288,
+          "mean": -2.854081976681124
+        },
+        "smoke/unseen_seller/r1_dynamics": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 29263,
+          "mean": 43.791049881066606
+        },
+        "smoke/unseen_seller/quote_transition": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 18614,
+          "mean": 45.038014254811124
+        },
+        "smoke/unseen_seller/anchor_belief": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 28009,
+          "mean": 87.7453128999008
+        },
+        "smoke/unseen_seller/combined_repair": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 26195,
+          "mean": 44.59984616095093
+        },
+        "development/unseen_seller/v1": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 10,
+          "positive": 6,
+          "buyer_tokens": 246610,
+          "mean": 28.787145084668893
+        },
+        "development/primary/v1": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 14,
+          "buyer_tokens": 54618,
+          "mean": 77.58803512892838
+        },
+        "development/unseen_seller/og": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 11,
+          "positive": 9,
+          "buyer_tokens": 237240,
+          "mean": 48.710534924205845
+        },
+        "development/primary/og": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 106209,
+          "mean": 78.81228814970308
+        },
+        "development/unseen_seller/r1_dynamics": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 11,
+          "positive": 9,
+          "buyer_tokens": 227222,
+          "mean": 48.87667546385874
+        },
+        "development/primary/r1_dynamics": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 39747,
+          "mean": 74.66582514890507
+        },
+        "development/unseen_seller/quote_transition": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 9,
+          "positive": 7,
+          "buyer_tokens": 266442,
+          "mean": 33.87237981486649
+        },
+        "development/primary/quote_transition": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 14,
+          "buyer_tokens": 44235,
+          "mean": 79.90967464071801
+        },
+        "development/unseen_seller/anchor_belief": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 9,
+          "positive": 6,
+          "buyer_tokens": 247613,
+          "mean": 32.2806814163282
+        },
+        "development/primary/anchor_belief": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 41638,
+          "mean": 75.40564929291119
+        },
+        "development/unseen_seller/combined_repair": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 10,
+          "positive": 9,
+          "buyer_tokens": 224698,
+          "mean": 49.37475058305145
+        },
+        "development/primary/combined_repair": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 55543,
+          "mean": 75.1562850486368
+        },
+        "confirmation/unseen_seller/v1": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 25,
+          "positive": 20,
+          "buyer_tokens": 774961,
+          "mean": 34.73705807582998
+        },
+        "confirmation/primary/v1": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 39,
+          "buyer_tokens": 108777,
+          "mean": 75.07891647760482
+        },
+        "confirmation/unseen_seller/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 33,
+          "positive": 28,
+          "buyer_tokens": 705225,
+          "mean": 50.337639565199225
+        },
+        "confirmation/primary/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 37,
+          "buyer_tokens": 301695,
+          "mean": 74.96680042203484
+        },
+        "confirmation/unseen_seller/r1_dynamics": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 30,
+          "positive": 22,
+          "buyer_tokens": 688348,
+          "mean": 41.14708599734195
+        },
+        "confirmation/primary/r1_dynamics": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 40,
+          "buyer_tokens": 123884,
+          "mean": 77.04807539574136
+        },
+        "confirmation/unseen_seller/combined_repair": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 29,
+          "positive": 23,
+          "buyer_tokens": 700419,
+          "mean": 41.986981138194786
+        },
+        "confirmation/primary/combined_repair": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 39,
+          "buyer_tokens": 138959,
+          "mean": 76.16234479927586
+        }
+      },
+      "results": null,
+      "new_episodes_override": null
+    },
+    "ap_recovery_20261110": {
+      "status_path": "/work5/qixint/negotiation_final/runs/ap_recovery_20261110/status.json",
+      "sha256": "b4fb11dd6e59da892464ce6121281071c52dd76432948ff023e396568cb742ce",
+      "stage": "complete",
+      "updated": "2026-11-10T14:41:25.413346+08:00",
+      "groups": {
+        "smoke/unseen_seller/og": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 21070,
+          "mean": 90.39222236693286
+        },
+        "smoke/unseen_seller/r1_dynamics": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 33800,
+          "mean": 39.51804889507201
+        },
+        "smoke/unseen_seller/combined_repair": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 28595,
+          "mean": 44.53201750532527
+        },
+        "smoke/unseen_seller/smooth_response": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 38652,
+          "mean": 42.09560781770952
+        },
+        "smoke/unseen_seller/recovery_bank": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 31045,
+          "mean": 43.98194961987619
+        },
+        "smoke/unseen_seller/smooth_recovery": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 38490,
+          "mean": 87.37732131276766
+        },
+        "development/unseen_seller/og": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 11,
+          "positive": 11,
+          "buyer_tokens": 256999,
+          "mean": 55.1909236288877
+        },
+        "development/primary/og": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 11,
+          "buyer_tokens": 87736,
+          "mean": 68.05394550099166
+        },
+        "development/unseen_seller/r1_dynamics": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 11,
+          "positive": 10,
+          "buyer_tokens": 213934,
+          "mean": 52.8214496962019
+        },
+        "development/primary/r1_dynamics": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 12,
+          "buyer_tokens": 38093,
+          "mean": 69.6146814728182
+        },
+        "development/unseen_seller/combined_repair": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 9,
+          "positive": 8,
+          "buyer_tokens": 229901,
+          "mean": 44.225333787753115
+        },
+        "development/primary/combined_repair": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 13,
+          "buyer_tokens": 65064,
+          "mean": 74.213648819183
+        },
+        "development/unseen_seller/smooth_response": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 10,
+          "positive": 9,
+          "buyer_tokens": 202844,
+          "mean": 52.61563966820516
+        },
+        "development/primary/smooth_response": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 12,
+          "buyer_tokens": 44825,
+          "mean": 70.826983327482
+        },
+        "development/unseen_seller/recovery_bank": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 10,
+          "positive": 8,
+          "buyer_tokens": 241151,
+          "mean": 44.582901011932485
+        },
+        "development/primary/recovery_bank": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 14,
+          "buyer_tokens": 66153,
+          "mean": 78.117770437641
+        },
+        "development/unseen_seller/smooth_recovery": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 10,
+          "positive": 6,
+          "buyer_tokens": 251590,
+          "mean": 32.877257818478846
+        },
+        "development/primary/smooth_recovery": {
+          "expected": 14,
+          "completed": 14,
+          "invalid": 0,
+          "agreed": 14,
+          "positive": 12,
+          "buyer_tokens": 45481,
+          "mean": 69.68940643673565
+        },
+        "confirmation/unseen_seller/combined_repair": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 32,
+          "positive": 24,
+          "buyer_tokens": 694339,
+          "mean": 42.63606983490855
+        },
+        "confirmation/primary/combined_repair": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 39,
+          "buyer_tokens": 126720,
+          "mean": 76.54577183880926
+        },
+        "confirmation/unseen_seller/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 33,
+          "positive": 28,
+          "buyer_tokens": 693911,
+          "mean": 51.58123970193919
+        },
+        "confirmation/primary/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 35,
+          "buyer_tokens": 274723,
+          "mean": 71.90366999719798
+        },
+        "confirmation/unseen_seller/smooth_response": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 26,
+          "positive": 20,
+          "buyer_tokens": 719608,
+          "mean": 38.504553499763844
+        },
+        "confirmation/primary/smooth_response": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 38,
+          "buyer_tokens": 135036,
+          "mean": 74.1798699890014
+        }
+      },
+      "results": null,
+      "new_episodes_override": null
+    },
+    "ap_public_portfolio_20261110": {
+      "status_path": "/work5/qixint/negotiation_final/runs/ap_public_portfolio_20261110/status.json",
+      "sha256": "c669cdaf20f8cf654ea6a2c7af63b20300b2c7471fcb82782046bfccfc72e1a2",
+      "stage": "complete",
+      "updated": "2026-11-10T18:07:28.588028+00:00",
+      "groups": {
+        "smoke/primary/og": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 8778,
+          "mean": 91.82440180591072
+        },
+        "smoke/primary/v1": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 2179,
+          "mean": 70.09465178571429
+        },
+        "smoke/primary/fixed_low": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 15210,
+          "mean": 43.95712587444831
+        },
+        "smoke/primary/public_mean": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 12747,
+          "mean": 92.74618287570664
+        },
+        "smoke/primary/public_cautious": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 17465,
+          "mean": 44.43970836923841
+        },
+        "development/primary/og": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 23,
+          "buyer_tokens": 202980,
+          "mean": 68.65437420494139
+        },
+        "development/primary/v1": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 26,
+          "buyer_tokens": 70473,
+          "mean": 75.95748871404935
+        },
+        "development/primary/fixed_low": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 27,
+          "positive": 15,
+          "buyer_tokens": 283537,
+          "mean": 45.02166621441856
+        },
+        "development/primary/public_mean": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 26,
+          "buyer_tokens": 140921,
+          "mean": 80.42968514761442
+        },
+        "development/primary/public_cautious": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 26,
+          "buyer_tokens": 138763,
+          "mean": 78.98916415671485
+        },
+        "confirmation/primary/public_mean": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 39,
+          "buyer_tokens": 200779,
+          "mean": 80.57788330067197
+        },
+        "confirmation/primary/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 36,
+          "buyer_tokens": 297167,
+          "mean": 72.15360028607368
+        },
+        "confirmation/primary/v1": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 36,
+          "buyer_tokens": 107717,
+          "mean": 69.46899525172898
+        },
+        "confirmation/primary/fixed_low": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 31,
+          "buyer_tokens": 407872,
+          "mean": 60.49013043095085
+        },
+        "transfer/unseen_seller/public_mean": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 13,
+          "buyer_tokens": 775946,
+          "mean": 22.916342952836807
+        },
+        "transfer/unseen_seller/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 32,
+          "positive": 31,
+          "buyer_tokens": 630438,
+          "mean": 59.587945626447144
+        },
+        "transfer/unseen_seller/v1": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 23,
+          "buyer_tokens": 777537,
+          "mean": 40.98224928768861
+        },
+        "transfer/unseen_seller/fixed_low": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 30,
+          "positive": 24,
+          "buyer_tokens": 756568,
+          "mean": 44.64714652693233
+        }
+      },
+      "results": null,
+      "new_episodes_override": null
+    },
+    "ap_og_anchor_20261111_r1": {
+      "status_path": "/work5/qixint/negotiation_final/runs/ap_og_anchor_20261111_r1/status.json",
+      "sha256": "2d038fcfe823c040e83f3054d0ff327712420822d05e5218264924b42e47fc53",
+      "stage": "complete_negative_development",
+      "updated": "2026-11-11T03:57:45.997192+08:00",
+      "groups": {
+        "smoke_primary/primary/og": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 8778,
+          "mean": 91.82440180591072
+        },
+        "smoke_primary/primary/residual_mean": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 9958,
+          "mean": 91.36297265110714
+        },
+        "smoke_primary/primary/residual_robust": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 9926,
+          "mean": 91.36297265110714
+        },
+        "smoke_primary/primary/public_open35": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 14377,
+          "mean": 92.28015020175314
+        },
+        "smoke_primary/primary/public_open50": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 21466,
+          "mean": 91.81309709557804
+        },
+        "smoke_unseen_seller/unseen_seller/og": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 26747,
+          "mean": 87.26215717147811
+        },
+        "smoke_unseen_seller/unseen_seller/residual_mean": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 1,
+          "positive": 0,
+          "buyer_tokens": 57058,
+          "mean": -2.604967037961111
+        },
+        "smoke_unseen_seller/unseen_seller/residual_robust": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 36926,
+          "mean": 43.00100314085842
+        },
+        "smoke_unseen_seller/unseen_seller/public_open35": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 1,
+          "positive": 0,
+          "buyer_tokens": 54761,
+          "mean": -2.212004081400189
+        },
+        "smoke_unseen_seller/unseen_seller/public_open50": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 26588,
+          "mean": 43.992507771140374
+        },
+        "development_primary/primary/og": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 25,
+          "buyer_tokens": 187486,
+          "mean": 76.60681410340237
+        },
+        "development_primary/primary/residual_mean": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 23,
+          "buyer_tokens": 189725,
+          "mean": 70.1861346779157
+        },
+        "development_primary/primary/residual_robust": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 25,
+          "buyer_tokens": 191220,
+          "mean": 76.39222677559948
+        },
+        "development_primary/primary/public_open35": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 26,
+          "buyer_tokens": 126096,
+          "mean": 80.06800832785396
+        },
+        "development_primary/primary/public_open50": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 23,
+          "buyer_tokens": 190544,
+          "mean": 75.54855817661296
+        },
+        "development_unseen_seller/unseen_seller/og": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 23,
+          "positive": 21,
+          "buyer_tokens": 403798,
+          "mean": 61.39950715758133
+        },
+        "development_unseen_seller/unseen_seller/residual_mean": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 21,
+          "positive": 18,
+          "buyer_tokens": 468973,
+          "mean": 48.81303770130917
+        },
+        "development_unseen_seller/unseen_seller/residual_robust": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 22,
+          "positive": 20,
+          "buyer_tokens": 418557,
+          "mean": 57.84236611305177
+        },
+        "development_unseen_seller/unseen_seller/public_open35": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 19,
+          "positive": 6,
+          "buyer_tokens": 549629,
+          "mean": 15.207832032211844
+        },
+        "development_unseen_seller/unseen_seller/public_open50": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 18,
+          "positive": 10,
+          "buyer_tokens": 524619,
+          "mean": 27.939521816874365
+        }
+      },
+      "results": null,
+      "new_episodes_override": null
+    },
+    "ap_adaptive_20261111": {
+      "status_path": "/work5/qixint/negotiation_final/runs/ap_adaptive_20261111/status.json",
+      "sha256": "1d23a0e9fb6ec372934a34471532e77cca6a1244e50dc2ad32170764af67a7c1",
+      "stage": "complete_negative_development",
+      "updated": "2026-11-11T14:55:12.545450+08:00",
+      "groups": {
+        "smoke_primary/primary/og": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 8778,
+          "mean": 91.82440180591072
+        },
+        "smoke_primary/primary/og_repeat": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 8778,
+          "mean": 91.82440180591072
+        },
+        "smoke_primary/primary/uniform_static": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 2232,
+          "mean": 74.90764285714286
+        },
+        "smoke_primary/primary/uniform_online": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 2232,
+          "mean": 74.90764285714286
+        },
+        "smoke_primary/primary/prior_static": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 2937,
+          "mean": 65.85343059065934
+        },
+        "smoke_primary/primary/prior_online": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 5896,
+          "mean": 59.19703566675824
+        },
+        "smoke_unseen_seller/unseen_seller/og": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 1,
+          "positive": 1,
+          "buyer_tokens": 54420,
+          "mean": 42.90383036700172
+        },
+        "smoke_unseen_seller/unseen_seller/og_repeat": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 1,
+          "positive": 1,
+          "buyer_tokens": 54420,
+          "mean": 42.90383036700172
+        },
+        "smoke_unseen_seller/unseen_seller/uniform_static": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 1,
+          "positive": 0,
+          "buyer_tokens": 55487,
+          "mean": -2.144175425774529
+        },
+        "smoke_unseen_seller/unseen_seller/uniform_online": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 1,
+          "buyer_tokens": 29545,
+          "mean": 44.11169241594537
+        },
+        "smoke_unseen_seller/unseen_seller/prior_static": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 1,
+          "positive": 0,
+          "buyer_tokens": 69237,
+          "mean": -2.854081976681124
+        },
+        "smoke_unseen_seller/unseen_seller/prior_online": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 0,
+          "positive": 0,
+          "buyer_tokens": 69899,
+          "mean": -2.854081976681124
+        },
+        "development_primary/primary/og": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 24,
+          "buyer_tokens": 205993,
+          "mean": 69.56274587985935
+        },
+        "development_primary/primary/uniform_static": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 27,
+          "buyer_tokens": 30766,
+          "mean": 75.02810032859105
+        },
+        "development_primary/primary/uniform_online": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 26,
+          "buyer_tokens": 31813,
+          "mean": 72.01812359287676
+        },
+        "development_primary/primary/prior_static": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 28,
+          "buyer_tokens": 32718,
+          "mean": 75.32033784919544
+        },
+        "development_primary/primary/prior_online": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 28,
+          "buyer_tokens": 42352,
+          "mean": 75.87388091716248
+        },
+        "development_unseen_seller/unseen_seller/og": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 21,
+          "positive": 20,
+          "buyer_tokens": 449531,
+          "mean": 55.85661323975027
+        },
+        "development_unseen_seller/unseen_seller/uniform_static": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 16,
+          "positive": 10,
+          "buyer_tokens": 497394,
+          "mean": 24.870046652743557
+        },
+        "development_unseen_seller/unseen_seller/uniform_online": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 15,
+          "positive": 12,
+          "buyer_tokens": 527501,
+          "mean": 26.819640221532335
+        },
+        "development_unseen_seller/unseen_seller/prior_static": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 13,
+          "positive": 12,
+          "buyer_tokens": 576826,
+          "mean": 28.111934316022914
+        },
+        "development_unseen_seller/unseen_seller/prior_online": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 12,
+          "positive": 11,
+          "buyer_tokens": 618881,
+          "mean": 26.121978085474993
+        }
+      },
+      "results": null,
+      "new_episodes_override": null
+    },
+    "ap_reaction_20261112": {
+      "status_path": "/work5/qixint/negotiation_final/runs/ap_reaction_20261112/status.json",
+      "sha256": "cb0db175e37bb601bccb435056d30d9be8c70f41270de59da5eb9a6db2861940",
+      "stage": "complete_negative_development",
+      "updated": "2026-11-12T02:41:00.366058+08:00",
+      "groups": {
+        "smoke_primary/primary/og": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 9910,
+          "mean": 88.56094839693749
+        },
+        "smoke_primary/primary/og_repeat": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 9910,
+          "mean": 88.56094839693749
+        },
+        "smoke_primary/primary/og_intercept": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 9910,
+          "mean": 88.56094839693749
+        },
+        "smoke_primary/primary/prior_full": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 5055,
+          "mean": 63.144979707857146
+        },
+        "smoke_primary/primary/prior_bounded": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 9923,
+          "mean": 88.56094839693749
+        },
+        "smoke_primary/primary/prior_bounded_intercept": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 9923,
+          "mean": 88.56094839693749
+        },
+        "smoke_unseen_seller/unseen_seller/og": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 13107,
+          "mean": 87.90008869055782
+        },
+        "smoke_unseen_seller/unseen_seller/og_repeat": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 13107,
+          "mean": 87.90008869055782
+        },
+        "smoke_unseen_seller/unseen_seller/og_intercept": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 13107,
+          "mean": 87.90008869055782
+        },
+        "smoke_unseen_seller/unseen_seller/prior_full": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 2,
+          "positive": 2,
+          "buyer_tokens": 48121,
+          "mean": 70.92575541273315
+        },
+        "smoke_unseen_seller/unseen_seller/prior_bounded": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 0,
+          "positive": 0,
+          "buyer_tokens": 68935,
+          "mean": -2.854081976681124
+        },
+        "smoke_unseen_seller/unseen_seller/prior_bounded_intercept": {
+          "expected": 2,
+          "completed": 2,
+          "invalid": 0,
+          "agreed": 0,
+          "positive": 0,
+          "buyer_tokens": 68801,
+          "mean": -2.854081976681124
+        },
+        "development_primary/primary/og": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 21,
+          "buyer_tokens": 209071,
+          "mean": 60.96813137272944
+        },
+        "development_primary/primary/og_intercept": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 21,
+          "buyer_tokens": 209071,
+          "mean": 60.96813137272944
+        },
+        "development_primary/primary/prior_full": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 28,
+          "buyer_tokens": 38121,
+          "mean": 76.41254092814364
+        },
+        "development_primary/primary/prior_bounded": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 22,
+          "buyer_tokens": 154633,
+          "mean": 66.22846461948815
+        },
+        "development_primary/primary/prior_bounded_intercept": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 28,
+          "positive": 22,
+          "buyer_tokens": 154633,
+          "mean": 66.22846461948815
+        },
+        "development_unseen_seller/unseen_seller/og": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 20,
+          "positive": 18,
+          "buyer_tokens": 441306,
+          "mean": 52.913974110627166
+        },
+        "development_unseen_seller/unseen_seller/og_intercept": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 21,
+          "positive": 18,
+          "buyer_tokens": 437403,
+          "mean": 52.417838099133526
+        },
+        "development_unseen_seller/unseen_seller/prior_full": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 12,
+          "positive": 10,
+          "buyer_tokens": 670768,
+          "mean": 21.120839056339953
+        },
+        "development_unseen_seller/unseen_seller/prior_bounded": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 20,
+          "positive": 19,
+          "buyer_tokens": 506079,
+          "mean": 53.20221442503694
+        },
+        "development_unseen_seller/unseen_seller/prior_bounded_intercept": {
+          "expected": 28,
+          "completed": 28,
+          "invalid": 0,
+          "agreed": 19,
+          "positive": 18,
+          "buyer_tokens": 512487,
+          "mean": 50.75233579623941
+        }
+      },
+      "results": null,
+      "new_episodes_override": null
+    },
+    "ap_bounded_confirmation_20261112": {
+      "status_path": "/work5/qixint/negotiation_final/runs/ap_bounded_confirmation_20261112/status.json",
+      "sha256": "b0bdb6ee717dfb5d4f2e759cf3f494c700a13175ef6ae53a1e13b70c746d4a11",
+      "stage": "complete",
+      "updated": "2026-11-12T06:34:40.422961+00:00",
+      "groups": {
+        "validation_primary/primary/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 37,
+          "buyer_tokens": 313637,
+          "mean": 73.49147096607871
+        },
+        "validation_primary/primary/prior_bounded": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 36,
+          "buyer_tokens": 228948,
+          "mean": 74.48086349267902
+        },
+        "validation_primary/primary/prior_full": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 42,
+          "positive": 41,
+          "buyer_tokens": 62311,
+          "mean": 72.89954647134616
+        },
+        "validation_unseen_seller/unseen_seller/og": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 30,
+          "positive": 27,
+          "buyer_tokens": 653461,
+          "mean": 50.28445943190737
+        },
+        "validation_unseen_seller/unseen_seller/prior_bounded": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 32,
+          "positive": 30,
+          "buyer_tokens": 766965,
+          "mean": 51.830908132726655
+        },
+        "validation_unseen_seller/unseen_seller/prior_full": {
+          "expected": 42,
+          "completed": 42,
+          "invalid": 0,
+          "agreed": 23,
+          "positive": 20,
+          "buyer_tokens": 882207,
+          "mean": 30.215419118417465
+        }
+      },
+      "results": null,
+      "new_episodes_override": null
+    },
+    "marketplace_baselines_20261115_r0": {
+      "status_path": "/work5/qixint/negotiation_final/runs/marketplace_baselines_20261115_r0/status.json",
+      "sha256": "e9fa2be887aaa9a1e353f863ed99b8b52d311be6f338a58bad3f73f3c0f47cd8",
+      "stage": "needs_attention",
+      "updated": "2026-11-15T16:31:11.269249+08:00",
+      "groups": {},
+      "results": null,
+      "new_episodes_override": null
+    },
+    "marketplace_baselines_20261115_r1": {
+      "status_path": "/work5/qixint/negotiation_final/runs/marketplace_baselines_20261115_r1/status.json",
+      "sha256": "ebd477d889c5663e68ce3326b041047b31fb66327a283224ca7fc844c6fb2224",
+      "stage": "needs_attention",
+      "updated": "2026-11-15T16:33:43.040668+08:00",
+      "groups": {},
+      "results": null,
+      "new_episodes_override": null
+    },
+    "marketplace_baselines_20261116_r0": {
+      "status_path": "/work5/qixint/negotiation_final/runs/marketplace_baselines_20261116_r0/status.json",
+      "sha256": "55cb4b1f5243c997c179e623a15d3ecf456cbc074b04383ee27c6701e6a0d89e",
+      "stage": "needs_attention",
+      "updated": "2026-11-16T02:09:52.139309+08:00",
+      "groups": {
+        "development/official": {
+          "markets": 1,
+          "customers": 3,
+          "utility": 0.0,
+          "met": 0,
+          "calls": 61,
+          "tokens": 109842,
+          "truncated": 0
+        },
+        "development/fixed_batch": {
+          "markets": 1,
+          "customers": 3,
+          "utility": 0.0,
+          "met": 0,
+          "calls": 36,
+          "tokens": 29553,
+          "truncated": 0
+        },
+        "development/og_adapted": {
+          "markets": 1,
+          "customers": 3,
+          "utility": 0.0,
+          "met": 0,
+          "calls": 54,
+          "tokens": 49155,
+          "truncated": 0
+        }
+      },
+      "results": null,
+      "new_episodes_override": null
+    },
+    "marketplace_transport_diagnostic_20261116_r0": {
+      "status_path": "/work5/qixint/negotiation_final/runs/marketplace_transport_diagnostic_20261116_r0/status.json",
+      "sha256": "80d0d55102dc1524288522d16dc7411e022b537b5dc425adbfe01362735739a6",
+      "stage": "complete",
+      "updated": "2026-11-16T13:39:58.800216+08:00",
+      "groups": {},
+      "results": [
+        {
+          "case": "seller_1",
+          "variant": "legacy_old_prompt",
+          "http_status": 200,
+          "finish_reason": "stop",
+          "completion_tokens": 144,
+          "action_type": "text",
+          "trajectory_length": 0
+        },
+        {
+          "case": "seller_1",
+          "variant": "branch_old_prompt",
+          "http_status": 200,
+          "finish_reason": "stop",
+          "completion_tokens": 137,
+          "action_type": "text",
+          "trajectory_length": 0
+        },
+        {
+          "case": "seller_1",
+          "variant": "branch_generic_prompt",
+          "http_status": 200,
+          "finish_reason": "stop",
+          "completion_tokens": 142,
+          "action_type": "text",
+          "trajectory_length": 0
+        },
+        {
+          "case": "seller_1",
+          "variant": "branch_role_schema",
+          "http_status": 200,
+          "finish_reason": "stop",
+          "completion_tokens": 146,
+          "action_type": "text",
+          "trajectory_length": 0
+        },
+        {
+          "case": "seller_1",
+          "variant": "legacy_role_schema",
+          "http_status": 200,
+          "finish_reason": "stop",
+          "completion_tokens": 156,
+          "action_type": "text",
+          "trajectory_length": 0
+        },
+        {
+          "case": "seller_2",
+          "variant": "legacy_old_prompt",
+          "http_status": 200,
+          "finish_reason": "stop",
+          "completion_tokens": 139,
+          "action_type": "text",
+          "trajectory_length": 0
+        },
+        {
+          "case": "seller_2",
+          "variant": "branch_old_prompt",
+          "http_status": 200,
+          "finish_reason": "stop",
+          "completion_tokens": 132,
+          "action_type": "text",
+          "trajectory_length": 0
+        },
+        {
+          "case": "seller_2",
+          "variant": "branch_generic_prompt",
+          "http_status": 200,
+          "finish_reason": "stop",
+          "completion_tokens": 131,
+          "action_type": "text",
+          "trajectory_length": 0
+        },
+        {
+          "case": "seller_2",
+          "variant": "branch_role_schema",
+          "http_status": 200,
+          "finish_reason": "stop",
+          "completion_tokens": 118,
+          "action_type": "text",
+          "trajectory_length": 0
+        },
+        {
+          "case": "seller_2",
+          "variant": "legacy_role_schema",
+          "http_status": 200,
+          "finish_reason": "stop",
+          "completion_tokens": 148,
+          "action_type": "text",
+          "trajectory_length": 0
+        },
+        {
+          "case": "os_failed",
+          "variant": "original",
+          "http_status": 200,
+          "finish_reason": "length",
+          "completion_tokens": 4096,
+          "invalid_json": true
+        },
+        {
+          "case": "os_failed",
+          "variant": "bounded_explicit_schema",
+          "http_status": 200,
+          "finish_reason": "stop",
+          "completion_tokens": 70,
+          "action_type": null,
+          "trajectory_length": 1
+        }
+      ],
+      "new_episodes_override": null
+    },
+    "magentic_migration_20261113/recovery_20261114_r1": {
+      "status_path": "/work5/qixint/negotiation_final/runs/magentic_migration_20261113/recovery_20261114_r1/status.json",
+      "sha256": "35d406346e157661e9e1ec099e04e81439a917bc3c0fd1a4e23a3273c8a93681",
+      "stage": "needs_attention",
+      "updated": "2026-11-14T03:42:38.996080+08:00",
+      "groups": {
+        "原冻结小场景/bpg": {
+          "markets": 1,
+          "customers": 3,
+          "utility": 7.789999999999999,
+          "needs_met": 2,
+          "purchases": 2,
+          "failed_calls": 0
+        },
+        "原冻结小场景/official": {
+          "markets": 1,
+          "customers": 3,
+          "utility": 21.143333333333334,
+          "needs_met": 3,
+          "purchases": 3,
+          "failed_calls": 0
+        },
+        "原冻结小场景/fixed_batch": {
+          "markets": 1,
+          "customers": 3,
+          "utility": 21.26,
+          "needs_met": 3,
+          "purchases": 3,
+          "failed_calls": 0
+        },
+        "格式回归/official": {
+          "markets": 1,
+          "customers": 3,
+          "utility": 21.26,
+          "needs_met": 3,
+          "purchases": 3,
+          "failed_calls": 0
+        },
+        "成本消融/bpg_v0": {
+          "markets": 3,
+          "customers": 9,
+          "utility": 7.789999999999998,
+          "needs_met": 6,
+          "purchases": 6,
+          "failed_calls": 0
+        },
+        "成本消融/bpg_nocost": {
+          "markets": 3,
+          "customers": 9,
+          "utility": 21.26,
+          "needs_met": 9,
+          "purchases": 9,
+          "failed_calls": 0
+        },
+        "成本消融/fixed_batch": {
+          "markets": 3,
+          "customers": 9,
+          "utility": 21.26,
+          "needs_met": 9,
+          "purchases": 9,
+          "failed_calls": 0
+        },
+        "成本消融/official": {
+          "markets": 3,
+          "customers": 9,
+          "utility": 21.232222222222223,
+          "needs_met": 9,
+          "purchases": 9,
+          "failed_calls": 0
+        },
+        "服务领域迁移/official": {
+          "markets": 1,
+          "customers": 10,
+          "utility": 503.436,
+          "needs_met": 9,
+          "purchases": 9,
+          "failed_calls": 0
+        },
+        "服务领域迁移/bpg_nocost": {
+          "markets": 1,
+          "customers": 10,
+          "utility": 609.983,
+          "needs_met": 9,
+          "purchases": 9,
+          "failed_calls": 0
+        },
+        "服务领域迁移/fixed_batch": {
+          "markets": 1,
+          "customers": 10,
+          "utility": 609.983,
+          "needs_met": 9,
+          "purchases": 9,
+          "failed_calls": 0
+        }
+      },
+      "results": null,
+      "new_episodes_override": null
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "date_beijing": "2026-11-28",
+  "simpleenv_raw_episodes_recomputed": 19200,
+  "simpleenv_metric_groups_checked": 60,
+  "simpleenv_metrics_match": true,
+  "confidence_intervals": "saved values retained; analysis code inspected; bootstrap not rerun",
+  "agenticpay": "saved analysis and stopped-run records checked; raw trajectories not recomputed",
+  "javascript_syntax": "pass",
+  "javascript_rendering_vm": {"metric_combinations": 75, "version_panels": 4, "agenticpay_tracks": 3, "source_search": "pass"},
+  "html_local_links_unique_ids_and_anchors": "pass",
+  "browser_layout": "not tested; browser binary unavailable",
+  "model_experiments_run": false
+}

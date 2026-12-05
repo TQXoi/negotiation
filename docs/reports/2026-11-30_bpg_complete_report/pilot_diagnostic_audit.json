@@ -1,0 +1,190 @@
+{
+  "model_calls": 0,
+  "rewards_recomputed": 120,
+  "first_response_comparison": [
+    {
+      "item": "automotive_0001",
+      "arms": {
+        "z3_full": {
+          "buyer_first_sha256": "9b630e3564c504ece71b38f02b2fa0f35d021dd335b0a8c8bd17349e30f4b370",
+          "seller_public_first_sha256": "1bd12e382dfc2adada328f107265b89d04c51c2739aff01ec320d8190db3f415",
+          "reward": 0.432948,
+          "final_price": 853.86
+        },
+        "z3_no_action_signal": {
+          "buyer_first_sha256": "9b630e3564c504ece71b38f02b2fa0f35d021dd335b0a8c8bd17349e30f4b370",
+          "seller_public_first_sha256": "0c82efc8b2edbca2be1c432afcfc9712878e67dbb4756970df770da0b794bc48",
+          "reward": 0.710983,
+          "final_price": 825.0
+        },
+        "z3_frozen_belief": {
+          "buyer_first_sha256": "9b630e3564c504ece71b38f02b2fa0f35d021dd335b0a8c8bd17349e30f4b370",
+          "seller_public_first_sha256": "70886a5f4e20d50f0dab8f39ec4e704db009ac61adab7c70d821214e8a2a53b6",
+          "reward": 1.0,
+          "final_price": 795.0
+        }
+      }
+    },
+    {
+      "item": "automotive_0002",
+      "arms": {
+        "z3_full": {
+          "buyer_first_sha256": "d96c32667ef978bc679dd3c12243da809311dcf301b5eaf37a269ac6a99b516a",
+          "seller_public_first_sha256": "57268d2e4704df5e140d96cccf924b4444625f4cd79df3ad4f8a470a5b6f5687",
+          "reward": 0.715054,
+          "final_price": 663.8
+        },
+        "z3_no_action_signal": {
+          "buyer_first_sha256": "d96c32667ef978bc679dd3c12243da809311dcf301b5eaf37a269ac6a99b516a",
+          "seller_public_first_sha256": "e3d0bcd0a87c496d76717ee0f4b83439bc93bb60a87931b361336cca92d635bd",
+          "reward": 0.934167,
+          "final_price": 575.0
+        },
+        "z3_frozen_belief": {
+          "buyer_first_sha256": "d96c32667ef978bc679dd3c12243da809311dcf301b5eaf37a269ac6a99b516a",
+          "seller_public_first_sha256": "7b21d2f2943e22a3cc6d6bf3c6abcd802e7297233492d191e3343914d86217fb",
+          "reward": 0.749106,
+          "final_price": 650.0
+        }
+      }
+    },
+    {
+      "item": "automotive_0003",
+      "arms": {
+        "z3_full": {
+          "buyer_first_sha256": "193019e0c4c6f3eca9c0b77a995bc1acedc09cec29fe56b3d8b67292eaa71342",
+          "seller_public_first_sha256": "28ac40e048baa10aa22d7c1c3d697cd481fd4bbb4ead8d84573b6188e02c663c",
+          "reward": 0.0,
+          "final_price": null
+        },
+        "z3_no_action_signal": {
+          "buyer_first_sha256": "193019e0c4c6f3eca9c0b77a995bc1acedc09cec29fe56b3d8b67292eaa71342",
+          "seller_public_first_sha256": "662e856eb28d9eba6bbb09b0f6d270bbc361fc9e988d8f620a5a5103e667d940",
+          "reward": 0.981959,
+          "final_price": 14.17
+        },
+        "z3_frozen_belief": {
+          "buyer_first_sha256": "193019e0c4c6f3eca9c0b77a995bc1acedc09cec29fe56b3d8b67292eaa71342",
+          "seller_public_first_sha256": "de28dceef652c70762696b2e75a9d89900c6af0513f68bd32aabaf748ee06008",
+          "reward": 0.835052,
+          "final_price": 14.74
+        }
+      }
+    },
+    {
+      "item": "automotive_0004",
+      "arms": {
+        "z3_full": {
+          "buyer_first_sha256": "ce8c1541ae254859daecf1862223c5857f688ae195fda88b05f1eaf0c52ecd62",
+          "seller_public_first_sha256": "1fafb4a780c19511d26a2ab5a8c3bb9449d8f4e912940bd5c45fa4407deb3a42",
+          "reward": 0.231169,
+          "final_price": 9.5
+        },
+        "z3_no_action_signal": {
+          "buyer_first_sha256": "ce8c1541ae254859daecf1862223c5857f688ae195fda88b05f1eaf0c52ecd62",
+          "seller_public_first_sha256": "833f54f98bb63c6fe020f38adf36e545f758b2604113c0c3df8ac6c52f358597",
+          "reward": 0.990909,
+          "final_price": 3.65
+        },
+        "z3_frozen_belief": {
+          "buyer_first_sha256": "ce8c1541ae254859daecf1862223c5857f688ae195fda88b05f1eaf0c52ecd62",
+          "seller_public_first_sha256": "d631decc20086f1770c8c612b074817be8cb3ec606a35806830333bcfefe7b41",
+          "reward": 0.990909,
+          "final_price": 3.65
+        }
+      }
+    }
+  ],
+  "common_history_replays": [
+    {
+      "item": "automotive_0001",
+      "round": 4,
+      "history_source": "z3_full",
+      "plans": {
+        "z3_full": {
+          "action": "OFFER",
+          "price": 640.04
+        },
+        "z3_no_action_signal": {
+          "action": "OFFER",
+          "price": 595.1
+        },
+        "z3_frozen_belief": {
+          "action": "OFFER",
+          "price": 640.61
+        }
+      }
+    },
+    {
+      "item": "automotive_0003",
+      "round": 5,
+      "history_source": "z3_full",
+      "plans": {
+        "z3_full": {
+          "action": "OFFER",
+          "price": 13.31
+        },
+        "z3_no_action_signal": {
+          "action": "OFFER",
+          "price": 13.31
+        },
+        "z3_frozen_belief": {
+          "action": "OFFER",
+          "price": 14.74
+        }
+      }
+    },
+    {
+      "item": "automotive_0004",
+      "round": 4,
+      "history_source": "z3_full",
+      "plans": {
+        "z3_full": {
+          "action": "OFFER",
+          "price": 5.64
+        },
+        "z3_no_action_signal": {
+          "action": "OFFER",
+          "price": 5.64
+        },
+        "z3_frozen_belief": {
+          "action": "ACCEPT",
+          "price": 7.0
+        }
+      }
+    }
+  ],
+  "sources": {
+    "runs/component_ablation_20261128/online_pilot/neutral/online/og_narrator_v2_episodes.jsonl": "b5205656aa7968f51b9fe0dc306351f856036861995ea9eb67816fe01cae5d62",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_frozen_belief_episodes.jsonl": "ee02886db21653fbafc57ae6a26c6ff4776030a9b8f0ab7866690fff0f11b93e",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_full_episodes.jsonl": "3d4cad976426a456fe916c9b00f6933b74a3dffdb3f49667fba0fee4a354b9b9",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_action_signal_episodes.jsonl": "4122ac205dc0b819f369842162a0860a2a3c69f1b4f5a9ff2a99e9f97e44d321",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_belief_bounds_episodes.jsonl": "2d743f18e8cacbd5228dcd7460c880a3ad28ba34a575d3752e352061e72d3e37",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_early_accept_episodes.jsonl": "5fccd5d59c3825549e3cb4f15ca306a4db4bbe2f73e0057c4a17d142cb315e8c",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_language_episodes.jsonl": "c8d027955ab914a28390dd01144467218f570206ea47fe9a6baba421559e7bcc",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_min_step_episodes.jsonl": "d8e6ae3a580e515f0e20cc05abb94107d79b1031eee61bf83aad1d5d0ffbbc77",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_prior_episodes.jsonl": "6d39a1b2be76cb4632182b28d088f867703693a621e0b6d7b1235639dd8c598a",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_prior_no_schedule_episodes.jsonl": "60ab39e2dd571453f92c0822371bdaedd9110618b6486196ffdc23bc193d5ca8",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_risk_episodes.jsonl": "e7c9c1dc1499cdf3af761c3982aca4e9d5e126e26ac95082e6901ef38a20b34f",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_schedule_episodes.jsonl": "6d4184b6dc2a104664da12ab4352c85240a1ae0ed3de7406375470fa07c32619",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_no_terminal_accept_episodes.jsonl": "20713a0d953b6dfcfe4ff4d0a2bee921d7ce3f4f0d6c51de4de29932db18d78a",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_skeleton_only_episodes.jsonl": "86237285d257e7e76f1f0a41d4711d53456649a7378d197e8667465a68a2a82b",
+    "runs/component_ablation_20261128/online_pilot/neutral/online/z3_template_generator_episodes.jsonl": "575183671681eb370fd322441d72379c1f0b093d3cad31dc580deaedcf477b3c",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/og_narrator_v2_episodes.jsonl": "fda62858dead68c32b9baedb536b0a1d62d16fdc7db47e5680b3e3f7fb6c11bc",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_frozen_belief_episodes.jsonl": "f3a8ddb9418c86f15130e8dd2565308f62613276b965c44fc839a554fe3914c5",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_full_episodes.jsonl": "563722f5b263b4383ac34baeee5ea755a875fdbc4318fdcd41b9eac9754cc029",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_action_signal_episodes.jsonl": "98a5a7a186175545cecb39b86378534aff69ac21cc11ebe7565d57fbf08dd584",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_belief_bounds_episodes.jsonl": "57dbc7308937df118eb29643a9cf387504d8923026283fd3ee2ccb40510a5ebd",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_early_accept_episodes.jsonl": "2f37f5d133a341b6a03c860b0b51cdd738e9ccbe96d0cc7373610293f9c17d82",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_language_episodes.jsonl": "26fa1356b0dabb61c235b344f6a0113adde13ecf7338652ee8204a42729ad3e7",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_min_step_episodes.jsonl": "d748daf56c2739823b511d971dd14f2d22556caff6a4b67a69d8b5646bbff0aa",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_prior_episodes.jsonl": "e58c139b4eb4fae642f3bd0468ac4420e0236ea76e81458a297212a595df0721",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_prior_no_schedule_episodes.jsonl": "cdfd06e8cd095164bbd21b67a0893ffad0ed76430722164231ac09bc2a765b35",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_risk_episodes.jsonl": "c148696330ac681c2f7d08b37833016acc15dc97c2d5853d35e5e9c1f48f605d",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_schedule_episodes.jsonl": "5e3a402835237b63aa582f678e72ee74f527e5bcfa6b2a5179c7f76671d5730e",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_no_terminal_accept_episodes.jsonl": "70515857fded28d06e6ce8e38fb0182d807225bc70fd6c79c3df7f79854e5bd0",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_skeleton_only_episodes.jsonl": "60e548cc05d6a78d4f66bb5413da08fe795d5e3e707967cff0891e4a50147a5a",
+    "runs/component_ablation_20261128/online_pilot/unyielding/online/z3_template_generator_episodes.jsonl": "804c9d942295dbe9fd094dc21bef10bcece78b24aeaf3320afe309a76f5e09cb"
+  },
+  "limitation": "Replay changes only current decisions; it is not a counterfactual full-game reward estimate."
+}

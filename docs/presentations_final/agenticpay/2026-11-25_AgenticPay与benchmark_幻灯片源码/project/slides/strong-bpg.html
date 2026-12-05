@@ -1,0 +1,11 @@
+<section id="strong-bpg">
+<div class="head"><p class="eyebrow">03 · 更强卖方</p><h2>免拟合 BPG 还拿不到这块空间</h2></div>
+<div class="cards">
+<div class="card"><p class="lbl">14B · neutral</p><p class="big pos">+8.7</p><p class="txt">约 +7.0 来自两局：OG 被走人，BPG 以 92.3 成交。其余 25 个任务只高约 +1.9；下界 −0.62。</p></div>
+<div class="card"><p class="lbl">30B · neutral</p><p class="big neg">−2.1</p><p class="txt">走人局数相同但不是同一批（救回 2 局、丢掉 2 局）；主要差在价格：0.76 对 0.83。</p></div>
+<div class="card"><p class="lbl">14B · unyielding</p><p class="big neg">−3.8</p><p class="txt">卖方始终报 1.56 倍底价，OG 和 BPG 都只有约 40 分，BPG 多一局拖到轮数上限。</p></div>
+</div>
+<div class="card accent"><p class="lbl">原因</p><p class="txt">BPG 的回应模型默认卖方会稳步让步。面对慢让步、会走人、卡价的卖方，它对“何时该加价、何时会被走人”的预测失准。这和 SimpleEnv 上看到的问题一致：要改进的是走人风险和让步模型，而不是规划器。</p></div>
+<div class="pg"></div>
+<aside>BPG 在 14B 上看起来涨了 8.7，但主要是两局避开了走人，其余任务只高 1.9，区间下界小于 0。30B 上略输，主要是价格更差。根本原因是回应模型的假设和这种卖方不符。SimpleEnv 那边正在测的走人风险模型改进，正好对应这个问题。</aside>
+</section>

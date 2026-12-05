@@ -1,0 +1,15 @@
+<section id="ap-setup">
+<div class="head"><p class="eyebrow">02 · AgenticPay</p><h2>设置：去掉拟合后的 BPG 与 OG</h2></div>
+<table class="tbl">
+<tr class="h"><th style="width:22%">项目</th><th style="width:78%">内容</th></tr>
+<tr><td>任务</td><td>AgenticPay v1 的 27 个评估任务（单商品 13 个、多商品 14 个）</td></tr>
+<tr><td>买方</td><td>Qwen3-14B 写对话；出价由 OG 或 BPG 决定</td></tr>
+<tr><td>OG</td><td>第 t 轮出价 B·(0.5 + 0.5·t / 19)，卖方报价不高于出价时接受</td></tr>
+<tr><td>免拟合 BPG</td><td>均匀底价先验 + 手写回应模型，不用任何拟合数据；两次观察后才允许偏离 OG</td></tr>
+<tr><td>卖方条件</td><td>官方 14B；30B 官方提示；14B / 30B + 约束（恢复“不要低于底价”并拦截违规报价）</td></tr>
+<tr><td>评分</td><td>官方 BuyerScore = 0.99^(轮−1)·(45 + 55·价格质量)，满分约 100；低于底价或超时记失败</td></tr>
+</table>
+<p class="note">价格质量 = (预算 − 成交价) / (预算 − 底价)。只在同一次运行内比较各方法。</p>
+<div class="pg"></div>
+<aside>这一部分的 BPG 都是免拟合版本：不用任何拟合数据，只有均匀先验和手写回应模型。卖方条件分官方原版和加约束的修改版，约束是恢复官方代码里被注释掉的那一行。</aside>
+</section>

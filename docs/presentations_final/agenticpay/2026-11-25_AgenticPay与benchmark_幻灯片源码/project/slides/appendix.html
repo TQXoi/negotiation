@@ -1,0 +1,19 @@
+<section id="appendix">
+<div class="head"><p class="eyebrow">附录</p><h2>AgenticPay 全部结果（OG 与免拟合 BPG）</h2></div>
+<table class="tbl small">
+<tr class="h"><th style="width:12%">买方 对 卖方</th><th style="width:23%">卖方条件</th><th style="width:15%">运行 · 规模</th><th style="width:8%">OG</th><th style="width:8%">BPG</th><th style="width:21%">BPG − OG</th><th style="width:13%">oracle</th></tr>
+<tr><td>14B 对 14B</td><td>官方原版</td><td>家族扩展 · 27×2</td><td>63.35</td><td>61.28</td><td>−2.07 [−4.57, +1.42]</td><td>—</td></tr>
+<tr><td>14B 对 14B</td><td>官方原版</td><td>上限 r2 · 27×1</td><td>63.32</td><td>65.00</td><td>+1.69 [−0.56, +5.59]</td><td>85.73</td></tr>
+<tr><td>14B 对 30B</td><td>30B 官方提示</td><td>卖家条件 · 28×2</td><td>72.35</td><td>71.06</td><td>−1.29 [−7.80, +5.02]</td><td>—</td></tr>
+<tr><td>14B 对 14B</td><td>14B + 约束</td><td>卖家条件 · 28×2</td><td>87.41</td><td>87.16</td><td>−0.25 [−1.00, +0.88]</td><td>—</td></tr>
+<tr><td>14B 对 30B</td><td>30B + 约束</td><td>g30 · 28×2</td><td>90.56</td><td>91.13</td><td>+0.58 [+0.20, +1.13]</td><td>—</td></tr>
+<tr><td>14B 对 30B</td><td>30B + 约束</td><td>家族扩展 · 27×2</td><td>90.36</td><td>91.91</td><td>+1.55 [+0.77, +2.44]</td><td>—</td></tr>
+<tr><td>14B 对 30B</td><td>30B + 约束</td><td>上限 r2 · 26×1</td><td>86.60</td><td>88.42</td><td>+1.82 [−0.89, +5.83]</td><td>92.05</td></tr>
+<tr class="hl"><td>14B 对 14B</td><td>SimpleEnv 式 · neutral</td><td>自对弈 · 27×1</td><td>73.25</td><td>81.99</td><td>+8.74 [−0.62, +18.53]</td><td>92.91</td></tr>
+<tr class="hl"><td>30B 对 30B</td><td>SimpleEnv 式 · neutral</td><td>自对弈 · 27×1</td><td>67.70</td><td>65.57</td><td>−2.14 [−11.86, +5.50]</td><td>89.04</td></tr>
+<tr class="hl"><td>14B 对 14B</td><td>SimpleEnv 式 · unyielding</td><td>自对弈 · 27×1</td><td>40.16</td><td>36.36</td><td>−3.81 [−9.23, +0.82]</td><td>未完成</td></tr>
+</table>
+<p class="note">只在同一运行内比较；“官方原版”“30B 官方提示”的卖方不守底价。</p>
+<div class="pg"></div>
+<aside>备查：所有已完成的 AgenticPay 对比，前七行是旧卖方，后三行是这次更硬的 SimpleEnv 式卖方。</aside>
+</section>

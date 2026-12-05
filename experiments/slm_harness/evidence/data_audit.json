@@ -1,0 +1,57 @@
+{
+  "train_count": 802,
+  "legacy_count": 128,
+  "dev_count": 78,
+  "overlap": 0,
+  "selected_ids": [
+    "home-kitchen_0003",
+    "video-games_0004",
+    "patio-lawn-garden_0005",
+    "sports-outdoors_0010",
+    "other_0029",
+    "movies-tv_0049",
+    "electronics_0167",
+    "tools-home-improvement_0042"
+  ],
+  "selected_categories": {
+    "home-kitchen_0003": "home-kitchen",
+    "video-games_0004": "video-games",
+    "patio-lawn-garden_0005": "patio-lawn-garden",
+    "sports-outdoors_0010": "sports-outdoors",
+    "other_0029": "other",
+    "movies-tv_0049": "movies-tv",
+    "electronics_0167": "electronics",
+    "tools-home-improvement_0042": "tools-home-improvement"
+  },
+  "source_hashes": {
+    "Simple_Env/research_splits/amazonhistoryprice_train802_first128complement_budget0.8.jsonl": "0270c1ac6c2a3b2735261313462e988dac6b2925c070ecce0607f8f9051a7f73",
+    "Simple_Env/research_splits/amazonhistoryprice_test128_first_budget0.8.jsonl": "f99b2c8163b3973ff1b8c07338753fca27019d39b449a1d328ccca8783b75932"
+  },
+  "label": "development_previously_exposed_pool",
+  "warning": "Neither legacy First-128 nor the historical 802 pool is claimed pristine/unseen.",
+  "category_counts": {
+    "train_pool": {
+      "video-games": 7,
+      "electronics": 199,
+      "other": 288,
+      "sports-outdoors": 16,
+      "home-kitchen": 23,
+      "tools-home-improvement": 144,
+      "toys-games": 22,
+      "movies-tv": 75,
+      "music": 5,
+      "industrial-scientific": 2,
+      "patio-lawn-garden": 10,
+      "software": 4,
+      "pet-supplies": 5,
+      "health-personal-care": 2
+    },
+    "legacy_pool": {
+      "automotive": 7,
+      "baby-products": 11,
+      "beauty": 12,
+      "books": 13,
+      "electronics": 85
+    }
+  }
+}

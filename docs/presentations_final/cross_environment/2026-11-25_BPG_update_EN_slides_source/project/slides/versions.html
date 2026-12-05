@@ -1,0 +1,13 @@
+<section id="versions">
+<div class="head"><p class="eyebrow">BPG VERSIONS</p><h2>Each version supports a different story</h2></div>
+<table class="tbl xs">
+<tr class="h"><th style="width:17%">Version</th><th style="width:29%">Seller model</th><th style="width:28%">Data it uses</th><th style="width:26%">Story</th></tr>
+<tr><td>L3 · label-fitted</td><td>Fitted response model, cost prior and text reader</td><td>18.7k logged turns of the target seller, labelled with its hidden cost</td><td>Reference only: offline fit, no RL, but labels a real buyer never sees</td></tr>
+<tr class="hl"><td>F3 · public-fit</td><td>Expected-price prior and walk-away model fitted from dialogue</td><td>Public Talk/Action and final outcomes of one seller (neutral 30B, 802 training items)</td><td>Fit once on one seller, transfer to new items and personas</td></tr>
+<tr class="hl"><td>Z3 · zero-fit</td><td>Hand-set concession skeleton, walk-risk rule, early accept</td><td>A strong model’s cost estimate from public item info; no seller episodes</td><td>Works with no seller data at all</td></tr>
+<tr><td>Prior-free BPG (AgenticPay)</td><td>Uniform floor prior and hand-written response model</td><td>None</td><td>The same no-fit claim on a second environment</td></tr>
+</table>
+<p class="note">Shared pipeline: belief over the seller’s floor → planner picks the offer → LLM writes the message. Z3 and F3 add a concession skeleton with bounded adjustments (at most ±0.10 of the budget). The strong model only estimates cost; it never predicts seller behaviour.</p>
+<div class="pg"></div>
+<aside>L3 is our old main result. It used the seller’s hidden cost as training labels, so it is kept only as a reference. F3 is the "fit on public data" story and Z3 the "no fit" story. On AgenticPay the prior-free BPG plays the Z3 role.</aside>
+</section>

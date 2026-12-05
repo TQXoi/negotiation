@@ -1,0 +1,18 @@
+<section id="ap-oracle">
+<div class="head"><p class="eyebrow">02 · AgenticPay</p><h2>oracle 测试：守底价后空间只剩约 5 分</h2></div>
+<p>oracle 知道真实底价，并在真实卖方的副本上 rollout 每个候选出价（诊断用，不是方法）。把它比 OG 多出的分数按来源拆开：</p>
+<div class="legend">
+<div class="key"><div class="sw walk"></div><p>卖方失误：低于底价或超时 → 有效成交</p></div>
+<div class="key"><div class="sw price"></div><p>有效成交里更好的价格和更早成交</p></div>
+</div>
+<div class="bars">
+<div class="barrow"><p class="name">官方 14B</p><div class="track"><div class="seg err" style="width:560px"></div><div class="seg price" style="width:340px"></div></div><p class="val">+22.4 = 14.0 + 8.5</p></div>
+<div class="barrow"><p class="name">30B + 约束</p><div class="track"><div class="seg err" style="width:56px"></div><div class="seg price" style="width:160px"></div></div><p class="val">+5.45 = 1.4 + 4.0</p></div>
+</div>
+<div class="cards2">
+<div class="card"><p class="lbl">官方卖方</p><p class="txt">60% 以上的空间来自躲开卖方跌破底价的成交，考的是避开卖方失误，不是谈判能力。</p></div>
+<div class="card accent"><p class="lbl">守底价的卖方</p><p class="txt">这一块几乎消失，总空间 +5.45 [+1.9, +10.4]；BPG 已拿到其中约 +1.8。</p></div>
+</div>
+<div class="pg"></div>
+<aside>oracle 是一个很乐观的上限：知道底价，还能在卖方副本上试。官方卖方下 +22.4，但其中 14 分来自卖方自己跌破底价。卖方守规则后只剩 5 分左右。</aside>
+</section>

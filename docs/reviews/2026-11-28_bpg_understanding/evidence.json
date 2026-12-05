@@ -1,0 +1,453 @@
+{
+  "sources": [
+    {
+      "id": "S01",
+      "title": "历史目标与入口",
+      "path": "/work5/qixint/negotiation_final/README.md",
+      "sha256": "817b4e98fdcd035db591114588788ac66e3cd8ea3106151a2aa1e2b4a6707658"
+    },
+    {
+      "id": "S02",
+      "title": "SimpleEnv 最新整理",
+      "path": "/work5/qixint/awm/awm_completion/四项研究整理_20261127/03_SimpleEnv/总结.md",
+      "sha256": "2ef09ec2ffcde7d583cd56b2d78c4ec28a789737e49e0c823c3e8f4b8ebf370a"
+    },
+    {
+      "id": "S03",
+      "title": "Claude AgenticPay 主会话 · L14516 / L15407",
+      "path": "/home/qixint/.claude/projects/-work5-qixint-negotiation-final/6a77f1db-647e-41f8-b0b7-5d84fbba219b.jsonl",
+      "sha256": "a3249931711426353620b6bccf66c074b012b5a3ce91bf43e700b5c7417d41ea"
+    },
+    {
+      "id": "S04",
+      "title": "Claude SimpleEnv 主会话 · L3213 / L3423 / L3493",
+      "path": "/home/qixint/.claude/projects/-work5-qixint-negotiation-final/b4cb12f8-d37d-4699-9934-76b3a4207f4e.jsonl",
+      "sha256": "20b237e2743810d612e23f3e786dc44e85132c13f40c73e92fa2fcc1bec606dd"
+    },
+    {
+      "id": "S05",
+      "title": "公开历史与成本隔离",
+      "path": "/work5/qixint/negotiation_final/framework/bpg/dialogue.py",
+      "sha256": "cf5a227998ba257da98a4c68208051f1e8e3f69e70cf6b624d68d01b89f32cad"
+    },
+    {
+      "id": "S06",
+      "title": "旧 BPG 组件与拟合产物",
+      "path": "/work5/qixint/negotiation_final/framework/bpg/agent.py",
+      "sha256": "4ac8038071b8d0f7de1196eac4c2686cf74b27845d8cc9e21b85e6be6e8c0832"
+    },
+    {
+      "id": "S07",
+      "title": "让步骨架设计与实验演进",
+      "path": "/work5/qixint/negotiation_final/docs/shared/2026-11-24_BPG让步骨架新结构与两基线_设计_CN.md",
+      "sha256": "a2fecd3818d49ee00eee858e424a8d5e6d16c6a78247227a4561dfef1f5ff506"
+    },
+    {
+      "id": "S08",
+      "title": "Z3 / F3 当前实现",
+      "path": "/work5/qixint/negotiation_final/framework/bpg/concession_v3_20261125.py",
+      "sha256": "482522b357ff3ac15c7efd58e7a36677a68af2807f9b29a150b3a0e1c6ea4a00"
+    },
+    {
+      "id": "S09",
+      "title": "AgenticPay 信息与候选控制",
+      "path": "/work5/qixint/negotiation_final/framework/ap_information_ablation_20261119.py",
+      "sha256": "4964aba35768deed8d056cececc9ff13978145537365eed12de4e5d1c1c90e21"
+    },
+    {
+      "id": "S10",
+      "title": "11 月 20 日代码阅读副本说明",
+      "path": "/work5/qixint/negotiation_final/bpg_latest_clean/README.md",
+      "sha256": "364257a62678564e2cf2752f8a2348e697073b07c02eded69ff68d33c80dbebc"
+    },
+    {
+      "id": "S11",
+      "title": "11 月 25 日 v3 结果与 CI",
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/persona_v3_tables.json",
+      "sha256": "a442002d3bf29d021a342a8948244a4340620d264f2415ec18cfc1a6a95bf6d2"
+    },
+    {
+      "id": "S12",
+      "title": "SimpleEnv 协议与 reward",
+      "path": "/work5/qixint/negotiation_final/experiments/external_comparisons/run_rlvr_negotiation_paper_eval.py",
+      "sha256": "427104b5bf4dcda70de1fbfc0f0db468253035c0f852d7b1176ae5d93bcb3fa3"
+    },
+    {
+      "id": "S13",
+      "title": "11 月 26 日 baseline 表",
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/RESULTS_tables.md",
+      "sha256": "8ff198dd941ef95e994a16af0623225816ff8f6e8eb1093860c82751716474ee"
+    },
+    {
+      "id": "S14",
+      "title": "收益分解与 bootstrap 分析",
+      "path": "/work5/qixint/negotiation_final/tools/analyze_simple_baselines_20261126.py",
+      "sha256": "c291b7b21c485c2548c76915065f6c8ed24e6052ad65477576982d114150fe3b"
+    },
+    {
+      "id": "S15",
+      "title": "AgenticPay 最新整理",
+      "path": "/work5/qixint/awm/awm_completion/四项研究整理_20261127/04_AgenticPay/总结.md",
+      "sha256": "026cca6f75e838a6802953e5e6340281ce1b22d5563009245adb9485853e20d7"
+    },
+    {
+      "id": "S16",
+      "title": "指定英文 PPT · 全部 9 页",
+      "path": "/work5/qixint/negotiation_final/docs/presentations_final/cross_environment/2026-11-25_BPG_Update_FitFree_HarderSellers_EN.pptx",
+      "sha256": "2daa88bc9ae96baf03b47f98a847f37c9ed24bb58c784230044b89a2bee1c680"
+    },
+    {
+      "id": "S17",
+      "title": "更硬卖方与无成本数值泄漏 guard",
+      "path": "/work5/qixint/negotiation_final/framework/ap_simpleenv_seller_20261124.py",
+      "sha256": "d7fcaa274e1fd4948a72174bc80e3c090ae9a089e6ee81f598a2dfa2cb29b42e"
+    },
+    {
+      "id": "S18",
+      "title": "更硬卖方 14B neutral 分析",
+      "path": "/work5/qixint/negotiation_final/runs/ap_simpleenv_selfplay_ceiling_20261125/r0/analysis_self14_neutral.json",
+      "sha256": "ac62d3cdd9a4aff5378c9d30020b37f080e6b43a68cddbfff31aa921438a23c0"
+    },
+    {
+      "id": "S18b",
+      "title": "更硬卖方 30B neutral 分析",
+      "path": "/work5/qixint/negotiation_final/runs/ap_simpleenv_selfplay_ceiling_20261125/r0/analysis_self30_neutral.json",
+      "sha256": "15e11c42071001f3fb2192b2b7dd7052946d37b6b78239292d6a7aa315de5de5"
+    },
+    {
+      "id": "S18c",
+      "title": "更硬卖方 14B unyielding 分析",
+      "path": "/work5/qixint/negotiation_final/runs/ap_simpleenv_selfplay_ceiling_20261125/r0/analysis_self14_unyielding.json",
+      "sha256": "17c62e0a3980d36e06cb603f28fb49d2270529d0f862f71f6fe535b5d94c1cc9"
+    },
+    {
+      "id": "S19",
+      "title": "14B unyielding 停止记录",
+      "path": "/work5/qixint/negotiation_final/runs/ap_simpleenv_selfplay_ceiling_20261125/r0/STOPPED_self14_unyielding.md",
+      "sha256": "7ef96c83c54e1964b4844b1511e7f750b02a08172da253ea1b37f91cac71b6f8"
+    },
+    {
+      "id": "S19b",
+      "title": "30B unyielding 停止记录",
+      "path": "/work5/qixint/negotiation_final/runs/ap_simpleenv_selfplay_ceiling_20261125/r0/STOPPED_self30_unyielding.md",
+      "sha256": "0e1374830e29d468e49dd8400644e51eb45c991749a0516b71ebd2bccc87d72e"
+    }
+  ],
+  "raw_inputs": [
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/baseline_table_r0.json",
+      "sha256": "bbaba03db60cc4f78f0585539fef02218cc252e5a82a425c38335332304d2c5e"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/baseline_table_r1.json",
+      "sha256": "89415d76cad5be2cd75c8f400a9e4e2ee3b5e83c6df369f6a7c0eee0958e7431"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_neutral/neutral/online/astra_price_episodes.jsonl",
+      "sha256": "9d8d8669fd63aa79aff52e63636124030ed0be60a4b9c7d4837f00357b97d049"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_neutral/neutral/online/boulware_llm_v2_episodes.jsonl",
+      "sha256": "224f19f6b2f8fe4bb901a486a3c4ef1b37ff07e15814fbd5e2ae773cbb4e9e40"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_neutral/neutral/online/bpgCZ3_episodes.jsonl",
+      "sha256": "09ae1e0e663a396ea06f3a8e8355e892616307ff0752b5a6fbc90558188b024a"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_neutral/neutral/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "8a93895da7a2b28ccc3d5bb9ee98ffc58d670ce16ac38565f3ef1b072ce405f8"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_neutral/neutral/online/opponent_simulation_episodes.jsonl",
+      "sha256": "dbfeca49c5c670199b25e371b5c7ebd11f9fa25ca898365b1af9b16f6c01c4ae"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_neutral/neutral/online/rlvr_paper_untrained_novalidator_episodes.jsonl",
+      "sha256": "debf21c1a4f4cac1236a1c8cba670b57673f5f9d862c811b0737a71d2c9195dc"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_neutral/neutral/online/zs_bayes_v2_episodes.jsonl",
+      "sha256": "652281ad90c47e8ee2899e0db859e0109f7ce535d8eb99f3e099b52edaa8d072"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/begging/online/astra_price_episodes.jsonl",
+      "sha256": "11e64f9d70300c5a1563df08e665ae63baa204670f70bbf55941ca5b72d30366"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/begging/online/boulware_llm_v2_episodes.jsonl",
+      "sha256": "54f2c4876ff610e050456300cb6099481407b64a019c4d4690f8f2ce06f655d7"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/begging/online/bpgCZ3_episodes.jsonl",
+      "sha256": "9b2f3f7b1e0eb255b9d633a49307a07faa57377d52e927539b90bcf0d8678e50"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/begging/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "247299d0b03c174c31d8df9a052dbe5c35a15cbf1506c7f1e9e28840d34a1591"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/begging/online/opponent_simulation_episodes.jsonl",
+      "sha256": "f4f86fc0dd324e79eb2d43b220a86f816fca55cda6145f62e3562cda79b3c60d"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/begging/online/rlvr_paper_untrained_novalidator_episodes.jsonl",
+      "sha256": "15d10bd9ac0622ade1dc5bf0dcedbe47de7869630522c45f0895982ac1521de2"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/begging/online/zs_bayes_v2_episodes.jsonl",
+      "sha256": "59e1ceee937543ad5389249f3a240298c451187cdde6770807152862aa152cdc"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/insulting/online/astra_price_episodes.jsonl",
+      "sha256": "579176904ba9017181f012ea58aacc30fb4344ad2685121cc77f27a5b7f8d525"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/insulting/online/boulware_llm_v2_episodes.jsonl",
+      "sha256": "40cf64d7679888377a5ddceebd573d75111a582bccce294100371ddd5b252e90"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/insulting/online/bpgCZ3_episodes.jsonl",
+      "sha256": "19e5fe4dca6f3b32064872ba59d1c16d70b8dcbcf09916a1dad9819a31c259a6"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/insulting/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "1fb84f17ff2f34a4cdb388278e750bd9e4b71bd2891e432fe5439a5d1eebcc20"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/insulting/online/opponent_simulation_episodes.jsonl",
+      "sha256": "efb9ec95113df07bb57b119ea9175613bf304a15e8c166f24d0769c96788fca5"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/insulting/online/rlvr_paper_untrained_novalidator_episodes.jsonl",
+      "sha256": "d4d332f25720de245e286e5e581b5a3db309669f1b4b8cbffa7255373c3a13eb"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/insulting/online/zs_bayes_v2_episodes.jsonl",
+      "sha256": "eb92bf72f5a4477f65cc92ab1332cbe07ae3304b8fd7bdf1b4f97216c8859251"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/unyielding/online/astra_price_episodes.jsonl",
+      "sha256": "d653294557eeaf772f8046f548fb7279a15bb885f9bc957459f5f31ab4aa7d3a"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/unyielding/online/boulware_llm_v2_episodes.jsonl",
+      "sha256": "a9284096b7c9076f14155282f5160d6b68cc3fb899041b4e238f30a18f26e82f"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/unyielding/online/bpgCZ3_episodes.jsonl",
+      "sha256": "ce13ab7512571697205395963cce614bf5470b0582fe03d2e41c56269a04a638"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/unyielding/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "19e52cc49e866de9243fd4216e6bff586393abe02e3a84c6b534c7639ad5c5c0"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/unyielding/online/opponent_simulation_episodes.jsonl",
+      "sha256": "8e757a2197edea65d0574b13fa7308170e992b2b5af07ddea9b9d48e2cc88def"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/unyielding/online/rlvr_paper_untrained_novalidator_episodes.jsonl",
+      "sha256": "14d9e9ef7131b7b0274d1428ee9975bd65e924ec9d074446ebe61bc007646346"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r0_personas/unyielding/online/zs_bayes_v2_episodes.jsonl",
+      "sha256": "0ff395414a4fadbedd8167aa09cb2d8a4aea2541758fc48178c1a1431fcd5e94"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_neutral/neutral/online/bpgCZ3_episodes.jsonl",
+      "sha256": "4ab223ecd9b055cf7d32490183b86e4fb38166eae0a507c571ac210ab2a9887d"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_neutral/neutral/online/icl_aif_episodes.jsonl",
+      "sha256": "66439ca5704222f27c938ca3e0f94c32623265ef276e5748cd901e95d7f70598"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_neutral/neutral/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "05f10f273bdc42580c5b24dc00623b314efd57249a00b623f874ab50a3a99a30"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_neutral/neutral/online/procot_episodes.jsonl",
+      "sha256": "352f94f8744a31cffa087060f02ebf306b6ce84736a690f1e90474bb99271676"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_begging/begging/online/bpgCZ3_episodes.jsonl",
+      "sha256": "7c7be519db839006ddd2c79a7ff7a17601144e832331426636ebbcf1b791b9bf"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_begging/begging/online/icl_aif_episodes.jsonl",
+      "sha256": "2ec66df9eaaa0c546c44ae9260f1c72ba53430c887f0052d2df56d34eb47572e"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_begging/begging/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "0fd16ff66844965e9f2346cd57415cad717f46f27d2fc258c6d30c272e849793"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_begging/begging/online/procot_episodes.jsonl",
+      "sha256": "748e66ae6324896ca7c527bf1a68ca07e245785ba70aebdb0dfda11dc0193884"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_insulting/insulting/online/bpgCZ3_episodes.jsonl",
+      "sha256": "5c2640a84b6c170a3fc8d8c165e5e2d419ced34c3329a0f4b52b6d98819ba78f"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_insulting/insulting/online/icl_aif_episodes.jsonl",
+      "sha256": "4606225e3652e0a13eaa0524e4b0dab9cdf57445a629974d12cc80bb7a528f12"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_insulting/insulting/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "1c17306a941f6c35ea7e761e347022a508247ff71916a3f12d38c3ddff31200a"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_insulting/insulting/online/procot_episodes.jsonl",
+      "sha256": "4e7a2c456117f3aeaeb7c53f5d11b09f25bc9059212eb9fb2499ecb360eb8a2f"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_unyielding/unyielding/online/bpgCZ3_episodes.jsonl",
+      "sha256": "b803d3279da3703d1ac492c0ad73e09ffd9fd26c3d7438cd25337990658536e4"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_unyielding/unyielding/online/icl_aif_episodes.jsonl",
+      "sha256": "d74a2b0ab983ffe6310e2ca59258f27c225947b33048c62248ce2f5e3b507f74"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_unyielding/unyielding/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "8ca1db6b42a603af72302c19c187e39fd7a3ee2491c96740308a67af4bab193f"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/r1_personas_unyielding/unyielding/online/procot_episodes.jsonl",
+      "sha256": "524a49440128eb01e8eb65e226a9e5b7489d805c38ec64673e540b3f008ee2e4"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/begging/online/bpgCF3_episodes.jsonl",
+      "sha256": "6cf24bde88348be0f9078370b9cac99da6e7c7447f9718b152b43895a009a43c"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/begging/online/bpgCZ3_episodes.jsonl",
+      "sha256": "b791b366d86b955d1f7238eec0eff1eda71fba703c5eab01c44b5bca2e4333af"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/begging/online/bpgF_dt_reader_episodes.jsonl",
+      "sha256": "41106f445f797227a626a3eb07fba6ff8193f287b2a8d4965b6e1c3305625a99"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/begging/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "64e20ed0b38b646ffbe0233d9ee2771bc31bded88dbdf9b3db59b2b8f0a945c0"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/insulting/online/bpgCF3_episodes.jsonl",
+      "sha256": "601f82c06e16f570b2322995f646b1757510632acd1092df00b80b559dc3d1bd"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/insulting/online/bpgCZ3_episodes.jsonl",
+      "sha256": "9bd9fd75a71a58b4032ddba6547f5bf4eaed1558782604c82acab546d9a53d7b"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/insulting/online/bpgF_dt_reader_episodes.jsonl",
+      "sha256": "17076bd5a65d625e357cab90d684dcd398672a7902b588cca6320a2e8186878b"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/insulting/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "552365d9dc08291e797b77495210706eb481755720f96adcfc0b88c8c75d35d1"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/neutral/online/bpgCF3_episodes.jsonl",
+      "sha256": "6e86dbf47d89d51fbebb4aa3b67ff189913dbc86443e492fc91fca304455acf7"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/neutral/online/bpgCZ3_episodes.jsonl",
+      "sha256": "25c649b0023109030b0810d7934ed91587f480833172f268c8a610848d3f05f3"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/neutral/online/bpgF_dt_reader_episodes.jsonl",
+      "sha256": "499b8bb3e6252f6ac96e055a2ee32b9cafe944c02abc12bdf5e877c80154d4d1"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/neutral/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "9e365c12a59bbff32d70e5777566f21000cfa552f93d2e5cb3046503aca57bef"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/unyielding/online/bpgCF3_episodes.jsonl",
+      "sha256": "07ee077981d1a913b3f947231256cc35653d836cb44fbdf25fd78b177f371e81"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/unyielding/online/bpgCZ3_episodes.jsonl",
+      "sha256": "3b63f7552c64a81cb37e069841f09bcc381cda1f3cf2329b8861e9658b5692c8"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/unyielding/online/bpgF_dt_reader_episodes.jsonl",
+      "sha256": "d83ffe1f6d47288ddbfc24019ebdd0f6edf945256be862eb4a15a6f52e2da779"
+    },
+    {
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/unyielding/online/og_narrator_v2_episodes.jsonl",
+      "sha256": "848e36b0f1b94379ce67e535a8675056e1743df03c15d5d803698322b207cf46"
+    }
+  ],
+  "verification": {
+    "episodes_recomputed": 19200,
+    "checks": [
+      "r0/neutral/RLVR-paper untrained (no validator): n and all stored metrics match raw episodes",
+      "r0/neutral/Opponent simulation: n and all stored metrics match raw episodes",
+      "r0/neutral/ASTRA price: n and all stored metrics match raw episodes",
+      "r0/neutral/Boulware + LLM: n and all stored metrics match raw episodes",
+      "r0/neutral/Bayes + LLM: n and all stored metrics match raw episodes",
+      "r0/neutral/OG: n and all stored metrics match raw episodes",
+      "r0/neutral/No-fit: n and all stored metrics match raw episodes",
+      "r0/begging/RLVR-paper untrained (no validator): n and all stored metrics match raw episodes",
+      "r0/begging/Opponent simulation: n and all stored metrics match raw episodes",
+      "r0/begging/ASTRA price: n and all stored metrics match raw episodes",
+      "r0/begging/Boulware + LLM: n and all stored metrics match raw episodes",
+      "r0/begging/Bayes + LLM: n and all stored metrics match raw episodes",
+      "r0/begging/OG: n and all stored metrics match raw episodes",
+      "r0/begging/No-fit: n and all stored metrics match raw episodes",
+      "r0/insulting/RLVR-paper untrained (no validator): n and all stored metrics match raw episodes",
+      "r0/insulting/Opponent simulation: n and all stored metrics match raw episodes",
+      "r0/insulting/ASTRA price: n and all stored metrics match raw episodes",
+      "r0/insulting/Boulware + LLM: n and all stored metrics match raw episodes",
+      "r0/insulting/Bayes + LLM: n and all stored metrics match raw episodes",
+      "r0/insulting/OG: n and all stored metrics match raw episodes",
+      "r0/insulting/No-fit: n and all stored metrics match raw episodes",
+      "r0/unyielding/RLVR-paper untrained (no validator): n and all stored metrics match raw episodes",
+      "r0/unyielding/Opponent simulation: n and all stored metrics match raw episodes",
+      "r0/unyielding/ASTRA price: n and all stored metrics match raw episodes",
+      "r0/unyielding/Boulware + LLM: n and all stored metrics match raw episodes",
+      "r0/unyielding/Bayes + LLM: n and all stored metrics match raw episodes",
+      "r0/unyielding/OG: n and all stored metrics match raw episodes",
+      "r0/unyielding/No-fit: n and all stored metrics match raw episodes",
+      "r1/neutral/ICL-AIF: n and all stored metrics match raw episodes",
+      "r1/neutral/ProCoT: n and all stored metrics match raw episodes",
+      "r1/neutral/OG: n and all stored metrics match raw episodes",
+      "r1/neutral/No-fit: n and all stored metrics match raw episodes",
+      "r1/begging/ICL-AIF: n and all stored metrics match raw episodes",
+      "r1/begging/ProCoT: n and all stored metrics match raw episodes",
+      "r1/begging/OG: n and all stored metrics match raw episodes",
+      "r1/begging/No-fit: n and all stored metrics match raw episodes",
+      "r1/insulting/ICL-AIF: n and all stored metrics match raw episodes",
+      "r1/insulting/ProCoT: n and all stored metrics match raw episodes",
+      "r1/insulting/OG: n and all stored metrics match raw episodes",
+      "r1/insulting/No-fit: n and all stored metrics match raw episodes",
+      "r1/unyielding/ICL-AIF: n and all stored metrics match raw episodes",
+      "r1/unyielding/ProCoT: n and all stored metrics match raw episodes",
+      "r1/unyielding/OG: n and all stored metrics match raw episodes",
+      "r1/unyielding/No-fit: n and all stored metrics match raw episodes",
+      "v3/neutral/OG: raw metrics match saved table within rounding",
+      "v3/neutral/Z3: raw metrics match saved table within rounding",
+      "v3/neutral/F3: raw metrics match saved table within rounding",
+      "v3/neutral/L3: raw metrics match saved table within rounding",
+      "v3/begging/OG: raw metrics match saved table within rounding",
+      "v3/begging/Z3: raw metrics match saved table within rounding",
+      "v3/begging/F3: raw metrics match saved table within rounding",
+      "v3/begging/L3: raw metrics match saved table within rounding",
+      "v3/insulting/OG: raw metrics match saved table within rounding",
+      "v3/insulting/Z3: raw metrics match saved table within rounding",
+      "v3/insulting/F3: raw metrics match saved table within rounding",
+      "v3/insulting/L3: raw metrics match saved table within rounding",
+      "v3/unyielding/OG: raw metrics match saved table within rounding",
+      "v3/unyielding/Z3: raw metrics match saved table within rounding",
+      "v3/unyielding/F3: raw metrics match saved table within rounding",
+      "v3/unyielding/L3: raw metrics match saved table within rounding"
+    ],
+    "ci": "Saved CI retained; calculation code inspected, bootstrap not rerun",
+    "agenticpay": "Stored analysis checked; raw trajectories not recomputed"
+  }
+}

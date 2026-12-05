@@ -1,0 +1,93 @@
+{
+  "_comment": [
+    "Paper reproduction config for arXiv 2602.19309 (ICML 2026),",
+    "'Scaling Inference-Time Computation via Opponent Simulation'.",
+    "",
+    "Paper setup, confirmed from the PDF (2026-09-22):",
+    "  focal agent   = Claude Sonnet 4 | Qwen3-Coder-480B-A35B-Instruct | Llama-3.3-70B-Instruct",
+    "  opponent model (the simulator pi^oppo) = SAME base LLM as the focal agent",
+    "  actual opponent = Gemini-2.5-Flash (all Table 1 rows)",
+    "  N = 5, horizon H = 10, 10 runs x 20 episodes, seller cost 43 / buyer budget 63",
+    "",
+    "Credentials are read from the environment ONLY. Never put a key in this file.",
+    "Copy to configs/os_reproduction.json (gitignored) and fill in endpoints."
+  ],
+
+  "credentials_required": {
+    "OPENAI_API_KEY": "used for every OpenAI-compatible endpoint (OpenRouter / DeepInfra / Together / local vLLM)",
+    "GOOGLE_API_KEY": "Gemini opponent, from https://aistudio.google.com  (free tier: ~1500 requests/day on Flash)",
+    "ANTHROPIC_API_KEY": "only if a Claude focal row is attempted; see claude_note below"
+  },
+
+  "claude_note": {
+    "paper_model": "Claude Sonnet 4 (claude-sonnet-4-20250514)",
+    "status": "DEPRECATED - API calls stopped being accepted on 2026-06-15",
+    "implication": "The paper's Claude row cannot be reproduced as published. Any Claude run must be labelled a substitution (e.g. Claude Sonnet 5), not a reproduction.",
+    "not_the_same_as": "Claude Sonnet 4.6 - a different, later model"
+  },
+
+  "focal_candidates": {
+    "qwen3_coder_480b": {
+      "paper_row": "Qwen3",
+      "paper_buyer_delta_over_baseline": "+10.04 +/- 2.03",
+      "model_spec": "openai@https://openrouter.ai/api/v1:qwen/qwen3-coder",
+      "price_per_mtok": {"input": 0.22, "output": 1.80},
+      "caution": "OpenRouter routes across providers; pin one provider for reproducibility. DeepInfra's variant is FP4-quantised - note it if used."
+    },
+    "llama_3_3_70b": {
+      "paper_row": "Llama-3.3",
+      "paper_buyer_delta_over_baseline": "+4.80",
+      "model_spec": "openai@https://openrouter.ai/api/v1:meta-llama/llama-3.3-70b-instruct",
+      "price_per_mtok": {"input": 0.10, "output": 0.32},
+      "caution": "Prices vary ~8.6x across the 10 providers OpenRouter routes to; pin one."
+    },
+    "local_qwen3_30b_a3b": {
+      "paper_row": "none - this is OUR model, kept as the scale control",
+      "model_spec": "openai@http://127.0.0.1:8002/v1:Qwen3-30B-A3B-Instruct-2507-base",
+      "price_per_mtok": {"input": 0.0, "output": 0.0},
+      "caution": "30B total / 3B active vs the paper's 480B total / 35B active. Roughly 1/12 the active parameters."
+    }
+  },
+
+  "opponent": {
+    "paper_default": "Gemini-2.5-Flash",
+    "model_spec": "google:gemini-2.5-flash",
+    "price_per_mtok": {"input": 0.30, "output": 2.50},
+    "free_tier": "~1500 requests/day, 5-15 rpm - enough for a pilot, not for the full matrix"
+  },
+
+  "arms": [
+    {"method": "baseline_zero_shot", "focal_policy": "auto", "note": "paper 'Baseline' (zero-shot); the delta everything else is measured against"},
+    {"method": "baseline_thinking", "focal_policy": "auto", "note": "paper 'Baseline w. Thinking'"},
+    {"method": "bon_eval", "focal_policy": "auto", "note": "paper 'BoN-eval'"},
+    {"method": "bon_simulation", "focal_policy": "auto", "note": "paper 'BoN-simulation'"},
+    {"method": "bon_oppo_iid", "focal_policy": "auto", "note": "paper 'BoN-oppo (iid)'"},
+    {"method": "opponent_simulation_paper", "focal_policy": "auto", "note": "paper 'BoN-oppo' - the main method"}
+  ],
+
+  "protocol": {
+    "settings": ["buyer", "seller"],
+    "runs": 10,
+    "episodes_per_run": 20,
+    "max_turns": 10,
+    "candidate_count": 5,
+    "protocol_mode": "normalize_retry",
+    "protocol_mode_note": "raw preserves the paper protocol but loses ~50% of episodes to upstream parse failures with smaller models; normalize_retry applies deterministic FORMAT-only repair to both arms equally and must be reported.",
+    "seed": 20260805
+  },
+
+  "pilot_first": {
+    "runs": 1,
+    "episodes_per_run": 20,
+    "arms": ["baseline_zero_shot", "opponent_simulation_paper"],
+    "purpose": "confirm multi-round bargaining actually occurs (authors average 6.01 iterations/episode; our local 3B-active model collapses to 2.47) before spending on the full matrix",
+    "estimated_cost_usd": {"qwen3_coder_480b": "3-5", "llama_3_3_70b": "1-2"}
+  },
+
+  "estimated_full_matrix_cost_usd": {
+    "_basis": "6 arms x 10 runs x 20 episodes, BoN arms ~10 focal calls per decision, ~5 decisions per episode => ~34k focal calls, ~170M input + ~27M output tokens",
+    "llama_3_3_70b": 26,
+    "qwen3_coder_480b": 86,
+    "gemini_opponent": 15
+  }
+}

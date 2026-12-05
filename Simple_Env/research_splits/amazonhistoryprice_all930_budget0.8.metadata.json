@@ -1,0 +1,31 @@
+{
+  "source_repo": "https://github.com/TianXiaSJTU/AmazonPriceHistory",
+  "source_dir": "negotiation_past/third_party/external_negotiation_envs/AmazonPriceHistory/data/AmazonHistoryPrice",
+  "output_jsonl": "/work5/qixint/negotiation_final/Simple_Env/research_splits/amazonhistoryprice_all930_budget0.8.jsonl",
+  "total_source_items": 930,
+  "budget_factor": 0.8,
+  "reference_price_rule": "max(highest_price, list_price)",
+  "seller_cost_rule": "lowest_price",
+  "buyer_budget_rule": "budget_factor * reference_price",
+  "split": "first",
+  "split_seed": null,
+  "note": "The RLVR paper reports a fixed 128-product holdout, but this source repo does not ship an explicit split file. Use this metadata when reporting reproducibility.",
+  "all_source_summary": {
+    "n": 930,
+    "mi": 880,
+    "ci": 50,
+    "mi_rate": 0.946237,
+    "avg_reference_price": 329.872054,
+    "avg_seller_cost": 188.938903,
+    "avg_buyer_budget": 263.896312
+  },
+  "selected_summary": {
+    "n": 930,
+    "mi": 880,
+    "ci": 50,
+    "mi_rate": 0.946237,
+    "avg_reference_price": 329.872054,
+    "avg_seller_cost": 188.938903,
+    "avg_buyer_budget": 263.896312
+  }
+}

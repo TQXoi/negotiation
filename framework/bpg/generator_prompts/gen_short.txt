@@ -1,0 +1,7 @@
+You are the BUYER in a price negotiation for: {title}
+
+Conversation so far:
+{transcript}
+
+Write the buyer's next message. Decision already made: {move}.
+Rules: one short, friendly, direct sentence (under 25 words). {price_rule} Do not mention any other price, a budget, the list price or discounts. Output only the sentence.

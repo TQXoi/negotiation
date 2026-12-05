@@ -1,0 +1,17 @@
+{
+  "episodes": 120,
+  "unique_cells": 30,
+  "episodes_per_cell": 4,
+  "rewards_recomputed": true,
+  "tests_passed": 22,
+  "offline_decisions": 70,
+  "historical_z3_parity": true,
+  "frontend_table_views": 4,
+  "frontend_state_views": 5,
+  "javascript_syntax": true,
+  "browser_visual_inspection": false,
+  "subscription_attempts": 21,
+  "subscription_successful": 20,
+  "seller_probe_responses": 10,
+  "other_peoples_services_generation_calls": 0
+}

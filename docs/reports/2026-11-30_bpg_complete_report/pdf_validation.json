@@ -1,0 +1,41 @@
+{
+  "source_sha256": "bfba1447dcca151b3c2fc3a24e65263f412558d72efe2f71a5baf04cc1e61475",
+  "pdf_sha256": "0bf21282150c5af6f136890757ca4a6bad6c564653fedf1560d61e530a4b8a07",
+  "pages": 23,
+  "bytes": 1974265,
+  "pdf_outline_entries": 58,
+  "report_sections": 15,
+  "embedded_image_instances": 7,
+  "figure_pages": [
+    5,
+    7,
+    9,
+    10,
+    12,
+    16,
+    18
+  ],
+  "missing_text_blocks": [],
+  "out_of_page_text": [],
+  "extracted_characters": 26484,
+  "empty_pages": [],
+  "export_date_shanghai": "2026-12-03",
+  "evidence_cutoff": "2026-11-29",
+  "new_model_calls": 0,
+  "toc_destinations_checked": 15,
+  "toc_link_annotations": 45,
+  "fonts": [
+    {
+      "xref": 249,
+      "name": "BNYLPD+ReportCJK",
+      "embedded_bytes": 907220
+    },
+    {
+      "xref": 253,
+      "name": "HMHNSD+ReportCJK-Bold",
+      "embedded_bytes": 846328
+    }
+  ],
+  "visual_review": "All 23 pages reviewed in contact sheets; full-size result and ablation pages checked. No clipped text, missing images, or blank pages observed.",
+  "checks_passed": true
+}

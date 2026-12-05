@@ -1,0 +1,18 @@
+<section id="strong-results">
+<div class="head"><p class="eyebrow">03 · 更强卖方</p><h2>结果：空间扩大到约 20 分，BPG 有正有负</h2></div>
+<table class="tbl">
+<tr class="h"><th style="width:22%">组合 · 人设</th><th style="width:10%">OG</th><th style="width:12%">免拟合 BPG</th><th style="width:10%">oracle</th><th style="width:24%">BPG − OG</th><th style="width:22%">oracle − OG</th></tr>
+<tr><td>14B · neutral</td><td>73.25</td><td>81.99</td><td>92.91</td><td>+8.74 [−0.62, +18.53]</td><td>+19.66 [+9.70, +29.79]</td></tr>
+<tr><td>30B · neutral</td><td>67.70</td><td>65.57</td><td>89.04</td><td>−2.14 [−11.86, +5.50]</td><td>+21.34 [+9.67, +34.47]</td></tr>
+<tr><td>14B · unyielding</td><td>40.16</td><td>36.36</td><td>未完成</td><td>−3.81 [−9.23, +0.82]</td><td>—</td></tr>
+</table>
+<table class="tbl">
+<tr class="h"><th style="width:22%">组合 · 人设</th><th style="width:26%">价格质量 OG / BPG / oracle</th><th style="width:26%">平均轮数 OG / BPG / oracle</th><th style="width:26%">不成交 OG / BPG / oracle</th></tr>
+<tr><td>14B · neutral</td><td>0.77 / 0.80 / 0.98</td><td>10.9 / 9.3 / 6.5</td><td>2 / 0 / 0（走人）</td></tr>
+<tr><td>30B · neutral</td><td>0.83 / 0.76 / 0.98</td><td>8.6 / 8.0 / 6.5</td><td>5 / 5 / 1（走人）</td></tr>
+<tr><td>14B · unyielding</td><td>0.26 / 0.20 / —</td><td>18.9 / 17.9 / —</td><td>5 / 6 / —（到轮数上限）</td></tr>
+</table>
+<p class="note">27 个任务，1 个 seed，区间为 95% bootstrap。30B unyielding 未运行、14B unyielding 的 oracle 未跑完：GPU 已让给 SimpleEnv。</p>
+<div class="pg"></div>
+<aside>两组都满足事先定的“更难”判据：OG 价格质量从旧卖方的 0.96 降到 0.77 到 0.83，30B 下近两成任务被卖家走人。oracle 比 OG 高约 20 分。BPG 在 14B 上高 8.7，在 30B 上低 2.1，区间都跨过 0。unyielding 下双方都只有约 40 分。</aside>
+</section>

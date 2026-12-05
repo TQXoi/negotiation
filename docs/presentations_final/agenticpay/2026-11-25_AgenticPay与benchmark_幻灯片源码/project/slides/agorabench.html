@@ -1,0 +1,20 @@
+<section id="agorabench">
+<div class="head"><p class="eyebrow">04 · benchmark 本身</p><h2>追加 AgoraBench：只评测买方的砍价 benchmark</h2></div>
+<div class="cols64">
+<div class="stack">
+<ul class="ul-sm">
+<li>MERIT / AgoraBench（arXiv 2602.10467，ACL 2026）</li>
+<li>LLM 卖家；9 种市场设定（vanilla、欺骗、负面、垄断、分期，以及多商品替代），每个市场 10 个商品；卖家会走人</li>
+<li>协议是 Thought / Talk / Action，和 SimpleEnv 相同</li>
+<li>指标：每笔成交 1.0139·u + 0.8812·n + 1.1049，u、n 为成交价在预算、标价与成本之间的位置；不成交记 0</li>
+<li>注意：卖家守成本只靠提示词，低于成本的成交原版记满分，我们记为无效；仓库无 License，只 import、不复制代码</li>
+</ul>
+</div>
+<div class="stack">
+<div class="card"><p class="lbl">论文自带的 OG 基线</p><p class="big">1.423</p><p class="txt">成交率 50.4%；GPT-5.1 买方 1.849（成交 99.6%）。OG 远非最优，有空间。</p></div>
+<div class="card accent"><p class="lbl">接入状态</p><p class="txt">已接好、测试通过、判据已冻结，待你同意后运行：vanilla 市场，10 商品 × 10 场，比较 AgoraBench 自带 OG、我们的 OG 和免拟合 BPG。</p></div>
+</div>
+</div>
+<div class="pg"></div>
+<aside>AgoraBench 是调研里最接近现成可用的：只评测买方，卖家会走人，而且自带 OG 基线，OG 成交率只有一半，说明有空间。我们把卖家换成本地 30B，买方换成我们的 OG 和 BPG，BPG 决定价格、14B 写对话。主判据是 BPG 减 OG，低于成本的成交记为无效。</aside>
+</section>

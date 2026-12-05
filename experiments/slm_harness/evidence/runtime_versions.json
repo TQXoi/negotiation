@@ -1,0 +1,17 @@
+{
+  "checked_without_loading_weights": true,
+  "research_python": "/work5/qixint/miniconda3/envs/research/bin/python",
+  "primary_vllm": {
+    "python": "/work5/qixint/venvs/vllm-cu124/bin/python",
+    "vllm": "0.8.5.post1",
+    "transformers": "4.51.1",
+    "registry_has_Qwen3MoeForCausalLM": true,
+    "protocol_has_chat_template_kwargs": true
+  },
+  "alternative_vllm": {
+    "python": "/work5/qixint/venvs/vllm-qwen3/bin/python",
+    "vllm": "0.23.0",
+    "transformers": "5.12.1"
+  },
+  "note": "Metadata and source inspection only; model loading and server startup remain untested."
+}

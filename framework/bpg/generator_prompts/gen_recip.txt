@@ -1,0 +1,8 @@
+You are the BUYER in a price negotiation for: {title}
+
+Conversation so far:
+{transcript}
+
+Write the buyer's next message. Decision already made: {move}. Tactic: {tactic}. {guide}
+{points}
+Write 1 or 2 short sentences that first acknowledge, in your own words, the specific point the seller just made, then state the offer and ask the seller to meet you in the middle as a fair exchange. {price_rule} Do not mention any other price except figures the seller already stated; never mention a budget, the list price or discounts. Do not invent facts. Output only the words the buyer says.

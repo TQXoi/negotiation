@@ -1,0 +1,111 @@
+{
+  "sources": {
+    "runs/simple/concession_20261125/persona_v3_r0/persona_v3_tables.json": "a442002d3bf29d021a342a8948244a4340620d264f2415ec18cfc1a6a95bf6d2",
+    "runs/simple/baselines_20261126/baseline_table_r0.json": "bbaba03db60cc4f78f0585539fef02218cc252e5a82a425c38335332304d2c5e",
+    "runs/simple/baselines_20261126/baseline_table_r1.json": "89415d76cad5be2cd75c8f400a9e4e2ee3b5e83c6df369f6a7c0eee0958e7431",
+    "runs/ap_simpleenv_selfplay_ceiling_20261125/r0/analysis_self14_neutral.json": "ac62d3cdd9a4aff5378c9d30020b37f080e6b43a68cddbfff31aa921438a23c0",
+    "runs/ap_simpleenv_selfplay_ceiling_20261125/r0/analysis_self30_neutral.json": "15e11c42071001f3fb2192b2b7dd7052946d37b6b78239292d6a7aa315de5de5",
+    "runs/ap_simpleenv_selfplay_ceiling_20261125/r0/analysis_self14_unyielding.json": "17c62e0a3980d36e06cb603f28fb49d2270529d0f862f71f6fe535b5d94c1cc9",
+    "docs/reviews/2026-11-28_bpg_ablation_frontier/results.json": "cf1709b4388075e23ab7bfa162f7e5b6282752561b84abd6b1aa91b0cd92e9d7",
+    "runs/simple/concession_20261125/persona_v3_r0/neutral/online/og_narrator_v2_episodes.jsonl": "9e365c12a59bbff32d70e5777566f21000cfa552f93d2e5cb3046503aca57bef",
+    "runs/simple/concession_20261125/persona_v3_r0/neutral/online/bpgCZ3_episodes.jsonl": "25c649b0023109030b0810d7934ed91587f480833172f268c8a610848d3f05f3",
+    "runs/simple/concession_20261125/persona_v3_r0/neutral/online/bpgCF3_episodes.jsonl": "6e86dbf47d89d51fbebb4aa3b67ff189913dbc86443e492fc91fca304455acf7",
+    "runs/simple/concession_20261125/persona_v3_r0/neutral/online/bpgF_dt_reader_episodes.jsonl": "499b8bb3e6252f6ac96e055a2ee32b9cafe944c02abc12bdf5e877c80154d4d1",
+    "runs/simple/concession_20261125/persona_v3_r0/begging/online/og_narrator_v2_episodes.jsonl": "64e20ed0b38b646ffbe0233d9ee2771bc31bded88dbdf9b3db59b2b8f0a945c0",
+    "runs/simple/concession_20261125/persona_v3_r0/begging/online/bpgCZ3_episodes.jsonl": "b791b366d86b955d1f7238eec0eff1eda71fba703c5eab01c44b5bca2e4333af",
+    "runs/simple/concession_20261125/persona_v3_r0/begging/online/bpgCF3_episodes.jsonl": "6cf24bde88348be0f9078370b9cac99da6e7c7447f9718b152b43895a009a43c",
+    "runs/simple/concession_20261125/persona_v3_r0/begging/online/bpgF_dt_reader_episodes.jsonl": "41106f445f797227a626a3eb07fba6ff8193f287b2a8d4965b6e1c3305625a99",
+    "runs/simple/concession_20261125/persona_v3_r0/insulting/online/og_narrator_v2_episodes.jsonl": "552365d9dc08291e797b77495210706eb481755720f96adcfc0b88c8c75d35d1",
+    "runs/simple/concession_20261125/persona_v3_r0/insulting/online/bpgCZ3_episodes.jsonl": "9bd9fd75a71a58b4032ddba6547f5bf4eaed1558782604c82acab546d9a53d7b",
+    "runs/simple/concession_20261125/persona_v3_r0/insulting/online/bpgCF3_episodes.jsonl": "601f82c06e16f570b2322995f646b1757510632acd1092df00b80b559dc3d1bd",
+    "runs/simple/concession_20261125/persona_v3_r0/insulting/online/bpgF_dt_reader_episodes.jsonl": "17076bd5a65d625e357cab90d684dcd398672a7902b588cca6320a2e8186878b",
+    "runs/simple/concession_20261125/persona_v3_r0/unyielding/online/og_narrator_v2_episodes.jsonl": "848e36b0f1b94379ce67e535a8675056e1743df03c15d5d803698322b207cf46",
+    "runs/simple/concession_20261125/persona_v3_r0/unyielding/online/bpgCZ3_episodes.jsonl": "3b63f7552c64a81cb37e069841f09bcc381cda1f3cf2329b8861e9658b5692c8",
+    "runs/simple/concession_20261125/persona_v3_r0/unyielding/online/bpgCF3_episodes.jsonl": "07ee077981d1a913b3f947231256cc35653d836cb44fbdf25fd78b177f371e81",
+    "runs/simple/concession_20261125/persona_v3_r0/unyielding/online/bpgF_dt_reader_episodes.jsonl": "d83ffe1f6d47288ddbfc24019ebdd0f6edf945256be862eb4a15a6f52e2da779"
+  },
+  "verification": [
+    {
+      "group": "neutral/OG",
+      "episodes": 512,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "neutral/Z3",
+      "episodes": 512,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "neutral/F3",
+      "episodes": 512,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "neutral/L3",
+      "episodes": 512,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "begging/OG",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "begging/Z3",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "begging/F3",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "begging/L3",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "insulting/OG",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "insulting/Z3",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "insulting/F3",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "insulting/L3",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "unyielding/OG",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "unyielding/Z3",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "unyielding/F3",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    },
+    {
+      "group": "unyielding/L3",
+      "episodes": 256,
+      "check": "raw mean and item count match v3 table"
+    }
+  ],
+  "raw_episodes_checked": 5120,
+  "scope": "v3 means/item counts recomputed; CIs retained from original analysis, AP analyses not recomputed; no inference"
+}

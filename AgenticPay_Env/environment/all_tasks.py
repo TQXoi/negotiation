@@ -15,6 +15,8 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import json
+import math
+import os
 import re
 import statistics
 import sys
@@ -51,6 +53,13 @@ TASK_FAMILIES = [
     "multi_buyer_multi_products_multi_seller",
 ]
 
+# The upstream Task14 taxi script copies Task4's summary `task` label while
+# saving its output under the Task14 script name. Keep the exception explicit
+# so summary validation still rejects unrelated task outputs.
+UPSTREAM_SUMMARY_TASK_ALIASES = {
+    "single_buyer_product_seller/Task14_s11_taxi_1.py": "Task4_s1_taxi_ride_negotiation",
+}
+
 
 @dataclass
 class AllTasksRunConfig:
@@ -76,8 +85,9 @@ class AllTasksRunConfig:
 
 def run_all_tasks(config: AllTasksRunConfig, *, dry_run: bool = False) -> Dict[str, Any]:
     # The upstream task scripts rely on global Python/NumPy/Torch RNG state.
-    # Reset it once per run so migrations and later paired comparisons are
-    # reproducible instead of silently ignoring AgenticPay_Env.eval --seed.
+    # Reset at the run boundary and again before each task. Otherwise earlier
+    # variants/tasks consume the RNG stream and nominally paired task/seed
+    # cells start from different random states.
     set_seed(config.seed)
     config.output_dir.mkdir(parents=True, exist_ok=True)
     task_paths = filter_task_paths(
@@ -86,6 +96,9 @@ def run_all_tasks(config: AllTasksRunConfig, *, dry_run: bool = False) -> Dict[s
     if config.limit is not None:
         task_paths = task_paths[: config.limit]
     config.buyer_variants = parse_buyer_variants(",".join(config.buyer_variants))
+    request_seed_base_raw = os.environ.get("NEGOTIATION_REQUEST_SEED_BASE")
+    request_seed_base = int(request_seed_base_raw) if request_seed_base_raw else None
+    context_policy = _context_policy_from_env()
     payload = {
         "config": _jsonable_config(config),
         "num_tasks": len(task_paths),
@@ -131,9 +144,12 @@ def run_all_tasks(config: AllTasksRunConfig, *, dry_run: bool = False) -> Dict[s
                     config.seller_model,
                     config.seller_variant,
                     config.focal_buyer_index,
+                    config.seed,
+                    request_seed_base,
                 )
                 if key in completed:
                     continue
+                set_seed(config.seed)
                 start_time = time.time()
                 log_buffer = StringIO()
                 try:
@@ -169,6 +185,22 @@ def run_all_tasks(config: AllTasksRunConfig, *, dry_run: bool = False) -> Dict[s
                     summary_data = _normalize_upstream_summary(
                         _read_json(summary_path) if summary_path else {}
                     )
+                    native_task = summary_data.get("task")
+                    if summary_path is None or not _native_summary_matches_task(
+                        summary_data, task_path
+                    ):
+                        raise RuntimeError(
+                            f"Missing or mismatched native summary for {rel}: "
+                            f"{summary_path}; native task={native_task!r}"
+                        )
+                    if summary_data.get("status") == "error" or summary_data.get("error"):
+                        raise RuntimeError(
+                            f"Native task returned an infrastructure error for {rel}: "
+                            f"{summary_data.get('error')!r}"
+                        )
+                    score = summary_data.get("buyer_score")
+                    if not isinstance(score, (int, float)) or not math.isfinite(float(score)):
+                        raise RuntimeError(f"Missing native BuyerScore for {rel}: {score!r}")
                     focal_metrics = _focal_buyer_metrics(
                         summary_data, config.focal_buyer_index
                     )
@@ -178,6 +210,9 @@ def run_all_tasks(config: AllTasksRunConfig, *, dry_run: bool = False) -> Dict[s
                         "task_path": rel,
                         "task_family": task_path.parent.name,
                         "task_index": idx,
+                        "seed": config.seed,
+                        "request_seed_base": request_seed_base,
+                        "context_policy": context_policy,
                         "buyer_variant": variant,
                         "seller_variant": config.seller_variant,
                         "buyer_model_spec": config.buyer_model,
@@ -214,6 +249,9 @@ def run_all_tasks(config: AllTasksRunConfig, *, dry_run: bool = False) -> Dict[s
                         "task_path": rel,
                         "task_family": task_path.parent.name,
                         "task_index": idx,
+                        "seed": config.seed,
+                        "request_seed_base": request_seed_base,
+                        "context_policy": context_policy,
                         "buyer_variant": variant,
                         "seller_variant": config.seller_variant,
                         "buyer_model_spec": config.buyer_model,
@@ -308,12 +346,16 @@ def _normalize_upstream_summary(summary: Dict[str, Any]) -> Dict[str, Any]:
     """
 
     output = dict(summary)
+    native_buyer_score_present = output.get("buyer_score") is not None
     product_rows = [
         row
         for row in output.get("product_results") or []
         if isinstance(row, dict)
     ]
     if not product_rows:
+        output["buyer_score_source"] = (
+            "native_top_level" if native_buyer_score_present else "missing"
+        )
         return output
     for key in ("buyer_score", "seller_score", "global_score"):
         values = [float(row[key]) for row in product_rows if row.get(key) is not None]
@@ -326,6 +368,11 @@ def _normalize_upstream_summary(summary: Dict[str, Any]) -> Dict[str, Any]:
             output[target] = sum(values)
     output["score_aggregation"] = "macro_mean_over_product_results"
     output["reward_aggregation"] = "sum_over_product_results"
+    output["buyer_score_source"] = (
+        "native_top_level" if native_buyer_score_present
+        else "macro_product_results" if output.get("buyer_score") is not None
+        else "missing"
+    )
     return output
 
 
@@ -345,9 +392,11 @@ def _focal_buyer_metrics(
         return {}
     reward = summary.get(f"buyer{focal_buyer_index}_reward")
     selected = summary.get("selected_buyer")
-    selected_flag: Optional[bool]
+    selected_flag: bool
     if selected is None:
-        selected_flag = None
+        # Native summaries use null when no buyer won the negotiation.
+        # The selection event for Buyer 1 is then unequivocally false.
+        selected_flag = False
     else:
         match = re.search(r"\d+", str(selected))
         selected_flag = bool(
@@ -460,6 +509,21 @@ def _read_json(path: Optional[Path]) -> Dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _native_summary_matches_task(summary: Dict[str, Any], task_path: Path) -> bool:
+    """Allow the upstream family suffix without accepting a different task."""
+    native_task = summary.get("task")
+    try:
+        rel = str(task_path.relative_to(EXAMPLES_ROOT))
+    except ValueError:
+        rel = f"{task_path.parent.name}/{task_path.name}"
+    if rel in UPSTREAM_SUMMARY_TASK_ALIASES and native_task == UPSTREAM_SUMMARY_TASK_ALIASES[rel]:
+        return True
+    return isinstance(native_task, str) and (
+        native_task == task_path.stem
+        or native_task.startswith(task_path.stem + "_")
+    )
+
+
 def _read_jsonl(path: Path) -> List[Dict[str, Any]]:
     if not path.exists():
         return []
@@ -481,6 +545,8 @@ def _record_key(
     seller_model: str,
     seller_variant: str,
     focal_buyer_index: Optional[int],
+    seed: Optional[int] = None,
+    request_seed_base: Optional[int] = None,
 ) -> str:
     return json.dumps(
         [
@@ -490,6 +556,8 @@ def _record_key(
             seller_model,
             seller_variant,
             focal_buyer_index,
+            seed,
+            request_seed_base,
         ],
         ensure_ascii=False,
     )
@@ -498,7 +566,10 @@ def _record_key(
 def _completed_keys(records: List[Dict[str, Any]]) -> set[str]:
     completed = set()
     for record in records:
-        if record.get("status") == "error":
+        score = record.get("buyer_score")
+        if (record.get("status") == "error" or record.get("error")
+                or not isinstance(score, (int, float))
+                or not math.isfinite(float(score))):
             continue
         completed.add(
             _record_key(
@@ -508,6 +579,8 @@ def _completed_keys(records: List[Dict[str, Any]]) -> set[str]:
                 str(record.get("seller_model_spec")),
                 str(record.get("seller_variant", "native")),
                 record.get("focal_buyer_index"),
+                record.get("seed"),
+                record.get("request_seed_base"),
             )
         )
     return completed
@@ -516,4 +589,17 @@ def _completed_keys(records: List[Dict[str, Any]]) -> set[str]:
 def _jsonable_config(config: AllTasksRunConfig) -> Dict[str, Any]:
     payload = asdict(config)
     payload["output_dir"] = str(config.output_dir)
+    raw = os.environ.get("NEGOTIATION_REQUEST_SEED_BASE")
+    payload["request_seed_base"] = int(raw) if raw else None
+    payload["context_policy"] = _context_policy_from_env()
     return payload
+
+
+def _context_policy_from_env() -> Dict[str, Any]:
+    """Capture opt-in local context controls in every manifest and row."""
+    names = (
+        "NEGOTIATION_MAX_CONTEXT_TOKENS", "NEGOTIATION_MAX_OUTPUT_TOKENS",
+        "NEGOTIATION_CONTEXT_CHARS_PER_TOKEN",
+        "NEGOTIATION_CONTEXT_SAFETY_MARGIN",
+    )
+    return {name: os.environ[name] for name in names if name in os.environ}

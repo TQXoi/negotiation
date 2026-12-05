@@ -1,0 +1,25 @@
+<section id="ap-ruled">
+<div class="head"><p class="eyebrow">AGENTICPAY · PRIOR-FREE BPG VS OG</p><h2>With rule-following sellers the gain is small</h2></div>
+<div class="main">
+<div class="stack">
+<table class="tbl xs">
+<tr class="h"><th style="width:24%">Seller</th><th style="width:18%">Reward OG → BPG</th><th style="width:22%">BPG − OG</th><th style="width:16%">Deal rate OG / BPG</th><th style="width:20%">Violation OG / BPG</th></tr>
+<tr><td>Official 14B (no floor rule)</td><td>63.4 → 61.3</td><td>−2.07<br>[−4.57, +1.42]</td><td>76% / 72%</td><td>24% / 28% of deals below floor</td></tr>
+<tr><td>Official prompt, 30B</td><td>72.4 → 71.1</td><td>−1.29<br>[−7.80, +5.02]</td><td>80% / 79%</td><td>20% / 21% of deals below floor</td></tr>
+<tr class="hl"><td>14B + floor guard</td><td>87.4 → 87.2</td><td>−0.25<br>[−1.00, +0.88]</td><td>100% / 100%</td><td>2.1% / 2.6% of turns blocked</td></tr>
+<tr class="hl"><td>30B + floor guard</td><td>90.4 → 91.9</td><td>+1.55<br>[+0.77, +2.44]</td><td>100% / 100%</td><td>4.5% / 4.8% of turns blocked</td></tr>
+</table>
+<p class="note">Deal rate counts valid deals only. A second 30B + guard run gives +0.58 [+0.20, +1.13]. Prior-free BPG on the 30B guarded seller wins 15 tasks and loses none, mostly by closing earlier (6.9 vs 8.3 rounds).</p>
+</div>
+<div class="side">
+<p class="k">Benchmark setting</p>
+<p class="v">AgenticPay v1, 27 tasks × 2 seeds, temp 0, ≤ 20 rounds; 14B writes buyer text. Guard = floor rule restored, below-floor asks blocked.</p>
+<p class="k">Baseline (OG)</p>
+<p class="v">Offer B·(0.5 + 0.5·t/19); accept if ask ≤ offer.</p>
+<p class="k">Reward</p>
+<p class="v">BuyerScore = 0.99^(r − 1)·(45 + 55·q), q = (B − p)/(B − floor); ≈ 100 max, failure ≈ −1 to −3.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>Without the floor rule a quarter of deals are below the seller’s floor and count as failures, which drags everyone down. With the guard, OG already scores 87 to 90 and BPG adds at most 1.6.</aside>
+</section>

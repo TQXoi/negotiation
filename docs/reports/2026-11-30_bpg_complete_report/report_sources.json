@@ -1,0 +1,237 @@
+{
+  "local": [
+    {
+      "reference": "S1",
+      "path": "/work5/qixint/negotiation_final/docs/reviews/2026-11-28_bpg_understanding/REPORT_CN.md",
+      "bytes": 25902,
+      "sha256": "30b38daa2c9fb96977c4025b147e2086f4f48a940e23fc303379fb1df8473171"
+    },
+    {
+      "reference": "S2",
+      "path": "/work5/qixint/awm/awm_completion/四项研究整理_20261127/03_SimpleEnv/总结.md",
+      "bytes": 7115,
+      "sha256": "2ef09ec2ffcde7d583cd56b2d78c4ec28a789737e49e0c823c3e8f4b8ebf370a"
+    },
+    {
+      "reference": "S3",
+      "path": "/work5/qixint/awm/awm_completion/四项研究整理_20261127/04_AgenticPay/总结.md",
+      "bytes": 6934,
+      "sha256": "026cca6f75e838a6802953e5e6340281ce1b22d5563009245adb9485853e20d7"
+    },
+    {
+      "reference": "S4",
+      "path": "/work5/qixint/negotiation_final/docs/shared/2026-11-21_BPG项目整体理解与分析报告_CN.md",
+      "bytes": 115487,
+      "sha256": "352a4b5d4705c78e6c8119b40de2a762e4d2bf43651e18e46ac4337caaa3a438"
+    },
+    {
+      "reference": "S5",
+      "path": "/work5/qixint/negotiation_final/docs/shared/2026-11-08_BPG_Wrapup_框架与Story版_CN.md",
+      "bytes": 50826,
+      "sha256": "42639946e4b2943cd09224ab1c2140c5a93e0c438bcf46c821fd5d230404e1ac"
+    },
+    {
+      "reference": "S6",
+      "path": "/work5/qixint/negotiation_final/docs/shared/2026-09-17_Belief_Model_Planner_Generator_合作者工作报告_CN.md",
+      "bytes": 55326,
+      "sha256": "4da233747e4f4640369312f73845e26baf41e9c1d1077e432d4b8158522f4216"
+    },
+    {
+      "reference": "S7",
+      "path": "/work5/qixint/negotiation_final/docs/shared/2026-11-13_MagenticMarketplace迁移与试运行_CN.md",
+      "bytes": 7570,
+      "sha256": "56595da565a418335f3e638ce175c5f6121f9551b665d0620d5bddfbeac8daf2"
+    },
+    {
+      "reference": "S8",
+      "path": "/work5/qixint/negotiation_final/docs/reviews/2026-11-28_bpg_ablation_frontier/REPORT_CN.md",
+      "bytes": 4472,
+      "sha256": "9b5c2c2b8dffb2492d3bdebf3465f395b7d90c161531863d5ab16d3b5830f120"
+    },
+    {
+      "reference": "S9",
+      "path": "/work5/qixint/negotiation_final/docs/reviews/2026-11-29_bpg_module_ablation/DESIGN_CN.md",
+      "bytes": 13784,
+      "sha256": "7bc38830cbdf7a4c96e0c79a435b8aa83004c2dd0bd0ede68fd22cc793e96faa"
+    },
+    {
+      "reference": "S10",
+      "path": "/work5/qixint/negotiation_final/docs/presentations_final/cross_environment/2026-11-25_BPG_Update_FitFree_HarderSellers_EN.pptx",
+      "bytes": 70332,
+      "sha256": "2daa88bc9ae96baf03b47f98a847f37c9ed24bb58c784230044b89a2bee1c680"
+    },
+    {
+      "reference": "D1",
+      "path": "/work5/qixint/negotiation_final/runs/simple/concession_20261125/persona_v3_r0/persona_v3_tables.json",
+      "bytes": 13861,
+      "sha256": "a442002d3bf29d021a342a8948244a4340620d264f2415ec18cfc1a6a95bf6d2"
+    },
+    {
+      "reference": "D2",
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/baseline_table_r0.json",
+      "bytes": 22242,
+      "sha256": "bbaba03db60cc4f78f0585539fef02218cc252e5a82a425c38335332304d2c5e"
+    },
+    {
+      "reference": "D3",
+      "path": "/work5/qixint/negotiation_final/runs/simple/baselines_20261126/baseline_table_r1.json",
+      "bytes": 11585,
+      "sha256": "89415d76cad5be2cd75c8f400a9e4e2ee3b5e83c6df369f6a7c0eee0958e7431"
+    },
+    {
+      "reference": "D4",
+      "path": "/work5/qixint/negotiation_final/runs/ap_simpleenv_selfplay_ceiling_20261125/r0/analysis_self14_neutral.json",
+      "bytes": 8672,
+      "sha256": "ac62d3cdd9a4aff5378c9d30020b37f080e6b43a68cddbfff31aa921438a23c0"
+    },
+    {
+      "reference": "D5",
+      "path": "/work5/qixint/negotiation_final/runs/ap_simpleenv_selfplay_ceiling_20261125/r0/analysis_self30_neutral.json",
+      "bytes": 8925,
+      "sha256": "15e11c42071001f3fb2192b2b7dd7052946d37b6b78239292d6a7aa315de5de5"
+    },
+    {
+      "reference": "D6",
+      "path": "/work5/qixint/negotiation_final/runs/ap_simpleenv_selfplay_ceiling_20261125/r0/analysis_self14_unyielding.json",
+      "bytes": 6377,
+      "sha256": "17c62e0a3980d36e06cb603f28fb49d2270529d0f862f71f6fe535b5d94c1cc9"
+    },
+    {
+      "reference": "D7",
+      "path": "/work5/qixint/negotiation_final/runs/anl_fitted_20261104/test_comparison.json",
+      "bytes": 1969,
+      "sha256": "3be11863bb5bb5ffdea5d5cef1b840e00a94c17c5bff21d4fbcec2d453012ad3"
+    },
+    {
+      "reference": "D8",
+      "path": "/work5/qixint/negotiation_final/runs/agorabench_bpg_20261124/r0/manifest.json",
+      "bytes": 2395,
+      "sha256": "62b4dbcd77eb7e8f13a43e9567ab057df3eb30772ba641632e4f49ee4b1bea53"
+    },
+    {
+      "reference": "C1",
+      "path": "/work5/qixint/negotiation_final/framework/bpg/dialogue.py",
+      "bytes": 8088,
+      "sha256": "cf5a227998ba257da98a4c68208051f1e8e3f69e70cf6b624d68d01b89f32cad"
+    },
+    {
+      "reference": "C2",
+      "path": "/work5/qixint/negotiation_final/experiments/external_comparisons/run_rlvr_negotiation_paper_eval.py",
+      "bytes": 122237,
+      "sha256": "427104b5bf4dcda70de1fbfc0f0db468253035c0f852d7b1176ae5d93bcb3fa3"
+    },
+    {
+      "reference": "C3",
+      "path": "/work5/qixint/negotiation_final/framework/bpg/concession_controller_20261124.py",
+      "bytes": 18484,
+      "sha256": "e4de39f3344b7857f2ec380b88141b02b3fb5439e2bd6556daeacfa89d4ba0ce"
+    },
+    {
+      "reference": "C4",
+      "path": "/work5/qixint/negotiation_final/framework/bpg/concession_v3_20261125.py",
+      "bytes": 2561,
+      "sha256": "482522b357ff3ac15c7efd58e7a36677a68af2807f9b29a150b3a0e1c6ea4a00"
+    },
+    {
+      "reference": "C5",
+      "path": "/work5/qixint/negotiation_final/tools/analyze_simple_baselines_20261126.py",
+      "bytes": 7192,
+      "sha256": "c291b7b21c485c2548c76915065f6c8ed24e6052ad65477576982d114150fe3b"
+    },
+    {
+      "reference": "C6",
+      "path": "/work5/qixint/negotiation_final/framework/ap_information_ablation_20261119.py",
+      "bytes": 6676,
+      "sha256": "4964aba35768deed8d056cececc9ff13978145537365eed12de4e5d1c1c90e21"
+    },
+    {
+      "reference": "C7",
+      "path": "/work5/qixint/negotiation_final/framework/ap_oracle_rollout_20261123.py",
+      "bytes": 14537,
+      "sha256": "48636c882190ae1e9b47ffd3d33f505637095b55ee8a779017cf9d5e6bbe468b"
+    },
+    {
+      "reference": "C8",
+      "path": "/work5/qixint/negotiation_final/framework/bpg/agent.py",
+      "bytes": 14505,
+      "sha256": "4ac8038071b8d0f7de1196eac4c2686cf74b27845d8cc9e21b85e6be6e8c0832"
+    },
+    {
+      "reference": "C9",
+      "path": "/work5/qixint/negotiation_final/framework/bpg/planner.py",
+      "bytes": 23015,
+      "sha256": "0cbd1bc1261a5156c8d576e36284629d3ea60141985b73de627ee653dd655d44"
+    },
+    {
+      "reference": "C10",
+      "path": "/work5/qixint/negotiation_final/framework/bpg/generator.py",
+      "bytes": 7993,
+      "sha256": "4d9f14b5ec10d07b0adde3ca7021e7ff1115842bfc148844c769b6603110f241"
+    },
+    {
+      "reference": "C11",
+      "path": "/work5/qixint/negotiation_final/framework/ap_simpleenv_seller_20261124.py",
+      "bytes": 13044,
+      "sha256": "d7fcaa274e1fd4948a72174bc80e3c090ae9a089e6ee81f598a2dfa2cb29b42e"
+    },
+    {
+      "reference": "C12",
+      "path": "/work5/qixint/negotiation_final/framework/bpg/component_ablation_20261128.py",
+      "bytes": 6134,
+      "sha256": "630c324ef5e3f3d162bee4b8ab3a0ac0d666819ec22f331b213de7cb9b63b739"
+    },
+    {
+      "reference": "C13",
+      "path": "/work5/qixint/negotiation_final/framework/bpg/frontier_smoke_20261128.py",
+      "bytes": 13272,
+      "sha256": "313a9f554092022a1457e713e89be802fe306aba9ae39047a9e2c1592ef546db"
+    },
+    {
+      "reference": "H1",
+      "path": "/home/qixint/.claude/projects/-work5-qixint-negotiation-final/6a77f1db-647e-41f8-b0b7-5d84fbba219b.jsonl",
+      "bytes": 51856220,
+      "sha256": "a3249931711426353620b6bccf66c074b012b5a3ce91bf43e700b5c7417d41ea"
+    },
+    {
+      "reference": "H2",
+      "path": "/home/qixint/.claude/projects/-work5-qixint-negotiation-final/b4cb12f8-d37d-4699-9934-76b3a4207f4e.jsonl",
+      "bytes": 15326661,
+      "sha256": "20b237e2743810d612e23f3e786dc44e85132c13f40c73e92fa2fcc1bec606dd"
+    }
+  ],
+  "external": [
+    {
+      "reference": "P1",
+      "url": "https://aclanthology.org/2024.findings-acl.213/"
+    },
+    {
+      "reference": "P2",
+      "url": "https://arxiv.org/abs/2604.09855"
+    },
+    {
+      "reference": "P3",
+      "url": "https://proceedings.mlr.press/v235/bianchi24a.html"
+    },
+    {
+      "reference": "P4",
+      "url": "https://arxiv.org/abs/2602.06008v1"
+    },
+    {
+      "reference": "P5",
+      "url": "https://aclanthology.org/2021.naacl-main.254/"
+    },
+    {
+      "reference": "P6",
+      "url": "https://anac.cs.brown.edu/files/anl/cfp2025anl.pdf"
+    },
+    {
+      "reference": "P7",
+      "url": "https://github.com/microsoft/multi-agent-marketplace"
+    },
+    {
+      "reference": "P8",
+      "url": "https://arxiv.org/abs/2602.10467"
+    }
+  ],
+  "note": "Local evidence hashes only; private conversation contents are not included in the share package."
+}

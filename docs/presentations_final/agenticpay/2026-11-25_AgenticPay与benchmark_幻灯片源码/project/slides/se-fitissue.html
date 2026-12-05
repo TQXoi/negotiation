@@ -1,0 +1,25 @@
+<section id="se-fitissue">
+<div class="head"><p class="eyebrow">01 · SimpleEnv · 之前的拟合</p><h2>L3 的优势主要来自有标签的卖方模型，所以改了数据规则</h2></div>
+<div class="cols">
+<div class="stack">
+<div class="card"><p class="lbl">主表分数</p><p class="big bpg">0.610 对 0.485</p><p class="txt">L3（reader 版）比 OG 高 0.124。</p></div>
+<div class="card"><p class="lbl">换成不用标签的通用卖方模型</p><p class="big neg">0.70 → 1.85</p><p class="txt">预测卖方下一步动作的 log loss（留出商品），离线就不合格。</p></div>
+<p class="note">其余部件贡献较小：关掉逐轮更新 −0.046，reader +0.041，成本先验本身很弱。</p>
+</div>
+<div class="stack">
+<h3>新的数据规则（11/24 定）</h3>
+<table class="tbl small">
+<tr class="h"><th style="width:58%">信息</th><th style="width:21%">拟合时</th><th style="width:21%">对局中</th></tr>
+<tr><td>双方公开消息（Talk、Action）</td><td>可用</td><td>可用</td></tr>
+<tr><td>最终结局（是否成交、谁结束、成交价）</td><td>可用</td><td>—</td></tr>
+<tr><td>强模型的成本估计（只看商品公开信息）</td><td>可用</td><td>可用</td></tr>
+<tr><td>卖方隐藏成本</td><td><b>不可用</b></td><td><b>不可用</b></td></tr>
+<tr><td>卖方内心独白</td><td><b>不可用</b></td><td><b>不可用</b></td></tr>
+<tr><td>测试商品上的任何对局</td><td><b>不可用</b></td><td>—</td></tr>
+</table>
+<p class="note">成本只用于评测打分。强模型只回答"这个商品的成本大概是多少"，不回答任何卖方行为问题。</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>问题在哪里：L3 比 OG 高 0.124，但这部分优势主要来自有标签的卖方模型。把它换成不用标签的通用模型，预测卖方下一步动作的 log loss 从 0.70 变成 1.85，离线就不合格。关掉逐轮更新只掉 0.046，reader 加 0.041，成本先验本身很弱。所以如果不处理，BPG 就成了"框架加训练"，需要和 RLVR 这类训练方法放在一起比。为此我们定了新的数据规则：拟合只能用双方公开的对话和最终结局，加上强模型对成本的估计；卖方的隐藏成本、内心独白、测试商品上的对局都不能用，成本只用来打分。</aside>
+</section>

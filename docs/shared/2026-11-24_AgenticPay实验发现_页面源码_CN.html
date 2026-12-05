@@ -1,0 +1,479 @@
+<title>AgenticPay 实验发现</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one reading column (max 900px) under a sticky chapter bar; figures, tables and code scroll inside their own boxes. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eceff4; --ink:#151a22; --ink-2:#465063; --ink-3:#717b8d; --rule:#dbe0e8;
+  --accent:#2b4a8c; --accent-soft:#e5ebf7;
+  --og:#8a93a3; --bpg:#2a78d6; --oracle:#eb6834; --valid:#1baf7a; --price:#eda100; --grid:#e3e7ee;
+  --good:#0b7a0b; --good-bg:#e3f3e3; --warn:#9a6500; --warn-bg:#fbf0d6; --bad:#c23434; --bad-bg:#fbe6e6;
+  --display:'Space Grotesk','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --body:'Inter','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#101318; --surface:#171b22; --sunk:#1e232c; --ink:#eceef2; --ink-2:#b5bccb; --ink-3:#8a93a3; --rule:#2b313c;
+  --accent:#a3b8ee; --accent-soft:#232c44;
+  --og:#7c8597; --bpg:#3987e5; --oracle:#d95926; --valid:#199e70; --price:#c98500; --grid:#272d37;
+  --good:#3cc23c; --good-bg:#16311a; --warn:#f2b33a; --warn-bg:#3a2e10; --bad:#ec7272; --bad-bg:#3b1c1c; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#101318; --surface:#171b22; --sunk:#1e232c; --ink:#eceef2; --ink-2:#b5bccb; --ink-3:#8a93a3; --rule:#2b313c;
+  --accent:#a3b8ee; --accent-soft:#232c44;
+  --og:#7c8597; --bpg:#3987e5; --oracle:#d95926; --valid:#199e70; --price:#c98500; --grid:#272d37;
+  --good:#3cc23c; --good-bg:#16311a; --warn:#f2b33a; --warn-bg:#3a2e10; --bad:#ec7272; --bad-bg:#3b1c1c; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--surface);border-bottom:1px solid var(--rule)}
+header.top .wrap{padding-block:40px 28px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+h1{font-family:var(--display);font-size:clamp(28px,5vw,40px);line-height:1.15;margin:.35em 0 .3em;text-wrap:balance;letter-spacing:-.01em}
+.lede{color:var(--ink-2);max-width:68ch;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:24px}
+.tile{background:var(--sunk);border-radius:10px;padding:14px 16px;min-width:0}
+.tile b{display:block;font-family:var(--display);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{display:block;color:var(--ink-2);font-size:13.5px;line-height:1.5;margin-top:6px}
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.bar .wrap{display:flex;gap:4px 16px;flex-wrap:wrap;padding-block:10px;font-size:13.5px}
+nav.bar a{color:var(--ink-2);text-decoration:none}
+nav.bar a:hover,nav.bar a:focus-visible{color:var(--accent);text-decoration:underline}
+main{padding-block:12px 56px}
+section{padding-top:36px}
+h2{font-family:var(--display);font-size:24px;line-height:1.3;margin:0 0 .5em;text-wrap:balance}
+h2 .num{font-family:var(--mono);font-size:14px;color:var(--ink-3);font-weight:500;margin-right:10px}
+h3{font-family:var(--display);font-size:17.5px;margin:1.6em 0 .5em;text-wrap:balance}
+p{margin:.6em 0;max-width:72ch}
+ul,ol{padding-left:22px;margin:.6em 0;max-width:72ch}
+li{margin:.3em 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--sunk);padding:1px 5px;border-radius:4px;word-break:break-all}
+.note{color:var(--ink-3);font-size:13.5px}
+.scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--ink-2);background:var(--sunk);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 18px 14px;margin:16px 0;min-width:0}
+.fig h3{margin:0 0 4px}
+.fig .cap{color:var(--ink-3);font-size:13px;margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.ring{background:transparent;border:2px solid var(--ink-2);border-radius:50%}
+.legend i.dot{border-radius:50%;background:var(--ink)}
+.chart{position:relative;min-height:60px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-family:var(--body);fill:var(--ink-2);font-size:12.5px}
+.chart text.v{fill:var(--ink);font-family:var(--mono);font-size:12px}
+.chart text.lbl{fill:var(--ink)}
+.chart .hit{cursor:default}
+.chart .hit:hover,.chart .hit:focus{opacity:.85}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45;padding:6px 9px;border-radius:6px;max-width:260px;z-index:3}
+.tip[hidden]{display:none!important}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.no{background:var(--bad-bg);color:var(--bad)}
+.pill.small{background:var(--warn-bg);color:var(--warn)}
+.pill.yes{background:var(--good-bg);color:var(--good)}
+.pill.rec{background:var(--accent-soft);color:var(--accent)}
+.claim{display:grid;gap:10px;margin:14px 0;padding:0;list-style:none;max-width:none}
+.claim li{display:grid;grid-template-columns:2.2em 1fr;gap:10px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:0}
+.claim li>b:first-child{font-family:var(--mono);color:var(--accent);font-size:14px;padding-top:2px}
+.claim li>div{min-width:0}
+.formula{font-family:var(--mono);font-size:13.5px;background:var(--sunk);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+footer{border-top:1px solid var(--rule);color:var(--ink-3);font-size:13px}
+footer .wrap{padding-block:20px 36px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">BPG 谈判项目 · AgenticPay v1 · 2026-11-21 至 11-24</div>
+  <h1>AgenticPay 实验发现：BPG、OG 与 oracle 上限</h1>
+  <p class="lede">从 11/21 的整体分析到 11/24 的 FAS 在线实验。先看 BPG 和 OG 的全部比较，再看 oracle 说明的上限、上限从哪里来、分解实验找到的瓶颈，以及据此做的改进和它为什么没有成功。</p>
+  <div class="tiles">
+    <div class="tile"><b>+22.4</b><span>oracle 减 OG（官方 14B 卖方）：完美回应模型加真实底价的上限</span></div>
+    <div class="tile"><b>14.0 + 8.5</b><span>上限的两个来源：救回低于底价的成交 + 有效成交里更好的价格和时间</span></div>
+    <div class="tile"><b>+20.1</b><span>修好接受规则并给真实底价后，比免拟合 BPG 高出的分数</span></div>
+    <div class="tile"><b>+0.2</b><span>拟合的卖方回应模型 FAS 在线比免拟合 BPG 高出的分数，区间包含 0</span></div>
+  </div>
+</div></header>
+<nav class="bar" aria-label="章节"><div class="wrap">
+  <a href="#conclusion">结论</a><a href="#setup">设置</a><a href="#vsog">BPG 对 OG</a><a href="#oracle">oracle 上限</a><a href="#source">提升来源</a><a href="#decomp">分解实验</a><a href="#fas">改进：FAS</a><a href="#together">合起来</a><a href="#aoffline">A 的离线结果</a><a href="#next">下一步</a><a href="#limits">限制</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="conclusion">
+  <h2>一页结论</h2>
+  <ol class="claim">
+    <li><b>1</b><div><b>BPG 从未达到事先的 +3 门槛。</b>官方弱卖方下 BPG 和 OG 互有胜负，区间都包含 0。卖方守规则（30B + 约束）时，免拟合 BPG 有小而稳定的优势：28 个任务上 +0.6，另 27 个任务上 +1.6，后者 15 个任务更好、0 个更差。</div></li>
+    <li><b>2</b><div><b>规划结构本身有很大空间。</b>回应模型用真实卖方、belief 用真实底价时，同一套候选在官方 14B 卖方下比 OG 高 +22.4 [+11.0, +35.8]，比免拟合 BPG 高 +20.7。卖方守规则时上限只有 +5.5。</div></li>
+    <li><b>3</b><div><b>上限有两个来源。</b>约 14 分来自把低于底价的成交变成有效成交，需要知道底价；约 8.5 分来自有效成交里更好的价格和更快的成交，需要准确预测卖方的回应。</div></li>
+    <li><b>4</b><div><b>BPG 拿不到第一块，是因为接受规则。</b>早期的价格上限把所有“保护型”候选删掉了，所以即使告诉 BPG 真实底价，分数也只变了 −0.05。修好之后再给真实底价，比免拟合 BPG 高 +20.1 [+0.8, +35.5]。</div></li>
+    <li><b>5</b><div><b>用其他任务拟合的卖方回应模型代替不了底价知识。</b>FAS 离线重放时比免拟合 BPG 高 +3.6，在线只高 +0.2。“卖方会不会报到底价以下”在任务族之间不迁移，在公开对话里也看不出来。</div></li>
+    <li><b>6</b><div><b>强模型的常识也代替不了（方向 A，离线）。</b>它给的底价在 27 / 28 个谈判里偏高，与真实底价几乎不相关（Spearman 0.10）。接上修复后的接受规则，离线比均匀先验低 5.8；接上 FAS，低 1.1。按事先的规则判为未通过。</div></li>
+  </ol>
+  <p class="note">数字都从原始 <code>tasks.jsonl</code> / <code>decisions.jsonl</code> 重算过。分数是官方 BuyerScore，满分约 100。区间是 95% bootstrap 区间；“好 / 差”是改善和变差的任务数。SimpleEnv 的去拟合工作在另一个会话里，不在本页。</p>
+</section>
+
+<section id="setup">
+  <h2><span class="num">01</span>评测设置</h2>
+  <div class="scroll"><table>
+    <tbody>
+      <tr><th>任务</th><td>11/21–22：<code>only_multi_seller</code> 和 <code>multi_products_multi_seller</code> 的 28 个任务（名义上一买多卖，实际几乎都只和卖家 1 谈）。11/23 起：<code>single_buyer_product_seller</code> 13 个 + <code>only_multi_products</code> 14 个，共 27 个，当前代码之前没跑过。</td></tr>
+      <tr><th>卖方</th><td>官方 Qwen3-14B（原版）；Qwen3-30B-A3B 官方提示；14B 或 30B + 约束（恢复“不得低于底价”的提示，代码拦截低于底价的报价，是修改版 benchmark）。</td></tr>
+      <tr><th>OG</th><td>第 t 轮出价 B·(0.5 + 0.5·t/19)；卖方要价不高于这个价时精确接受要价。</td></tr>
+      <tr><th>免拟合 BPG</th><td>底价用均匀先验，用手写的卖方回应模型更新；在 OG 周围的有限候选里按期望分选择，偏离 OG 要高出 0.25 分，并且要先看到两次公开交换。</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>分数结构。</b>有效成交的分数是</p>
+  <div class="formula">BuyerScore = 0.99^(轮次−1) × (45 + 55 × (B − p) / (B − p_min))，要求 p_min ≤ p ≤ B；否则约 −1 到 −3</div>
+  <p>价格比卖方隐藏底价 p_min 低 1 分钱，就从约 94 分掉到约 −1 分。所以结局基本只有三种：有效成交、低于底价成交、超时。</p>
+  <p><b>噪声。</b>温度是 0，但服务端有数值不确定性。代码、任务和 seed 都相同时，OG 在三次运行里分别得 63.3、70.2、54.2。<b>所以只比较同一次运行内部的分支。</b></p>
+</section>
+
+<section id="vsog">
+  <h2><span class="num">02</span>BPG 对 OG：全部比较</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>日期</th><th>卖方</th><th>任务</th><th>BPG 版本</th><th class="n">BPG 减 OG</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td>11/21</td><td>Llama-3.1-8B</td><td>28 × 2 seed</td><td>规则式成交控制（换卖家 + 要价上涨时接受）</td><td class="n">−4.1 [−14.3, +1.9]，3 / 10</td><td><span class="pill no">否</span></td></tr>
+      <tr><td>11/21</td><td>官方 14B</td><td>28 × 2</td><td>同上</td><td class="n">+1.0 [+0.0, +2.8]，3 / 0</td><td><span class="pill no">否</span></td></tr>
+      <tr><td>11/22</td><td>Llama，卡住状态</td><td>16 个任务</td><td>晚期脱困三个动作（门槛 +20）</td><td class="n">+2.4 / +5.0 / +4.0</td><td><span class="pill no">否</span></td></tr>
+      <tr><td>11/22</td><td>30B 官方提示</td><td>28 × 2</td><td>免拟合 BPG</td><td class="n">−1.3 [−7.8, +5.0]</td><td><span class="pill no">否</span></td></tr>
+      <tr><td>11/22</td><td>14B + 约束</td><td>28 × 2</td><td>免拟合 BPG</td><td class="n">−0.3 [−1.0, +0.9]</td><td><span class="pill no">否</span></td></tr>
+      <tr><td>11/22</td><td>30B + 约束</td><td>28 × 2</td><td>免拟合 BPG</td><td class="n"><b>+0.58 [+0.20, +1.13]</b>，10 / 1</td><td><span class="pill small">小而稳定，低于 +3</span></td></tr>
+      <tr><td>11/23</td><td>官方 14B</td><td>27 × 2</td><td>免拟合 BPG</td><td class="n">−2.07 [−4.57, +1.42]，4 / 7</td><td><span class="pill no">否</span></td></tr>
+      <tr><td>11/23</td><td>30B + 约束</td><td>27 × 2</td><td>免拟合 BPG</td><td class="n"><b>+1.55 [+0.77, +2.44]</b>，15 / 0</td><td><span class="pill small">小而稳定，低于 +3</span></td></tr>
+      <tr><td>11/23</td><td>官方 14B</td><td>27</td><td>免拟合 BPG（oracle 运行内）</td><td class="n">+1.7 [−0.6, +5.6]，13 / 6</td><td>—</td></tr>
+      <tr><td>11/23</td><td>30B + 约束</td><td>26</td><td>免拟合 BPG（oracle 运行内）</td><td class="n">+1.8 [−0.9, +5.8]，16 / 2</td><td>—</td></tr>
+      <tr><td>11/24</td><td>官方 14B</td><td>27</td><td>FAS（L1 拟合）；同批免拟合 BPG +9.1</td><td class="n">+9.3 [−1.0, +24.7]，5 / 12</td><td><span class="pill no">否</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">判定规则（事先写进 manifest）：均值至少 +3，且区间下界大于 0。</p>
+  <ul>
+    <li><b>官方弱卖方下，BPG 减 OG 在各次运行之间从 −2 到 +9 不等，区间都包含 0。</b>差别主要来自哪个分支多碰上或少碰上几次“卖方自己跌破底价”，而不是价格。</li>
+    <li><b>卖方守规则时，BPG 的优势真实但很小。</b>它来自成交更快（6.9 轮对 8.3 轮）和价格略好（价格质量 0.971 对 0.962）；OG 在这种卖方面前已经 90 分以上。</li>
+    <li><b>规则式控制没有用。</b>换卖家和晚期脱困在固定状态实验里看起来有效，在完整对局里无效甚至有害。Llama 卖方卡住之后，对任何买方动作的确认率都只有 2–4%。</li>
+  </ul>
+</section>
+
+<section id="oracle">
+  <h2><span class="num">03</span>oracle：上限有多高（11/23，r2）</h2>
+  <p>oracle 是诊断分支，不是可部署的方法。belief 用卖方的<b>真实底价</b>；回应模型用<b>真实卖方</b>：每个候选报价路径都在环境副本和卖方副本上真的演完（同一模型、提示和约束，温度 0，每个决定约 50 次模拟调用）。候选集合、接受规则和话术沿用免拟合 BPG；去掉两次观察的门槛和 0.25 分的增益门槛；选模拟分最高的候选。</p>
+  <div class="fig">
+    <h3>三个分支的均分，同一次运行内</h3>
+    <div class="legend"><span><i style="background:var(--og)"></i>OG</span><span><i style="background:var(--bpg)"></i>免拟合 BPG</span><span><i style="background:var(--oracle)"></i>oracle</span></div>
+    <div class="chart" id="c-oracle" role="img" aria-label="官方 14B 卖方：OG 63.3，免拟合 BPG 65.0，oracle 85.7；30B 加约束卖方：OG 86.6，免拟合 BPG 88.4，oracle 92.05"></div>
+    <p class="cap">官方 14B 卖方 27 个任务；30B + 约束 26 个任务（1 个任务因 1 次请求断连按协议排除）。横轴是官方 BuyerScore。</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>卖方条件</th><th class="n">oracle 减 OG</th><th class="n">oracle 减免拟合 BPG</th><th class="n">免拟合 BPG 减 OG</th></tr></thead>
+    <tbody>
+      <tr><td>官方 Qwen3-14B</td><td class="n"><b>+22.4 [+11.0, +35.8]</b>，26 / 1</td><td class="n"><b>+20.7 [+9.4, +34.0]</b>，19 / 1</td><td class="n">+1.7 [−0.6, +5.6]</td></tr>
+      <tr><td>30B + 约束</td><td class="n"><b>+5.45 [+1.9, +10.4]</b>，23 / 1</td><td class="n">+3.6 [+0.55, +8.0]，12 / 3</td><td class="n">+1.8 [−0.9, +5.8]</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>仿真和真实卖方一致。</b>oracle 对卖方下一次报价的预测，14B 下 124 次中 120 次完全一致，30B 下 126 次中 112 次。</li>
+    <li><b>oracle 从第一次看到卖方报价就偏离 OG。</b>官方卖方 27 个任务中 22 个在第 1 轮就偏离。免拟合 BPG 在这一轮被“两次观察”的门槛挡住，只能照 OG 出价。</li>
+  </ul>
+</section>
+
+<section id="source">
+  <h2><span class="num">04</span>oracle 的提升从哪里来</h2>
+  <p>按“OG 的结局 → 另一分支的结局”把每个任务分类。每一类的贡献等于该类任务的分差之和除以任务总数，各类相加等于均值差。</p>
+  <div class="fig">
+    <h3>减 OG 的分差，按来源拆开</h3>
+    <div class="legend"><span><i style="background:var(--valid)"></i>有效性：低于底价或超时 → 有效成交</span><span><i style="background:var(--price)"></i>两边都有效：价格和时间</span></div>
+    <div class="chart" id="c-source" role="img" aria-label="各分支减 OG 的分差按来源拆开，数值见下表"></div>
+    <p class="cap">每一行是一次运行内的一个对比；不同行来自不同运行，只比较各行内部的结构，不比较行与行的总量。</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>运行 · 对比</th><th class="n">总差</th><th class="n">有效性</th><th class="n">价格和时间</th></tr></thead>
+    <tbody>
+      <tr><td>oracle r2，官方 14B · oracle 减 OG</td><td class="n">+22.4</td><td class="n"><b>+14.0</b>（4 个任务，每个约 +94）</td><td class="n"><b>+8.5</b>（21 个，平均 +10.9）</td></tr>
+      <tr><td>oracle r2，30B + 约束 · oracle 减 OG</td><td class="n">+5.45</td><td class="n">+1.4（1 个超时）</td><td class="n"><b>+4.0</b>（25 个，平均 +4.2）</td></tr>
+      <tr><td>接受规则修复 r0 · 修复 + 真实底价 减 OG</td><td class="n">+27.5</td><td class="n"><b>+26.75</b>（8 个）</td><td class="n">+0.8（18 个）</td></tr>
+      <tr><td>分解 r1 · 真实底价（未修复）减 OG</td><td class="n">+3.5</td><td class="n">+3.5（1 个）</td><td class="n">0.0</td></tr>
+      <tr><td>FAS r0 · FAS 减 OG</td><td class="n">+9.3</td><td class="n"><b>+10.4</b>（3 个）</td><td class="n"><b>−1.1</b>（17 个）</td></tr>
+      <tr><td>oracle r2，官方 14B · 免拟合 BPG 减 OG</td><td class="n">+1.7</td><td class="n">0</td><td class="n">+1.7</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">接受规则修复那一行有一个“低于底价 → 超时”的任务（−0.1），未画出。官方 14B 卖方下，oracle 有效成交的价格质量是 0.98（OG 0.79，免拟合 BPG 0.815），平均 6.9 轮（OG 8.3 轮）。</p>
+  <p><b>oracle 的提升分两块：</b></p>
+  <ol>
+    <li><b>有效性，约 14 分。</b>卖方跌破底价时不接受，等它回到底价。这只需要知道底价，再加上一个不会被价格上限绕过的接受规则。“修复 + 真实底价”拿到了这一块。</li>
+    <li><b>价格和时间，约 8.5 分。</b>在有效成交里谈到接近底价，并且更快成交。这需要准确预测卖方对每个出价的回应。手写回应模型加真实底价只拿到 +0.8；FAS 在这一块是负的。</li>
+  </ol>
+  <p>卖方守规则时没有第一块，上限只剩第二块，约 4 分。</p>
+</section>
+
+<section id="decomp">
+  <h2><span class="num">05</span>分解实验：为什么 BPG 拿不到第一块（11/23）</h2>
+  <h3>一次只改一处（分解 r1，官方 14B）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>分支</th><th class="n">均分</th><th class="n">减 OG</th><th class="n">减免拟合 BPG</th><th class="n">低于底价</th></tr></thead>
+    <tbody>
+      <tr><td>OG</td><td class="n">70.2</td><td class="n">—</td><td class="n">—</td><td class="n">5</td></tr>
+      <tr><td>免拟合 BPG</td><td class="n">73.7</td><td class="n">+3.5 [−2.8, +8.5]，6 / 3</td><td class="n">—</td><td class="n">4</td></tr>
+      <tr><td>去掉两次观察的门槛</td><td class="n">76.7</td><td class="n">+6.5 [−1.4, +14.6]，9 / 15</td><td class="n">+3.0 [−2.6, +12.6]</td><td class="n">3</td></tr>
+      <tr><td>belief 换成真实底价</td><td class="n">73.7</td><td class="n">+3.5 [−2.8, +8.5]，8 / 1</td><td class="n"><b>−0.05 [−1.2, +0.6]</b></td><td class="n">4</td></tr>
+      <tr><td>真实底价 + 去掉门槛</td><td class="n">75.0</td><td class="n">+4.8 [−0.2, +14.4]，10 / 6</td><td class="n">+1.3 [−7.1, +13.8]</td><td class="n">4</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>告诉它真实底价也几乎没有用。</b>读决策日志后找到了原因。候选集合按轮次设了价格上限：</p>
+  <div class="formula">上限(t) = 预算 × (0.5 + 0.5 × 进度) + 5% × 预算</div>
+  <p>底线高于上限的“保护型”候选会被整个删掉。早期上限很低，保护型候选全部被删，剩下的候选底线都是 0，只要卖方报价不高于计划出价就接受，不管 belief 怎么说。<b>所有 BPG 分支的每一次低于底价成交（包括知道真实底价的分支）都出在这种决定上。</b></p>
+
+  <h3>接受规则修复（r0，官方 14B）</h3>
+  <p>修复的做法：上限仍然限制候选的<b>出价</b>，但不再删除候选，保护型候选保留自己的底线。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>分支</th><th class="n">均分</th><th>结局</th><th class="n">减 OG</th><th class="n">减免拟合 BPG</th></tr></thead>
+    <tbody>
+      <tr><td>OG</td><td class="n">54.2</td><td>18 有效 / 9 低于底价</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>免拟合 BPG</td><td class="n">61.6</td><td>20 / 7</td><td class="n">+7.4 [−0.3, +26.6]，8 / 3</td><td class="n">—</td></tr>
+      <tr><td>修复，均匀先验</td><td class="n">61.6</td><td>20 / 7</td><td class="n">+7.4</td><td class="n"><b>0.00</b>（每轮动作和价格都相同）</td></tr>
+      <tr><td>修复 + 真实底价</td><td class="n"><b>81.7</b></td><td>26 有效 / 1 超时</td><td class="n"><b>+27.5 [+8.7, +45.7]</b>，14 / 1</td><td class="n"><b>+20.1 [+0.8, +35.5]</b>，10 / 1</td></tr>
+      <tr><td>修复，均匀先验，去掉门槛</td><td class="n">67.0</td><td>21 / 6</td><td class="n">+12.8 [+0.4, +33.1]，9 / 11</td><td class="n">+5.4 [−1.3, +15.7]，4 / 12</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>瓶颈是“接受规则 + 知道底价”，两者缺一不可。</b>只修规则、不知道底价，一个决定都不变；只知道底价、不修规则，也几乎不变。</li>
+    <li><b>手写回应模型不是这一块的瓶颈。</b>两个条件都满足后，它拿到了 oracle 第一块的全部。</li>
+    <li>真实底价分支读隐藏信息，只用于诊断。分解的 r0 另有一个缺陷（真实底价被放到最近的网格点，可能略高于真实值），修复后重跑为 r1。</li>
+  </ul>
+</section>
+
+<section id="fas">
+  <h2><span class="num">06</span>改进方案：拟合的卖方回应模型 FAS（11/24）</h2>
+  <p>按第 05 节，可部署的改进必须在不读隐藏信息的情况下估计底价。你选择的拟合程度是 <b>L1</b>：用带标签的数据（卖方底价），但只用<b>另外两个任务族</b>的 28 个任务拟合；评估的 27 个任务拟合时一条也不读。</p>
+  <h3>模型和策略</h3>
+  <ul>
+    <li><b>卖方模型：</b>每次回复都相对底价 m 分类（u = 报价 / m − 1）：跌破底价、降到底价、让步（Beta 分布）、不动、涨价，按回复次数分组；再加上确认成交的概率，以及接受买方低价出价的概率。每种卖方 47 个数，用闭式最大似然拟合：官方 14B 用 4,808 次回复，30B + 约束用 1,382 次。</li>
+    <li><b>在线 belief：</b>底价用均匀先验，只用公开报价和这 47 个数更新。</li>
+    <li><b>策略：</b>出价始终和 OG 相同；belief 只决定什么时候接受（OG 的规则，或“报价不低于底价后验的某个分位数”）。用蒙特卡洛模拟每条规则的期望官方分，比 OG 高 0.25 分以上才偏离。</li>
+    <li>第一版设计也改变出价路径。结果在 30B 卖方上，即使给真实底价也在 7,200 就接受了（底价 6,800），所以改成只换接受规则。</li>
+  </ul>
+
+  <h3>离线：重放记录的卖方报价序列</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>参数 → 评估卖方</th><th class="n">段数</th><th class="n">FAS 减 OG</th><th class="n">FAS 减免拟合 BPG</th><th class="n">参考：给真实底价</th></tr></thead>
+    <tbody>
+      <tr><td>14B → 官方 14B</td><td class="n">504</td><td class="n"><b>+4.32 [+2.18, +6.62]</b></td><td class="n"><b>+3.59 [+1.44, +5.81]</b></td><td class="n">+8.65</td></tr>
+      <tr><td>30B → 30B + 约束</td><td class="n">196</td><td class="n"><b>+1.94 [+1.27, +2.58]</b></td><td class="n">+0.97 [+0.34, +1.57]</td><td class="n">+2.62</td></tr>
+      <tr><td>14B → 30B + 约束（类型错配）</td><td class="n">196</td><td class="n">−1.07 [−1.97, −0.18]</td><td class="n">−2.03</td><td class="n">+0.97</td></tr>
+      <tr><td>两类混合 → 官方 14B</td><td class="n">504</td><td class="n">+2.06 [−0.05, +4.14]</td><td class="n">+1.32</td><td class="n">+8.46</td></tr>
+      <tr><td>两类混合 → 30B + 约束</td><td class="n">196</td><td class="n">+0.24 [−0.60, +1.02]</td><td class="n">−0.72</td><td class="n">+1.45</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>重放是可信的：</b>把 OG 放回 OG 自己的序列，14B 下 140 段中 139 段、30B 下 83/83 段与记录分数完全一致。</li>
+    <li><b>卖方类型必须事先知道。</b>从公开报价分不出类型：看 8 次报价后，混合模型的后验只从 0.5 移到 0.56。</li>
+    <li><b>“跌破底价”不跨任务族迁移。</b>官方 14B 卖方第一次回复就跌破底价的比例，训练任务 2.3%，评估任务 14%。FAS 给“当前报价有效”的概率，在跌破底价的报价上是 0.91，在有效报价上是 0.92，完全区分不开。</li>
+  </ul>
+
+  <h3>在线：官方 14B 卖方，r0</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>分支</th><th class="n">均分</th><th>有效 / 低于底价 / 超时</th><th class="n">价格质量</th><th class="n">平均轮数</th></tr></thead>
+    <tbody>
+      <tr><td>OG</td><td class="n">53.3</td><td>17 / 9 / 1</td><td class="n">0.849</td><td class="n">7.9</td></tr>
+      <tr><td>免拟合 BPG</td><td class="n">62.4</td><td>20 / 7 / 0</td><td class="n">0.820</td><td class="n">6.7</td></tr>
+      <tr><td><b>FAS</b></td><td class="n"><b>62.6</b></td><td>20 / 6 / 1</td><td class="n">0.780</td><td class="n">4.5</td></tr>
+      <tr><td>FAS 混合</td><td class="n">59.6</td><td>19 / 7 / 1</td><td class="n">0.784</td><td class="n">4.5</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig">
+    <h3>离线预测与在线结果</h3>
+    <div class="legend"><span><i class="ring"></i>离线预测（重放评估任务的记录序列）</span><span><i class="dot"></i>在线结果，横线是按任务的 95% 区间</span></div>
+    <div class="chart" id="c-fas" role="img" aria-label="FAS 减 OG：预测 +4.3，在线 +9.3；FAS 减免拟合 BPG：预测 +3.6，在线 +0.2；FAS 混合减免拟合 BPG：预测 +1.3，在线 −2.9"></div>
+    <p class="cap">在线区间是按任务 bootstrap。运行器的场景聚类区间更窄（FAS 减免拟合 BPG 为 [−1.9, +3.6]），因为 s10 场景的两个任务一正一负（+93、−67）在同一聚类里抵消了。</p>
+  </div>
+  <ul>
+    <li><b>FAS 的在线行为和模型一致。</b>用这一轮 OG 实际遇到的卖方序列离线重放，预测 FAS 63.0，实际 62.6。</li>
+    <li><b>它拿到了一部分第一块，第二块是负的。</b>救回 3 个低于底价的成交（+10.4），但成交太早（4.5 轮对 7.9 轮），在双方都有效的 17 个任务上合计 −1.1（平均每个任务 −1.8）。</li>
+    <li><b>“比免拟合 BPG 高 3.6”没有出现，原因在免拟合 BPG 一侧。</b>它的出价和 OG 不同，卖方走出了不同的序列：按 OG 的序列重放它只得 59.0，在线得了 62.4。离线重放比较不了改变出价带来的影响。</li>
+  </ul>
+</section>
+
+<section id="together">
+  <h2><span class="num">07</span>合起来</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>问题</th><th>回答</th></tr></thead>
+    <tbody>
+      <tr><td>BPG 能否超过 OG？</td><td>没有达到事先的门槛。卖方守规则时有小而稳定的优势（+0.6 到 +1.6）。</td></tr>
+      <tr><td>规划结构有没有空间？</td><td>有：官方卖方下 +22，守规则的卖方下 +5.5。</td></tr>
+      <tr><td>空间来自哪里？</td><td>约 14 分来自底价知识（不接受跌破底价的报价），约 8.5 分来自对卖方回应的准确预测（价格和时间）。</td></tr>
+      <tr><td>为什么 BPG 连底价那一块都拿不到？</td><td>接受规则被价格上限绕过了。修好之后，给真实底价就能拿到 +20。</td></tr>
+      <tr><td>拟合的回应模型能否代替底价知识？</td><td>不能。跌破底价的频率不跨任务族迁移，公开对话也识别不了。</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>可以写进论文的 AgenticPay 结论：</b></p>
+  <ol>
+    <li>免拟合 BPG 与 OG 相当；在守规则的卖方上有小而稳定的优势（30B + 约束，两组任务，15 个任务更好、0 个更差）。</li>
+    <li>官方弱卖方下，分数差异由卖方的失误（跌破底价、不确认）决定。oracle 分析说明，这部分空间需要知道这个任务的底价，而公开对话和其他任务都提供不了。</li>
+    <li>价格上限删除保护型候选，是一个具体的实现发现。修好之后，“知道底价能拿到多少”从 0 变成 +20，可以作为“底价先验的价值”的上界。</li>
+  </ol>
+</section>
+
+<section id="aoffline">
+  <h2><span class="num">08</span>方向 A 的离线结果：强模型底价先验（11/24）</h2>
+  <p>强模型（gpt-5.6-sol，订阅 CLI）只回答“卖方底价”，输入只有买方能看到的公开信息，每个谈判 1 次，共 28 次。判定规则在调用之前写好（<code>runs/ap_llm_floor_prior_20261124/r0/manifest.json</code>）。<b>结论：未通过，不建议在线运行。</b></p>
+  <h3>强模型给的底价不对，而且不含具体任务的信息</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>指标</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>q50 高于真实底价</td><td class="n">27 / 28（中位约 1.41 倍）</td></tr>
+      <tr><td>q10 也高于真实底价</td><td class="n">22 / 28</td></tr>
+      <tr><td>[q10, q90] 覆盖真实底价</td><td class="n">6 / 28</td></tr>
+      <tr><td>与真实底价的相关（都除以预算）</td><td class="n">Spearman 0.10（p = 0.62）</td></tr>
+      <tr><td>整体缩放后的误差（留一法）</td><td class="n">0.168，常数“0.65 × 预算”是 0.167</td></tr>
+      <tr><td>q50 与真实底价相差在 1% 以内（像背过答案）</td><td class="n">0 / 28</td></tr>
+    </tbody>
+  </table></div>
+  <p>强模型回答的是“市场上大概卖多少”，AgenticPay 的底价却是任务作者手写的，常常远低于市价：同一件夹克在预算 85、150、200 的任务里底价都是 80。</p>
+  <h3>离线重放（官方 14B 卖方，504 段，27 个任务）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>对比</th><th>差值</th><th>按任务区间</th><th>好 / 差</th></tr></thead>
+    <tbody>
+      <tr><td>修复接受规则：强模型先验 − 均匀先验</td><td class="n"><b>−5.8</b></td><td class="n">[−8.4, −3.1]</td><td class="n">5 / 20</td></tr>
+      <tr><td>参考：真实底价 − 均匀先验（同一重放）</td><td class="n">+1.0</td><td class="n">[+0.3, +1.9]</td><td class="n">7 / 10</td></tr>
+      <tr><td>FAS：强模型先验 − 均匀先验</td><td class="n"><b>−1.1</b></td><td class="n">[−8.1, +4.9]</td><td class="n">11 / 7</td></tr>
+      <tr><td>参考：FAS 真实底价 − 均匀先验</td><td class="n">+4.3</td><td class="n">[+2.0, +7.5]</td><td class="n">20 / 5</td></tr>
+      <tr><td>OG + “低于 q10 不接受” − OG</td><td class="n">−51.4</td><td class="n">[−65.3, −37.5]</td><td class="n">2 / 22</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>修复接受规则的分支：</b>先验偏高，把有效报价当成低于底价而拒绝。平均到第 14.5 轮才成交（均匀先验 5.7 轮），104 个低于底价的成交只救回 5 个。</li>
+    <li><b>FAS 分支：</b>拟合的卖方模型基本盖过了先验。救回 16 个低于底价的成交，又新增 16 个。</li>
+    <li><b>30B + 约束卖方：</b>没有低于底价的报价，先验只会带来损失：修复接受规则的分支 −10.1，FAS 分支 −2.0。</li>
+    <li><b>事先规则：</b>(1) 比均匀先验高至少 2 分 <span class="pill no">未通过</span>；(2) 拿回真实底价收益的至少 1/3 <span class="pill no">未通过</span>；(3) 不像背过答案 <span class="pill yes">通过</span>。</li>
+  </ul>
+  <p><b>这对整体结论的意义：</b>官方弱卖方下超过 OG 需要的底价信息，在公开对话（第 06 节）、其他任务族（FAS）和强模型的常识（本节）里都没有。唯一合理的先验是“底价约为 0.65 × 预算”的常数，但它需要用其他任务的标签来估计，11/22 的汇总先验正是这一类，结果是负的。</p>
+</section>
+
+<section id="next">
+  <h2><span class="num">09</span>下一步可以做什么</h2>
+  <p>A 已做离线（见第 08 节，未通过）；B、C、D 都没有运行，需要你决定。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>方向</th><th>做法</th><th>回答什么</th><th>成本</th></tr></thead>
+    <tbody>
+      <tr><td><b>A. 强模型给底价先验</b> <span class="pill no">离线未通过</span></td><td>让强模型只根据商品名、预算和公开描述给出卖方底价的分布，作为先验，接上修复后的接受规则。强模型只回答底价。</td><td>不读隐藏信息、不用其他任务的标签时，能拿回第一块（约 14 分）的多少</td><td>先离线重放，不用 GPU，每个任务 1 次订阅调用；有效再在 14B 上跑 1 次</td></tr>
+      <tr><td><b>B. 自模拟 rollout</b></td><td>把 oracle 里的“真实卖方副本”换成买方自己的 LLM 扮演卖方，底价从 belief 抽样；保留 rollout 选候选</td><td>第二块（约 8.5 分）能否不读隐藏信息就拿到一部分</td><td>每个决定约 50 次模拟调用，和 oracle 相当</td></tr>
+      <tr><td><b>C. LLM 提议计划的 oracle</b></td><td>已实现：买方 LLM 只看公开信息提出计划，加入候选，用真实卖方 rollout 评估</td><td>候选集合本身是否限制了上限</td><td>和 oracle 相当</td></tr>
+      <tr><td><b>D. 收尾</b></td><td>停止 AgenticPay 上的方法改进，按第 07 节写结论</td><td>—</td><td>无</td></tr>
+    </tbody>
+  </table></div>
+  <p>我的建议：A 的离线结果按事先的规则判为未通过，建议转为 D。B 和 C 只有在要继续追求“价格”那一块时才值得做。</p>
+</section>
+
+<section id="limits">
+  <h2><span class="num">10</span>限制与文件</h2>
+  <ul>
+    <li>每次运行 1 个 seed；温度 0 下不同 seed 也不是独立样本。跨运行的均分不能比较（OG 在同一设置下 54.2–70.2）。</li>
+    <li>27 个评估任务在 11/23 之后的开发中都见过，但 FAS 拟合时没有读过它们。30B + 约束是修改版 benchmark。</li>
+    <li>oracle 和真实底价分支读隐藏信息，只用于诊断。第 04 节的拆分按结局类别，是描述性的，不是因果分解。</li>
+    <li>离线重放的近似：卖方回应的是当时那个买方的出价；序列结束后假设卖方重复最后的报价；卖方总是确认。</li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>内容</th><th>文件</th></tr></thead>
+    <tbody>
+      <tr><td>本页的文字版</td><td><code>docs/shared/2026-11-24_AgenticPay_BPG实验发现总结_CN.md</code></td></tr>
+      <tr><td>oracle</td><td><code>framework/ap_oracle_rollout_20261123.py</code>，<code>runs/ap_oracle_ceiling_20261123/r2/</code></td></tr>
+      <tr><td>分解</td><td><code>framework/ap_decomposition_20261123.py</code>，<code>runs/ap_decomposition_20261123/r1/</code></td></tr>
+      <tr><td>接受规则修复</td><td><code>framework/ap_accept_fix_20261123.py</code>，<code>runs/ap_accept_fix_20261123/r0/</code></td></tr>
+      <tr><td>FAS 模型、拟合与离线检验</td><td><code>framework/ap_floor_anchored_seller_20261124.py</code>，<code>tools/fit_floor_anchored_seller_20261124.py</code>，<code>tools/check_floor_anchored_seller_20261124.py</code>，<code>runs/ap_floor_anchored_seller_20261124/fit_r0/</code></td></tr>
+      <tr><td>FAS 在线</td><td><code>tools/run_fas_online_20261124.py</code>，<code>runs/ap_fas_online_20261124/r0/</code></td></tr>
+      <tr><td>更早的实验</td><td>中文整体报告 <code>2026-11-21_BPG项目整体理解与分析报告_CN.md</code> §8、§10、§12</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+<footer><div class="wrap">整理于 2026-11-24。数据来自 runs/ap_closure_control_20261121、ap_late_escape_20261122、ap_seller_condition_20261122、ap_family_extension_20261123、ap_oracle_ceiling_20261123、ap_decomposition_20261123、ap_accept_fix_20261123、ap_floor_anchored_seller_20261124、ap_fas_online_20261124、ap_llm_floor_prior_20261124，均从原始文件重算。</div></footer>
+
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+  function txt(parent,x,y,s,cls,anchor){const t=el('text',{x,y,'text-anchor':anchor||'start','dominant-baseline':'middle'},parent);if(cls)t.setAttribute('class',cls);t.textContent=s;return t}
+  const dec=v=>{const p=String(v).split('.');return p.length>1&&p[1].length>1?2:1};
+  const fmt=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
+  // rounded only at the data end (away from the baseline)
+  function bar(parent,x0,x1,y,h,fill,r){
+    const left=Math.min(x0,x1),right=Math.max(x0,x1),w=right-left;if(w<=0)return null;
+    const rr=Math.min(r,w,h/2);let d;
+    if(x1>=x0)d=`M${left},${y}H${right-rr}Q${right},${y} ${right},${y+rr}V${y+h-rr}Q${right},${y+h} ${right-rr},${y+h}H${left}Z`;
+    else d=`M${right},${y}H${left+rr}Q${left},${y} ${left},${y+rr}V${y+h-rr}Q${left},${y+h} ${left+rr},${y+h}H${right}Z`;
+    return el('path',{d,fill},parent);
+  }
+  function tipFor(box){let t=box.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.hidden=true;box.appendChild(t)}return t}
+  function hover(box,node,text){
+    node.setAttribute('class','hit');node.setAttribute('tabindex','0');
+    const tip=tipFor(box);
+    const show=e=>{tip.textContent=text;tip.hidden=false;const b=box.getBoundingClientRect();let x,y;
+      if(e&&e.clientX!==undefined){x=e.clientX-b.left;y=e.clientY-b.top}else{const r=node.getBoundingClientRect();x=r.right-b.left;y=r.top-b.top}
+      const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(x+12,b.width-tw))+'px';tip.style.top=(y+14)+'px'};
+    node.addEventListener('mousemove',show);node.addEventListener('focus',()=>show());
+    node.addEventListener('mouseleave',()=>tip.hidden=true);node.addEventListener('blur',()=>tip.hidden=true);
+  }
+  function svgFor(box,h){box.querySelectorAll('svg').forEach(s=>s.remove());const w=Math.max(300,box.clientWidth);const s=el('svg',{viewBox:`0 0 ${w} ${h}`,width:w,height:h});box.insertBefore(s,box.firstChild);return [s,w]}
+  function ticks(svg,sx,from,to,step,top,bottom){
+    for(let v=from;v<=to+1e-9;v+=step){const x=sx(v);el('line',{x1:x,x2:x,y1:top,y2:bottom,stroke:css(v===0?'--ink-3':'--grid'),'stroke-width':v===0?1.2:1},svg);txt(svg,x,bottom+12,(v>0?'+':'')+String(v).replace('-','−'),'', 'middle')}
+  }
+
+  // 1. oracle grouped bars
+  function drawOracle(){
+    const box=document.getElementById('c-oracle');const narrow=box.clientWidth<520;
+    const groups=[{g:'官方 Qwen3-14B',items:[['OG',63.3,'--og'],['免拟合 BPG',65.0,'--bpg'],['oracle',85.7,'--oracle']]},
+                  {g:'30B + 约束',items:[['OG',86.6,'--og'],['免拟合 BPG',88.4,'--bpg'],['oracle',92.05,'--oracle']]}];
+    const bh=16,gap=2,gh=3*(bh+gap)+(narrow?26:14),top=6;const H=top+groups.length*gh+24;
+    const [svg,W]=svgFor(box,H);const L=narrow?8:120,R=52;const sx=v=>L+(W-L-R)*v/100;
+    ticks(svg,sx,0,100,20,top,H-20);
+    groups.forEach((g,i)=>{let y=top+i*gh;
+      if(narrow){txt(svg,L,y+7,g.g,'lbl');y+=16}else txt(svg,8,y+(3*(bh+gap))/2,g.g,'lbl');
+      g.items.forEach(([k,v,c],j)=>{const yy=y+j*(bh+gap);const p=bar(svg,sx(0),sx(v),yy,bh,css(c),4);
+        txt(svg,sx(v)+6,yy+bh/2,v.toFixed(dec(v)),'v');
+        hover(box,p,`${g.g} · ${k}：${v}`)})});
+  }
+  // 2. diverging stacked source bars
+  function drawSource(){
+    const box=document.getElementById('c-source');const narrow=box.clientWidth<560;
+    const rows=[['oracle 减 OG（官方 14B）',14.0,8.5,22.4],['oracle 减 OG（30B + 约束）',1.4,4.0,5.45],['修复 + 真实底价 减 OG',26.75,0.8,27.5],['真实底价（未修复）减 OG',3.5,0.0,3.5],['FAS 减 OG',10.4,-1.1,9.3],['免拟合 BPG 减 OG（oracle 运行）',0,1.7,1.7]];
+    const bh=18,rowh=narrow?44:30,top=4;const H=top+rows.length*rowh+24;
+    const [svg,W]=svgFor(box,H);const L=narrow?8:210,R=52;const lo=-5,hi=30;const sx=v=>L+(W-L-R)*(v-lo)/(hi-lo);
+    ticks(svg,sx,-5,30,5,top,H-20);
+    rows.forEach(([name,a,b,tot],i)=>{let y=top+i*rowh;
+      if(narrow){txt(svg,L,y+7,name,'lbl');y+=16}else txt(svg,8,y+bh/2+4,name,'lbl');
+      y+=narrow?0:4;
+      const pos=[];if(a>0)pos.push(['有效性',a,'--valid']);if(b>0)pos.push(['价格和时间',b,'--price']);
+      let x=0;pos.forEach(([k,v,c],j)=>{const last=j===pos.length-1;const p=last?bar(svg,sx(x),sx(x+v),y,bh,css(c),4):el('rect',{x:sx(x),y,width:Math.max(0,sx(x+v)-sx(x)-2),height:bh,fill:css(c)},svg);
+        if(p)hover(box,p,`${name} · ${k}：${fmt(v)}`);x+=v});
+      if(b<0){const p=bar(svg,sx(0),sx(b),y,bh,css('--price'),4);if(p)hover(box,p,`${name} · 价格和时间：${fmt(b)}`)}
+      txt(svg,sx(Math.max(x,0))+6,y+bh/2,'= '+fmt(tot,dec(tot)),'v')});
+  }
+  // 3. FAS offline vs online dot plot
+  function drawFas(){
+    const box=document.getElementById('c-fas');const narrow=box.clientWidth<560;
+    const rows=[['FAS 减 OG',4.32,9.3,-1.4,22.4],['FAS 减免拟合 BPG',3.59,0.2,-7.7,9.7],['FAS 混合 减免拟合 BPG',1.32,-2.9,-13.6,7.7]];
+    const rowh=narrow?50:38,top=6;const H=top+rows.length*rowh+24;
+    const [svg,W]=svgFor(box,H);const L=narrow?14:180,R=24;const lo=-15,hi=25;const sx=v=>L+(W-L-R)*(v-lo)/(hi-lo);
+    ticks(svg,sx,-15,25,5,top,H-20);
+    rows.forEach(([name,pred,on,cl,ch],i)=>{let y=top+i*rowh;
+      if(narrow){txt(svg,L,y+7,name,'lbl');y+=24}else{y+=rowh/2;txt(svg,8,y,name,'lbl')}
+      el('line',{x1:sx(cl),x2:sx(ch),y1:y,y2:y,stroke:css('--ink-2'),'stroke-width':2},svg);
+      const o=el('circle',{cx:sx(on),cy:y,r:6,fill:css('--ink'),stroke:css('--surface'),'stroke-width':2},svg);
+      const p=el('circle',{cx:sx(pred),cy:y,r:6,fill:css('--surface'),stroke:css('--ink-2'),'stroke-width':2},svg);
+      hover(box,o,`${name} · 在线：${fmt(on)} [${fmt(cl)}, ${fmt(ch)}]`);hover(box,p,`${name} · 离线预测：${fmt(pred,2)}`);
+      const lx=Math.max(sx(on),sx(pred))+12;txt(svg,Math.min(lx,W-70),y-12,`在线 ${fmt(on)}`,'v')});
+  }
+  function drawAll(){try{drawOracle();drawSource();drawFas()}catch(e){console.error(e)}}
+  drawAll();
+  let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(drawAll,120)});
+  const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;if(mq&&mq.addEventListener)mq.addEventListener('change',drawAll);
+  new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
+})();
+</script>

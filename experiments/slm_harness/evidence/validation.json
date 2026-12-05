@@ -1,0 +1,103 @@
+{
+  "label": "OFFLINE_AND_SYNTHETIC_VALIDATION_ONLY",
+  "unit_tests": 19,
+  "simpleenv_mock_complete": 64,
+  "simpleenv_methods": 32,
+  "casino_mock_complete": 10,
+  "casino_methods": 5,
+  "resume_added_requests": 0,
+  "replay_checks": {
+    "numeric": {
+      "events": 7,
+      "model_requests": 0
+    },
+    "frozen": {
+      "events": 7,
+      "model_requests": 0
+    },
+    "level": {
+      "events": 7,
+      "model_requests": 5
+    },
+    "delta": {
+      "events": 7,
+      "model_requests": 5
+    },
+    "forecast": {
+      "events": 7,
+      "model_requests": 7
+    }
+  },
+  "live_model_calls": 0,
+  "model_servers_started": 0,
+  "architecture_plan": {
+    "episodes": 128,
+    "calls_by_arm": {
+      "direct": 192,
+      "og_shared": 192,
+      "boulware_shared": 192,
+      "os5_shared": 1152,
+      "controller_public": 192,
+      "bank_numeric": 192,
+      "llm_numeric": 288,
+      "hybrid_numeric": 288
+    },
+    "calls": 2688,
+    "output_tokens": 927744,
+    "reserved_tokens": 22947840
+  },
+  "artifact_root": "/work5/qixint/negotiation_final/runs/slm_harness/validation_final_20261204",
+  "source_hashes": {
+    "CaSiNo_Env/buyer/belief_usable_planner/belief_model.py": "951c2b57db82d4b8c33231e3c010be7656aa56f16c5f4183b66b265972b07146",
+    "CaSiNo_Env/environment/__init__.py": "93efe23bdbd209a9ec4f118dc346ea7508d5cb6777ae68ffed89a39afe0bc554",
+    "CaSiNo_Env/environment/actions.py": "112d86dfda294f6fd48f5722fcee3ac3c1fe2bd52c4a284d5b2e3d254cb12742",
+    "CaSiNo_Env/environment/casino.py": "17fc795acc4a75b3923205053d9bfcc07d5c196be0c923e5ad8c651ebaac9be3",
+    "CaSiNo_Env/environment/episode.py": "495ed202fa4910368a55f5407b385ca5257334206fa3f3ecdc75332202b433d6",
+    "CaSiNo_Env/environment/io.py": "a93ab566d3d795470baf06f876f05f6d3f139fcf2ca833a5d998c305f4c3e212",
+    "CaSiNo_Env/environment/metrics.py": "254026a5729e3a78e668741a5cbf92091482632aa5262134b579f1bcf59d1b72",
+    "experiments/external_comparisons/run_rlvr_negotiation_paper_eval.py": "427104b5bf4dcda70de1fbfc0f0db468253035c0f852d7b1176ae5d93bcb3fa3",
+    "experiments/slm_harness/__init__.py": "728be9c32b0171097f583c8ff6041a252c03b13b65ce9de4d833ba110f9fbf65",
+    "experiments/slm_harness/__main__.py": "b094b0c044ffe186418ae935c8c72fa08c3678b850b894ab147a68604eb80240",
+    "experiments/slm_harness/agent.py": "55b1edd5919eee3c995892f535c1ba9de0136dbe1a297c51d9b81f743b1a46b8",
+    "experiments/slm_harness/casino.py": "ba7fcc977f31b9181f0832ba90c831f9d7e0f04b9901fb9b1679a6cb61e9cb2f",
+    "experiments/slm_harness/core.py": "63097fcbb048332065ff472ab15597b5452217127f211648c5e80d6362d10af2",
+    "experiments/slm_harness/data.py": "b27f14e6f14ad34860c9eeaadec239b5c5656d31325f6223b35ab0b53a38a838",
+    "experiments/slm_harness/metrics.py": "b8bc3eaaba3376be2c93d8113d8d66bb653fabe92c4897b3b2aefbd578703953",
+    "experiments/slm_harness/mock.py": "a55db9f5c0355fce3369ce4b70d0564a10f82605d1cb756b6429c3b668abcb8a",
+    "experiments/slm_harness/prompts.py": "9cafe4f288b08f03f2557ff6405bfb64e025f4cd0e3f20b612931e58fa37ffd2",
+    "experiments/slm_harness/replay.py": "40dbaa894e4e832f97481c28e9752d05da8ee38329cf467661494deba0ee0f2c",
+    "experiments/slm_harness/runner.py": "9cfd220628d7761c6e5f7ca5ba6d77040af89fdab07e55b8cc78f40f45746cd9",
+    "experiments/slm_harness/serve.py": "97ffb2d717787cbe1f32e3dc76ea450fd2e698af9938decd24f2b3afb653dba0",
+    "experiments/slm_harness/transport.py": "803d84951711e6c0081e8bf4355d92622aeafc1ebb31d77cb928adff02ccf981",
+    "framework/bpg/__init__.py": "4308525edad900902953eff93f199f7183c6aac370cee272b684bbd31e2f845e",
+    "framework/bpg/agent.py": "4ac8038071b8d0f7de1196eac4c2686cf74b27845d8cc9e21b85e6be6e8c0832",
+    "framework/bpg/agenticpay_baselines.py": "ded38c522c8ed27aabba27302a4d418291857d7a9c94a42c2d7da7961e0c667f",
+    "framework/bpg/agenticpay_joint.py": "8d5acec516e297f4b519efc57bc994bd79269fa437324cc7115cdcbf11796ce5",
+    "framework/bpg/agenticpay_paper.py": "642aeac80e596327293b7d4eea34f68ddb2cd908a9722126cbf6b8e56dfcdc6f",
+    "framework/bpg/belief.py": "1d01f6f8c2bd7b07a6764369376f9d072eebb28e2178aeaccd54b50dadffd162",
+    "framework/bpg/component_ablation_20261128.py": "630c324ef5e3f3d162bee4b8ab3a0ac0d666819ec22f331b213de7cb9b63b739",
+    "framework/bpg/concession_controller_20261124.py": "e4de39f3344b7857f2ec380b88141b02b3fb5439e2bd6556daeacfa89d4ba0ce",
+    "framework/bpg/concession_v3_20261125.py": "482522b357ff3ac15c7efd58e7a36677a68af2807f9b29a150b3a0e1c6ea4a00",
+    "framework/bpg/dialogue.py": "cf5a227998ba257da98a4c68208051f1e8e3f69e70cf6b624d68d01b89f32cad",
+    "framework/bpg/evidence.py": "8861744695d7851c8d59623e756e2514bb3dac9ffa1d23faa7b6efa31fa5489d",
+    "framework/bpg/frontier_smoke_20261128.py": "313a9f554092022a1457e713e89be802fe306aba9ae39047a9e2c1592ef546db",
+    "framework/bpg/generator.py": "4d9f14b5ec10d07b0adde3ca7021e7ff1115842bfc148844c769b6603110f241",
+    "framework/bpg/ladder_20261123.py": "25db023d218f8e6ee7d9faa44fbe67168249fa7ce121561ab4f9a3ed79cc6a45",
+    "framework/bpg/llm.py": "22803e666e0b6d8de7544331365e17eb34816191acca3b5b452cd3a863bdf0ea",
+    "framework/bpg/llm_led_20261123.py": "1c5462e9af3b0a9c92ecef4c01c35a3d8ad55194c5e16a1f1775bf9ba14a1cc7",
+    "framework/bpg/metrics.py": "22a5db9e605ffb4ee95688824923b6908572e71714007028da6b6ce796ee346f",
+    "framework/bpg/planner.py": "0cbd1bc1261a5156c8d576e36284629d3ea60141985b73de627ee653dd655d44",
+    "framework/bpg/public_fit_20261124.py": "43c3ed1956fdb2ae11c056137e6a81f6f89ab85f80276a0171d68bfb770eedf8",
+    "framework/bpg/rl_planner.py": "c8ef2854a194ad13e7b2a7ed5bdafd6016facd84f2365419173aa2692422a97b",
+    "framework/bpg/seller_model.py": "8a942abfc188a643c1035fdac2306f66e99286653aecf93252420a3fd3d7b1c0",
+    "framework/bpg/structured_seller_20261123.py": "5ad98fb9ebabf6d45538b1f7080e1728b38ac3c87ba2597574264093e8f075bd",
+    "framework/bpg/threshold_seller_20261123.py": "f7ba1195ec4b03a17fa3b8f4ef437ba9b85a0a39798a57f2b17b20cff50b4e31",
+    "framework/bpg/walk_hazard_20261124.py": "fa97fae14f7fc9ea20838a8c5d374ac0fef1ede7ffa414212acef3549c1ae919",
+    "framework/bpg/walk_hazard_v3_20261125.py": "132f3e233632572cb57d13657076777d84a7a999b4bba8c732b2a95ff49392f7",
+    "framework/private_reasoning.py": "a233f29332fb30840a304d9104323385d759564bacc129e6fb1de53f769d8f8c"
+  },
+  "limitations": [
+    "Real vLLM weight loading and throughput have not been tested.",
+    "No scientific model-performance conclusion follows from mock scores."
+  ]
+}

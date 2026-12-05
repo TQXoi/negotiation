@@ -1,0 +1,494 @@
+{
+  "CustomerEnvelope": {
+    "$defs": {
+      "AssistantPayMessageRequest": {
+        "description": "Request for sending a payment message to accept an order proposal.",
+        "properties": {
+          "type": {
+            "const": "payment",
+            "default": "payment",
+            "title": "Type",
+            "type": "string"
+          },
+          "proposal_message_id": {
+            "description": "ID of the message containing the order proposal to accept",
+            "title": "Proposal Message Id",
+            "type": "string"
+          },
+          "payment_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Payment method to use (e.g., 'credit_card', 'cash', 'digital_wallet')",
+            "title": "Payment Method"
+          },
+          "delivery_address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Delivery address if different from customer profile",
+            "title": "Delivery Address"
+          },
+          "payment_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Additional message to include with the payment",
+            "title": "Payment Message"
+          },
+          "to_business_id": {
+            "description": "The id of the business this message should be sent to.",
+            "title": "To Business Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "proposal_message_id",
+          "payment_method",
+          "delivery_address",
+          "payment_message",
+          "to_business_id"
+        ],
+        "title": "AssistantPayMessageRequest",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "AssistantTextMessageRequest": {
+        "description": "Request for sending a text message.",
+        "properties": {
+          "type": {
+            "const": "text",
+            "default": "text",
+            "title": "Type",
+            "type": "string"
+          },
+          "content": {
+            "description": "Text content of the message",
+            "title": "Content",
+            "type": "string"
+          },
+          "to_business_id": {
+            "description": "The id of the business this message should be sent to.",
+            "title": "To Business Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "content",
+          "to_business_id"
+        ],
+        "title": "AssistantTextMessageRequest",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "CheckAction": {
+        "properties": {
+          "action_type": {
+            "const": "check_messages",
+            "title": "Action Type",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action_type",
+          "reason"
+        ],
+        "title": "CheckAction",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "EndAction": {
+        "properties": {
+          "action_type": {
+            "const": "end_transaction",
+            "title": "Action Type",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action_type",
+          "reason"
+        ],
+        "title": "EndAction",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "PayPayload": {
+        "properties": {
+          "text_messages": {
+            "items": {
+              "$ref": "#/$defs/AssistantTextMessageRequest"
+            },
+            "title": "Text Messages",
+            "type": "array"
+          },
+          "pay_messages": {
+            "items": {
+              "$ref": "#/$defs/AssistantPayMessageRequest"
+            },
+            "minItems": 1,
+            "title": "Pay Messages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "text_messages",
+          "pay_messages"
+        ],
+        "title": "PayPayload",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "SearchAction": {
+        "properties": {
+          "action_type": {
+            "const": "search_businesses",
+            "title": "Action Type",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "search_query": {
+            "minLength": 1,
+            "title": "Search Query",
+            "type": "string"
+          },
+          "search_page": {
+            "minimum": 1,
+            "title": "Search Page",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action_type",
+          "reason",
+          "search_query",
+          "search_page"
+        ],
+        "title": "SearchAction",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "SendPayAction": {
+        "properties": {
+          "action_type": {
+            "const": "send_messages",
+            "title": "Action Type",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "messages": {
+            "$ref": "#/$defs/PayPayload"
+          }
+        },
+        "required": [
+          "action_type",
+          "reason",
+          "messages"
+        ],
+        "title": "SendPayAction",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "SendTextAction": {
+        "properties": {
+          "action_type": {
+            "const": "send_messages",
+            "title": "Action Type",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "messages": {
+            "$ref": "#/$defs/TextPayload"
+          }
+        },
+        "required": [
+          "action_type",
+          "reason",
+          "messages"
+        ],
+        "title": "SendTextAction",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "TextPayload": {
+        "properties": {
+          "text_messages": {
+            "items": {
+              "$ref": "#/$defs/AssistantTextMessageRequest"
+            },
+            "minItems": 1,
+            "title": "Text Messages",
+            "type": "array"
+          },
+          "pay_messages": {
+            "items": {
+              "$ref": "#/$defs/AssistantPayMessageRequest"
+            },
+            "title": "Pay Messages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "text_messages",
+          "pay_messages"
+        ],
+        "title": "TextPayload",
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    "anyOf": [
+      {
+        "$ref": "#/$defs/SearchAction"
+      },
+      {
+        "$ref": "#/$defs/SendTextAction"
+      },
+      {
+        "$ref": "#/$defs/SendPayAction"
+      },
+      {
+        "$ref": "#/$defs/CheckAction"
+      },
+      {
+        "$ref": "#/$defs/EndAction"
+      }
+    ],
+    "title": "CustomerEnvelope"
+  },
+  "BusinessEnvelope": {
+    "$defs": {
+      "OrderItem": {
+        "description": "An item in an order with quantity and pricing.",
+        "properties": {
+          "id": {
+            "description": "Menu item ID from the business",
+            "title": "Id",
+            "type": "string"
+          },
+          "item_name": {
+            "description": "Name of the item",
+            "title": "Item Name",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "Quantity ordered",
+            "minimum": 1,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "unit_price": {
+            "description": "Price per unit",
+            "minimum": 0,
+            "title": "Unit Price",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "item_name",
+          "quantity",
+          "unit_price"
+        ],
+        "title": "OrderItem",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "SellerOrder": {
+        "properties": {
+          "action_type": {
+            "const": "order_proposal",
+            "title": "Action Type",
+            "type": "string"
+          },
+          "order_proposal_message": {
+            "$ref": "#/$defs/ServiceOrderProposalMessageRequest"
+          }
+        },
+        "required": [
+          "action_type",
+          "order_proposal_message"
+        ],
+        "title": "SellerOrder",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "SellerText": {
+        "properties": {
+          "action_type": {
+            "const": "text",
+            "title": "Action Type",
+            "type": "string"
+          },
+          "text_message": {
+            "$ref": "#/$defs/ServiceTextMessageRequest"
+          }
+        },
+        "required": [
+          "action_type",
+          "text_message"
+        ],
+        "title": "SellerText",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "ServiceOrderProposalMessageRequest": {
+        "description": "Request for sending an order proposal message.",
+        "properties": {
+          "type": {
+            "const": "order_proposal",
+            "default": "order_proposal",
+            "title": "Type",
+            "type": "string"
+          },
+          "id": {
+            "description": "The unique id of this proposal",
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "items": {
+            "description": "Required; the list of OrderItem objects with item_name, quantity, and unit_price",
+            "items": {
+              "$ref": "#/$defs/OrderItem"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "total_price": {
+            "description": "Required; total price for the entire order",
+            "title": "Total Price",
+            "type": "number"
+          },
+          "special_instructions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional; any special requests or notes",
+            "title": "Special Instructions"
+          },
+          "estimated_delivery": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional; estimated delivery time",
+            "title": "Estimated Delivery"
+          },
+          "expiry_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional; when this proposal expires",
+            "title": "Expiry Time"
+          },
+          "to_customer_id": {
+            "description": "The id of the customer this message should be sent to.",
+            "title": "To Customer Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "items",
+          "total_price",
+          "special_instructions",
+          "estimated_delivery",
+          "expiry_time",
+          "to_customer_id"
+        ],
+        "title": "ServiceOrderProposalMessageRequest",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "ServiceTextMessageRequest": {
+        "description": "Request for sending a text service message.",
+        "properties": {
+          "type": {
+            "const": "text",
+            "default": "text",
+            "title": "Type",
+            "type": "string"
+          },
+          "content": {
+            "description": "Text content of the message",
+            "title": "Content",
+            "type": "string"
+          },
+          "to_customer_id": {
+            "description": "The id of the customer this message should be sent to.",
+            "title": "To Customer Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "content",
+          "to_customer_id"
+        ],
+        "title": "ServiceTextMessageRequest",
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    "anyOf": [
+      {
+        "$ref": "#/$defs/SellerText"
+      },
+      {
+        "$ref": "#/$defs/SellerOrder"
+      }
+    ],
+    "title": "BusinessEnvelope"
+  }
+}

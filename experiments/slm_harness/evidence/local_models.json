@@ -1,0 +1,15 @@
+{
+  "models": [
+    "Meta-Llama-3.1-8B",
+    "Meta-Llama-3.1-8B-Instruct",
+    "Qwen3-0.6B",
+    "Qwen3-14B",
+    "Qwen3-30B-A3B-Instruct-2507",
+    "Qwen3-30B-A3B-Instruct-2507-generator-sft-merged",
+    "Qwen3-30B-A3B-Instruct-2507-planner-rft-v04-ckpt150-merged",
+    "Qwen3-30B-A3B-Instruct-2507-planner-sft-merged",
+    "Qwen3-4B"
+  ],
+  "disk_free_bytes": 66951065600,
+  "queried_only": true
+}

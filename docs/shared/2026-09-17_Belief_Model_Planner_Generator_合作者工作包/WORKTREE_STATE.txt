@@ -1,0 +1,40 @@
+bundle_generated_utc: 2026-09-18T14:21:33.619393+00:00
+git_commit: 42905bc1e189e61ca85909c1042dc0410b6c7ec3
+
+git_status_short:
+ M AgenticPay_Env/environment/all_tasks.py
+ M docs/presentations_final/README.md
+ M docs/shared/CLAIMS_LEDGER_CN.md
+ M tests/test_agenticpay_runner_instrumentation.py
+?? docs/presentations_final/agenticpay/2026-09-16_13_agenticpay_formal_stage_results_editable_cn.pptx
+?? docs/presentations_final/cross_environment/2026-09-16_14_universal_negotiation_project_progress_editable_cn.pptx
+?? docs/presentations_final/cross_environment/2026-09-17_15_universal_negotiation_project_progress_editable_cn.pptx
+?? "docs/shared/2026-09-15_AgenticPay\346\255\243\345\274\217\351\205\215\345\257\271\345\256\236\351\252\214_CN.md"
+?? "docs/shared/2026-09-15_\344\273\243\347\240\201\351\230\266\346\256\265RelatedWork\344\270\216Novelty\345\256\236\351\252\214\350\257\264\346\230\216_CN.md"
+?? "docs/shared/2026-09-15_\345\220\216\347\273\255\347\247\221\347\240\224\350\256\241\345\210\222\346\212\245\345\221\212_CN.md"
+?? "docs/shared/2026-09-16_AgenticPay\346\255\243\345\274\217\345\256\236\351\252\214\351\230\266\346\256\265\346\261\207\346\212\245_CN.md"
+?? "docs/shared/2026-09-16_\351\200\232\347\224\250\350\207\252\347\204\266\350\257\255\350\250\200\350\260\210\345\210\244\351\241\271\347\233\256\351\230\266\346\256\265\347\273\274\345\220\210\346\261\207\346\212\245_CN.md"
+?? "docs/shared/2026-09-17_Belief_Model_Planner_Generator_\345\220\210\344\275\234\350\200\205\345\267\245\344\275\234\345\214\205.building/"
+?? "docs/shared/2026-09-17_Belief_Model_Planner_Generator_\345\220\210\344\275\234\350\200\205\345\267\245\344\275\234\345\214\205.tar.gz"
+?? "docs/shared/2026-09-17_Belief_Model_Planner_Generator_\345\220\210\344\275\234\350\200\205\345\267\245\344\275\234\345\214\205/"
+?? "docs/shared/2026-09-17_Belief_Model_Planner_Generator_\345\220\210\344\275\234\350\200\205\345\267\245\344\275\234\346\212\245\345\221\212_CN.md"
+?? "docs/shared/2026-09-17_\351\200\232\347\224\250\350\207\252\347\204\266\350\257\255\350\250\200\350\260\210\345\210\244\351\241\271\347\233\256\351\230\266\346\256\265\347\273\274\345\220\210\346\261\207\346\212\245_CN.md"
+?? scripts/postprocess_agenticpay_formal_20260915.sh
+?? scripts/run_agenticpay_paired_20260915.sh
+?? scripts/start_agenticpay_qwen30b_8002.sh
+?? scripts/watch_agenticpay_formal_20260915.sh
+?? tests/test_agenticpay_formal_audit.py
+?? tools/analyze_agenticpay_formal_matrix.py
+?? tools/audit_agenticpay_formal.py
+?? tools/build_agenticpay_final_briefing.py
+?? tools/build_agenticpay_stage_briefing.py
+?? tools/build_bmg_collaborator_bundle.py
+?? tools/build_project_progress_briefing.py
+?? tools/report_agenticpay_formal_matrix.py
+
+git_diff_stat:
+ AgenticPay_Env/environment/all_tasks.py         | 96 +++++++++++++++++++++++--
+ docs/presentations_final/README.md              |  7 ++
+ docs/shared/CLAIMS_LEDGER_CN.md                 |  1 +
+ tests/test_agenticpay_runner_instrumentation.py | 46 ++++++++++++
+ 4 files changed, 145 insertions(+), 5 deletions(-)

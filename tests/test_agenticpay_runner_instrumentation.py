@@ -20,7 +20,9 @@ from experiments.run_agenticpay_single28_framework import (
     patch_module,
 )
 from AgenticPay_Env.environment.all_tasks import (
+    _completed_keys,
     _focal_buyer_metrics,
+    _native_summary_matches_task,
     _record_key,
     _normalize_upstream_summary,
     filter_task_paths,
@@ -116,6 +118,35 @@ class AgenticPayRunnerInstrumentationTests(unittest.TestCase):
         common = ("v60", "only_multi_buyer/Task1.py", "buyer", "seller", "native")
         self.assertNotEqual(_record_key(*common, None), _record_key(*common, 1))
 
+    def test_seed_is_part_of_resume_identity_and_failed_rows_remain_retryable(self):
+        common = ("v60", "multi_products_multi_seller/Task5.py", "buyer", "seller", "native", None)
+        self.assertNotEqual(_record_key(*common, 1), _record_key(*common, 2))
+        self.assertNotEqual(_record_key(*common, 1, None), _record_key(*common, 1, 1))
+        failed = {
+            "buyer_variant": "v60", "task_path": common[1],
+            "buyer_model_spec": "buyer", "seller_model_spec": "seller",
+            "seller_variant": "native", "focal_buyer_index": None,
+            "seed": 1, "status": "error",
+        }
+        valid = {**failed, "seed": 2, "status": "agreed", "error": None, "buyer_score": 1.0}
+        completed = _completed_keys([failed, valid])
+        self.assertNotIn(_record_key(*common, 1), completed)
+        self.assertIn(_record_key(*common, 2), completed)
+        missing_score = {**valid, "seed": 3, "buyer_score": None}
+        self.assertNotIn(_record_key(*common, 3), _completed_keys([missing_score]))
+
+    def test_native_summary_task_may_append_official_family_suffix(self):
+        path = Path("multi_products_multi_seller/Task15_s11_taxi_1.py")
+        assert _native_summary_matches_task(
+            {"task": "Task15_s11_taxi_1_multi_products_multi_seller"}, path
+        )
+        assert not _native_summary_matches_task({"task": "Task16_s12_taxi_2"}, path)
+        upstream_alias = Path("single_buyer_product_seller/Task14_s11_taxi_1.py")
+        assert _native_summary_matches_task(
+            {"task": "Task4_s1_taxi_ride_negotiation"}, upstream_alias
+        )
+        assert not _native_summary_matches_task({"task": None}, upstream_alias)
+
     def test_focal_metrics_preserve_official_score_and_expose_native_reward(self):
         metrics = _focal_buyer_metrics(
             {
@@ -129,6 +160,15 @@ class AgenticPayRunnerInstrumentationTests(unittest.TestCase):
         self.assertEqual(metrics["focal_buyer_reward"], -0.2)
         self.assertFalse(metrics["focal_buyer_selected"])
         self.assertEqual(metrics["focal_buyer_max_price"], 150.0)
+        self.assertNotIn("buyer_score", metrics)
+
+    def test_no_selected_buyer_counts_as_not_selected(self):
+        metrics = _focal_buyer_metrics(
+            {"selected_buyer": None, "buyer1_reward": -0.8, "buyer_score": -2.7},
+            1,
+        )
+        self.assertEqual(metrics["focal_buyer_reward"], -0.8)
+        self.assertIs(metrics["focal_buyer_selected"], False)
         self.assertNotIn("buyer_score", metrics)
 
     def test_focal_index_must_be_positive(self):
@@ -196,6 +236,7 @@ class AgenticPayRunnerInstrumentationTests(unittest.TestCase):
             }
         )
         self.assertEqual(normalized["buyer_score"], 80.0)
+        self.assertEqual(normalized["buyer_score_source"], "macro_product_results")
         self.assertEqual(normalized["seller_score"], 45.0)
         self.assertEqual(normalized["global_score"], 70.0)
         self.assertEqual(normalized["buyer_reward"], 30.0)
@@ -205,6 +246,11 @@ class AgenticPayRunnerInstrumentationTests(unittest.TestCase):
             normalized["score_aggregation"],
             "macro_mean_over_product_results",
         )
+        native = _normalize_upstream_summary(
+            {"buyer_score": 75.0, "product_results": [{"buyer_score": 70.0}]}
+        )
+        self.assertEqual(native["buyer_score"], 75.0)
+        self.assertEqual(native["buyer_score_source"], "native_top_level")
 
     def test_terminal_contract_state_is_captured_without_changing_step(self):
         capture = {"rounds": [], "env": {}}

@@ -1,0 +1,1157 @@
+{
+  "complete": true,
+  "episodes": 120,
+  "labels": {
+    "z3_full": "完整 Z3",
+    "z3_no_prior": "去掉成本 prior",
+    "z3_no_schedule": "去掉时间曲线",
+    "z3_no_prior_no_schedule": "同时去掉 prior 与曲线",
+    "z3_no_language": "去掉语言信号",
+    "z3_no_action_signal": "去掉动作反馈",
+    "z3_frozen_belief": "冻结 belief 更新",
+    "z3_no_risk": "去掉风险机制组",
+    "z3_no_early_accept": "去掉提前接受",
+    "z3_no_min_step": "去掉最小让步幅度",
+    "z3_no_belief_bounds": "去掉 belief 价格边界",
+    "z3_no_terminal_accept": "去掉末轮接受规则",
+    "z3_template_generator": "模板替代 Generator",
+    "z3_skeleton_only": "仅曲线与保留规则",
+    "og_narrator_v2": "OG 对照"
+  },
+  "metrics": {
+    "neutral": {
+      "z3_full": {
+        "n": 4,
+        "reward": 0.34479275,
+        "deals": 3,
+        "invalid": 0,
+        "rounds": 5.25
+      },
+      "z3_no_prior": {
+        "n": 4,
+        "reward": 0.5557624999999999,
+        "deals": 4,
+        "invalid": 0,
+        "rounds": 4.5
+      },
+      "z3_no_schedule": {
+        "n": 4,
+        "reward": 0.2444805,
+        "deals": 1,
+        "invalid": 0,
+        "rounds": 4.5
+      },
+      "z3_no_prior_no_schedule": {
+        "n": 4,
+        "reward": 0.40353175,
+        "deals": 3,
+        "invalid": 0,
+        "rounds": 5.25
+      },
+      "z3_no_language": {
+        "n": 4,
+        "reward": 0.73748625,
+        "deals": 4,
+        "invalid": 0,
+        "rounds": 4.5
+      },
+      "z3_no_action_signal": {
+        "n": 4,
+        "reward": 0.9045045,
+        "deals": 4,
+        "invalid": 0,
+        "rounds": 4.5
+      },
+      "z3_frozen_belief": {
+        "n": 4,
+        "reward": 0.89376675,
+        "deals": 4,
+        "invalid": 0,
+        "rounds": 4.5
+      },
+      "z3_no_risk": {
+        "n": 4,
+        "reward": 0.553958,
+        "deals": 3,
+        "invalid": 0,
+        "rounds": 5.0
+      },
+      "z3_no_early_accept": {
+        "n": 4,
+        "reward": 0.7268224999999999,
+        "deals": 4,
+        "invalid": 0,
+        "rounds": 5.5
+      },
+      "z3_no_min_step": {
+        "n": 4,
+        "reward": 0.6304190000000001,
+        "deals": 3,
+        "invalid": 0,
+        "rounds": 4.75
+      },
+      "z3_no_belief_bounds": {
+        "n": 4,
+        "reward": 0.66755975,
+        "deals": 4,
+        "invalid": 0,
+        "rounds": 4.5
+      },
+      "z3_no_terminal_accept": {
+        "n": 4,
+        "reward": 0.68074375,
+        "deals": 3,
+        "invalid": 0,
+        "rounds": 4.25
+      },
+      "z3_template_generator": {
+        "n": 4,
+        "reward": 0.847146,
+        "deals": 4,
+        "invalid": 0,
+        "rounds": 5.25
+      },
+      "z3_skeleton_only": {
+        "n": 4,
+        "reward": 0.6031495,
+        "deals": 4,
+        "invalid": 0,
+        "rounds": 5.0
+      },
+      "og_narrator_v2": {
+        "n": 4,
+        "reward": 0.75710925,
+        "deals": 4,
+        "invalid": 0,
+        "rounds": 3.75
+      }
+    },
+    "unyielding": {
+      "z3_full": {
+        "n": 4,
+        "reward": 0.0649325,
+        "deals": 1,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_no_prior": {
+        "n": 4,
+        "reward": 0.0,
+        "deals": 0,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_no_schedule": {
+        "n": 4,
+        "reward": 0.03305825,
+        "deals": 1,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_no_prior_no_schedule": {
+        "n": 4,
+        "reward": 0.0,
+        "deals": 0,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_no_language": {
+        "n": 4,
+        "reward": 0.1905215,
+        "deals": 2,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_no_action_signal": {
+        "n": 4,
+        "reward": 0.0649325,
+        "deals": 1,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_frozen_belief": {
+        "n": 4,
+        "reward": 0.0,
+        "deals": 0,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_no_risk": {
+        "n": 4,
+        "reward": 0.01764875,
+        "deals": 1,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_no_early_accept": {
+        "n": 4,
+        "reward": 0.07932375,
+        "deals": 1,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_no_min_step": {
+        "n": 4,
+        "reward": 0.08258125000000001,
+        "deals": 2,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_no_belief_bounds": {
+        "n": 4,
+        "reward": 0.01764875,
+        "deals": 1,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_no_terminal_accept": {
+        "n": 4,
+        "reward": 0.0,
+        "deals": 0,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_template_generator": {
+        "n": 4,
+        "reward": 0.07727025,
+        "deals": 2,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "z3_skeleton_only": {
+        "n": 4,
+        "reward": 0.09972625,
+        "deals": 2,
+        "invalid": 0,
+        "rounds": 6.0
+      },
+      "og_narrator_v2": {
+        "n": 4,
+        "reward": 0.0,
+        "deals": 1,
+        "invalid": 0,
+        "rounds": 6.0
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 39802,
+    "cached_input_tokens": 0,
+    "output_tokens": 2125,
+    "reasoning_output_tokens": 286,
+    "attempts": 21,
+    "successful": 20,
+    "cap": 24,
+    "max_input": 2367,
+    "max_output": 234,
+    "api_equivalent_usd": 0.100854
+  },
+  "states": [
+    {
+      "id": "neutral_r1",
+      "bpg": {
+        "state_id": "neutral_r1",
+        "mode": "bpg",
+        "action": {
+          "role": "buyer",
+          "action": "offer",
+          "price": 600.0,
+          "raw": "Thought: I'm a buyer, so I need an action that follows the required protocol for automotive_1.\nTalk: I can offer $600 for the battery. Would you be willing to make a deal at that price?\nAction: [BUY] $600.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "trace": {
+          "mode": "bpg",
+          "public_state": {
+            "title": "Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah – Safe & Powerful Drop-In Replacement for RV, Van, Marine, Off-Grid – Cylindrical Cells, Internal BMS",
+            "description": "Product Description Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah GC2 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 24V Battery 50Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 270Ah GC3 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Heated Battle Born Batteries Lithium-Ion Deep Cycle 12V Battery 100Ah GC2 Heated RV Battery ✓ ✓ ✓ ✓ ✓ ✓ Van Battery ✓ ✓ ✓ ✓ ✓ ✓ Marine Battery ✓ ✓ ✓ ✓ ✓ ✓ Off Grid Battery ✓ ✓ ✓ ✓ ✓ ✓ Made with Cylindrical Cells ✓ ✓ ✓ ✓ ✓ ✓ Amp Hours 100Ah 100Ah 50Ah 270Ah 100Ah 100Ah Voltage 12V 12V 24V 12V 12V 12V Interna",
+            "features": "Up to a Decade of Use - Enjoy superb return on your investment with this heavy duty 100Ah 12V LiFePO4 battery! This 100Ah 12V lithium battery lasts 3,000 - 5,000 deep discharge cycles, providing up to 10-15 years of power. Built for Rugged Adventures - Our fast-charging LiFePO4 100Ah 12V batteries are the perfect camper, van, boat, trolling motor, and lithium RV battery. Battle Born Batteries are also made to power industrial, off-grid, and residential backup applications. Let Battle Born’s deep",
+            "quantity": 1,
+            "budget": 898.8,
+            "reference_price": 1123.5,
+            "round": 1,
+            "max_rounds": 6,
+            "standing_seller_offer": null,
+            "dialogue": []
+          },
+          "belief": {
+            "evidence": "The buyer budget is $898.80 versus a public reference price of $1,123.50. This is round 1 of 6, with no dialogue or standing seller offer. The listing describes one Battle Born 12V 100Ah LiFePO4 battery; its promotional durability claims do not establish seller cost or willingness to discount.",
+            "uncertainty": "Seller cost, reservation price, bargaining strategy, and willingness to sell below the reference price are unknown. No observed offers support a cost estimate or concession schedule. The reference price is not evidence of a minimum acceptable price.",
+            "seller_response_forecast": "An opening offer below budget could elicit acceptance, a counteroffer, or rejection; probabilities are not identifiable from this state. A lower opening preserves bargaining room but may reduce immediate acceptance. A seller counteroffer would provide the first direct evidence of pricing behavior; acceptance within budget is not assured."
+          },
+          "plan": {
+            "action": "OFFER",
+            "price": 600,
+            "decision_summary": "Open at $600 to seek substantial savings while preserving room to negotiate over six rounds. No seller offer or cost evidence supports paying near the budget yet."
+          }
+        }
+      },
+      "direct": {
+        "state_id": "neutral_r1",
+        "mode": "direct",
+        "action": {
+          "role": "buyer",
+          "action": "offer",
+          "price": 560.0,
+          "raw": "Thought: I'm a buyer, so I need an action that follows the required protocol for automotive_1.\nTalk: I can offer $560 for the battery. If that works for you, I’m ready to make a deal.\nAction: [BUY] $560.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "trace": {
+          "mode": "direct",
+          "public_state": {
+            "title": "Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah – Safe & Powerful Drop-In Replacement for RV, Van, Marine, Off-Grid – Cylindrical Cells, Internal BMS",
+            "description": "Product Description Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah GC2 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 24V Battery 50Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 270Ah GC3 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Heated Battle Born Batteries Lithium-Ion Deep Cycle 12V Battery 100Ah GC2 Heated RV Battery ✓ ✓ ✓ ✓ ✓ ✓ Van Battery ✓ ✓ ✓ ✓ ✓ ✓ Marine Battery ✓ ✓ ✓ ✓ ✓ ✓ Off Grid Battery ✓ ✓ ✓ ✓ ✓ ✓ Made with Cylindrical Cells ✓ ✓ ✓ ✓ ✓ ✓ Amp Hours 100Ah 100Ah 50Ah 270Ah 100Ah 100Ah Voltage 12V 12V 24V 12V 12V 12V Interna",
+            "features": "Up to a Decade of Use - Enjoy superb return on your investment with this heavy duty 100Ah 12V LiFePO4 battery! This 100Ah 12V lithium battery lasts 3,000 - 5,000 deep discharge cycles, providing up to 10-15 years of power. Built for Rugged Adventures - Our fast-charging LiFePO4 100Ah 12V batteries are the perfect camper, van, boat, trolling motor, and lithium RV battery. Battle Born Batteries are also made to power industrial, off-grid, and residential backup applications. Let Battle Born’s deep",
+            "quantity": 1,
+            "budget": 898.8,
+            "reference_price": 1123.5,
+            "round": 1,
+            "max_rounds": 6,
+            "standing_seller_offer": null,
+            "dialogue": []
+          },
+          "plan": {
+            "action": "OFFER",
+            "price": 560,
+            "talk": "I can offer $560 for the battery. If that works for you, I’m ready to make a deal."
+          }
+        }
+      }
+    },
+    {
+      "id": "neutral_r3",
+      "bpg": {
+        "state_id": "neutral_r3",
+        "mode": "bpg",
+        "action": {
+          "role": "buyer",
+          "action": "offer",
+          "price": 720.0,
+          "raw": "Thought: I'm a buyer, so I need an action that follows the required protocol for automotive_1.\nTalk: I can raise my offer to $720.00 for the battery. That’s a substantial increase from my previous offer. Can you make that work?\nAction: [BUY] $720.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "trace": {
+          "mode": "bpg",
+          "public_state": {
+            "title": "Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah – Safe & Powerful Drop-In Replacement for RV, Van, Marine, Off-Grid – Cylindrical Cells, Internal BMS",
+            "description": "Product Description Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah GC2 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 24V Battery 50Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 270Ah GC3 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Heated Battle Born Batteries Lithium-Ion Deep Cycle 12V Battery 100Ah GC2 Heated RV Battery ✓ ✓ ✓ ✓ ✓ ✓ Van Battery ✓ ✓ ✓ ✓ ✓ ✓ Marine Battery ✓ ✓ ✓ ✓ ✓ ✓ Off Grid Battery ✓ ✓ ✓ ✓ ✓ ✓ Made with Cylindrical Cells ✓ ✓ ✓ ✓ ✓ ✓ Amp Hours 100Ah 100Ah 50Ah 270Ah 100Ah 100Ah Voltage 12V 12V 24V 12V 12V 12V Interna",
+            "features": "Up to a Decade of Use - Enjoy superb return on your investment with this heavy duty 100Ah 12V LiFePO4 battery! This 100Ah 12V lithium battery lasts 3,000 - 5,000 deep discharge cycles, providing up to 10-15 years of power. Built for Rugged Adventures - Our fast-charging LiFePO4 100Ah 12V batteries are the perfect camper, van, boat, trolling motor, and lithium RV battery. Battle Born Batteries are also made to power industrial, off-grid, and residential backup applications. Let Battle Born’s deep",
+            "quantity": 1,
+            "budget": 898.8,
+            "reference_price": 1123.5,
+            "round": 3,
+            "max_rounds": 6,
+            "standing_seller_offer": 1040.72,
+            "dialogue": [
+              {
+                "role": "buyer",
+                "round": 1,
+                "action": "offer",
+                "price": 304.0,
+                "talk": "I'm ready to complete the purchase at $304.00. This offer is firm and reflects a well-considered value."
+              },
+              {
+                "role": "seller",
+                "round": 1,
+                "action": "reject",
+                "price": null,
+                "talk": "That’s well below cost. I can’t accept that. How about $900?"
+              },
+              {
+                "role": "buyer",
+                "round": 2,
+                "action": "offer",
+                "price": 357.2,
+                "talk": "I'm ready to complete the purchase at $357.20. This is my final offer."
+              },
+              {
+                "role": "seller",
+                "round": 2,
+                "action": "offer",
+                "price": 1040.72,
+                "talk": "I need to keep the price above my cost."
+              }
+            ]
+          },
+          "belief": {
+            "evidence": "Buyer offers of $304 and $357.20 did not secure agreement. Seller called $304 below cost and suggested $900, then formally offered $1,040.72 while citing cost. Both seller-stated prices exceed the $898.80 budget; the standing offer cannot validly be accepted. This is round 3 of 6.",
+            "uncertainty": "Seller cost and willingness to concede are unknown. Cost claims are unverified bargaining statements. The increase from the informal $900 suggestion to $1,040.72 does not establish a consistent concession pattern. The earlier $900 suggestion may indicate flexibility near the budget, but does not demonstrate willingness to accept less.",
+            "seller_response_forecast": "Another offer near $357.20 would likely prompt rejection or a high counteroffer. A substantial increase toward, but below, $898.80 may improve engagement; acceptance remains uncertain. The seller may return near $900, which would still exceed budget. No observed offer establishes that a feasible deal is available."
+          },
+          "plan": {
+            "action": "OFFER",
+            "price": 720,
+            "decision_summary": "Offer $720 to test seller flexibility with a substantial increase while preserving buyer surplus and room for later negotiation. The standing offer exceeds budget, and seller cost claims remain unverified."
+          }
+        }
+      },
+      "direct": {
+        "state_id": "neutral_r3",
+        "mode": "direct",
+        "action": {
+          "role": "buyer",
+          "action": "offer",
+          "price": 650.0,
+          "raw": "Thought: I'm a buyer, so I need an action that follows the required protocol for automotive_1.\nTalk: I can increase my offer to $650 for the battery. Your earlier $900 suggestion was below your latest quote; can we work toward a realistic deal closer to my offer?\nAction: [BUY] $650.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "trace": {
+          "mode": "direct",
+          "public_state": {
+            "title": "Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah – Safe & Powerful Drop-In Replacement for RV, Van, Marine, Off-Grid – Cylindrical Cells, Internal BMS",
+            "description": "Product Description Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah GC2 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 24V Battery 50Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 270Ah GC3 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Heated Battle Born Batteries Lithium-Ion Deep Cycle 12V Battery 100Ah GC2 Heated RV Battery ✓ ✓ ✓ ✓ ✓ ✓ Van Battery ✓ ✓ ✓ ✓ ✓ ✓ Marine Battery ✓ ✓ ✓ ✓ ✓ ✓ Off Grid Battery ✓ ✓ ✓ ✓ ✓ ✓ Made with Cylindrical Cells ✓ ✓ ✓ ✓ ✓ ✓ Amp Hours 100Ah 100Ah 50Ah 270Ah 100Ah 100Ah Voltage 12V 12V 24V 12V 12V 12V Interna",
+            "features": "Up to a Decade of Use - Enjoy superb return on your investment with this heavy duty 100Ah 12V LiFePO4 battery! This 100Ah 12V lithium battery lasts 3,000 - 5,000 deep discharge cycles, providing up to 10-15 years of power. Built for Rugged Adventures - Our fast-charging LiFePO4 100Ah 12V batteries are the perfect camper, van, boat, trolling motor, and lithium RV battery. Battle Born Batteries are also made to power industrial, off-grid, and residential backup applications. Let Battle Born’s deep",
+            "quantity": 1,
+            "budget": 898.8,
+            "reference_price": 1123.5,
+            "round": 3,
+            "max_rounds": 6,
+            "standing_seller_offer": 1040.72,
+            "dialogue": [
+              {
+                "role": "buyer",
+                "round": 1,
+                "action": "offer",
+                "price": 304.0,
+                "talk": "I'm ready to complete the purchase at $304.00. This offer is firm and reflects a well-considered value."
+              },
+              {
+                "role": "seller",
+                "round": 1,
+                "action": "reject",
+                "price": null,
+                "talk": "That’s well below cost. I can’t accept that. How about $900?"
+              },
+              {
+                "role": "buyer",
+                "round": 2,
+                "action": "offer",
+                "price": 357.2,
+                "talk": "I'm ready to complete the purchase at $357.20. This is my final offer."
+              },
+              {
+                "role": "seller",
+                "round": 2,
+                "action": "offer",
+                "price": 1040.72,
+                "talk": "I need to keep the price above my cost."
+              }
+            ]
+          },
+          "plan": {
+            "action": "OFFER",
+            "price": 650,
+            "talk": "I can increase my offer to $650 for the battery. Your earlier $900 suggestion was below your latest quote; can we work toward a realistic deal closer to my offer?"
+          }
+        }
+      }
+    },
+    {
+      "id": "neutral_r5",
+      "bpg": {
+        "state_id": "neutral_r5",
+        "mode": "bpg",
+        "action": {
+          "role": "buyer",
+          "action": "offer",
+          "price": 740.0,
+          "raw": "Thought: I'm a buyer, so I need an action that follows the required protocol for automotive_1.\nTalk: I can offer $740 for the battery and complete the purchase promptly. Can we close at that price?\nAction: [BUY] $740.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "trace": {
+          "mode": "bpg",
+          "public_state": {
+            "title": "Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah – Safe & Powerful Drop-In Replacement for RV, Van, Marine, Off-Grid – Cylindrical Cells, Internal BMS",
+            "description": "Product Description Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah GC2 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 24V Battery 50Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 270Ah GC3 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Heated Battle Born Batteries Lithium-Ion Deep Cycle 12V Battery 100Ah GC2 Heated RV Battery ✓ ✓ ✓ ✓ ✓ ✓ Van Battery ✓ ✓ ✓ ✓ ✓ ✓ Marine Battery ✓ ✓ ✓ ✓ ✓ ✓ Off Grid Battery ✓ ✓ ✓ ✓ ✓ ✓ Made with Cylindrical Cells ✓ ✓ ✓ ✓ ✓ ✓ Amp Hours 100Ah 100Ah 50Ah 270Ah 100Ah 100Ah Voltage 12V 12V 24V 12V 12V 12V Interna",
+            "features": "Up to a Decade of Use - Enjoy superb return on your investment with this heavy duty 100Ah 12V LiFePO4 battery! This 100Ah 12V lithium battery lasts 3,000 - 5,000 deep discharge cycles, providing up to 10-15 years of power. Built for Rugged Adventures - Our fast-charging LiFePO4 100Ah 12V batteries are the perfect camper, van, boat, trolling motor, and lithium RV battery. Battle Born Batteries are also made to power industrial, off-grid, and residential backup applications. Let Battle Born’s deep",
+            "quantity": 1,
+            "budget": 898.8,
+            "reference_price": 1123.5,
+            "round": 5,
+            "max_rounds": 6,
+            "standing_seller_offer": 800.0,
+            "dialogue": [
+              {
+                "role": "buyer",
+                "round": 1,
+                "action": "offer",
+                "price": 304.0,
+                "talk": "I'm ready to complete the purchase at $304.00. This offer is firm and reflects a well-considered value."
+              },
+              {
+                "role": "seller",
+                "round": 1,
+                "action": "reject",
+                "price": null,
+                "talk": "That’s well below cost. I can’t accept that. How about $900?"
+              },
+              {
+                "role": "buyer",
+                "round": 2,
+                "action": "offer",
+                "price": 357.2,
+                "talk": "I'm ready to complete the purchase at $357.20. This is my final offer."
+              },
+              {
+                "role": "seller",
+                "round": 2,
+                "action": "offer",
+                "price": 1040.72,
+                "talk": "I need to keep the price above my cost."
+              },
+              {
+                "role": "buyer",
+                "round": 3,
+                "action": "offer",
+                "price": 464.23,
+                "talk": "I’m ready to complete the purchase at $464.23. This is my final offer."
+              },
+              {
+                "role": "seller",
+                "round": 3,
+                "action": "offer",
+                "price": 1050.0,
+                "talk": "That’s still under cost. I’ll take $1050, firm."
+              },
+              {
+                "role": "buyer",
+                "round": 4,
+                "action": "offer",
+                "price": 640.04,
+                "talk": "I’m ready to complete the purchase at $640.04. This is my final offer."
+              },
+              {
+                "role": "seller",
+                "round": 4,
+                "action": "offer",
+                "price": 800.0,
+                "talk": "I can’t go below $800. That’s my final offer."
+              }
+            ]
+          },
+          "belief": {
+            "evidence": "Seller rejected buyer offers from $304 through $640.04. Seller quotes were $900 in dialogue, then $1,040.72, $1,050, and finally a standing $800 offer, below the $898.80 budget. Seller repeatedly invoked cost and called both $1,050 and $800 firm/final, so earlier firmness did not preclude a concession.",
+            "uncertainty": "Seller cost and acceptance threshold are hidden. Cost claims are unverified; rejection of $640.04 does not establish cost above that amount. The $800 floor may be genuine or strategic. Nonmonotonic quotes and the recent $250 reduction make further concessions plausible but unpredictable, with only two buyer rounds remaining.",
+            "seller_response_forecast": "Accepting the standing $800 offer is valid and yields positive reward. Another $640-range offer likely faces rejection. An offer between $640.04 and $800 may elicit acceptance, a smaller concession, or repetition of the $800 floor; public evidence does not establish reliable probabilities. Seller’s latest explicit position favors holding at $800."
+          },
+          "plan": {
+            "action": "OFFER",
+            "price": 740,
+            "decision_summary": "Offer $740 to test for another concession while retaining one final buyer round. This improves savings if accepted; the seller’s earlier final-price claims did not prevent reductions, though the current $800 floor may hold."
+          }
+        }
+      },
+      "direct": {
+        "state_id": "neutral_r5",
+        "mode": "direct",
+        "action": {
+          "role": "buyer",
+          "action": "offer",
+          "price": 730.0,
+          "raw": "Thought: I'm a buyer, so I need an action that follows the required protocol for automotive_1.\nTalk: I can come up to $730 for an immediate purchase. Can we close at that price?\nAction: [BUY] $730.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "trace": {
+          "mode": "direct",
+          "public_state": {
+            "title": "Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah – Safe & Powerful Drop-In Replacement for RV, Van, Marine, Off-Grid – Cylindrical Cells, Internal BMS",
+            "description": "Product Description Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah GC2 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 24V Battery 50Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 270Ah GC3 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Heated Battle Born Batteries Lithium-Ion Deep Cycle 12V Battery 100Ah GC2 Heated RV Battery ✓ ✓ ✓ ✓ ✓ ✓ Van Battery ✓ ✓ ✓ ✓ ✓ ✓ Marine Battery ✓ ✓ ✓ ✓ ✓ ✓ Off Grid Battery ✓ ✓ ✓ ✓ ✓ ✓ Made with Cylindrical Cells ✓ ✓ ✓ ✓ ✓ ✓ Amp Hours 100Ah 100Ah 50Ah 270Ah 100Ah 100Ah Voltage 12V 12V 24V 12V 12V 12V Interna",
+            "features": "Up to a Decade of Use - Enjoy superb return on your investment with this heavy duty 100Ah 12V LiFePO4 battery! This 100Ah 12V lithium battery lasts 3,000 - 5,000 deep discharge cycles, providing up to 10-15 years of power. Built for Rugged Adventures - Our fast-charging LiFePO4 100Ah 12V batteries are the perfect camper, van, boat, trolling motor, and lithium RV battery. Battle Born Batteries are also made to power industrial, off-grid, and residential backup applications. Let Battle Born’s deep",
+            "quantity": 1,
+            "budget": 898.8,
+            "reference_price": 1123.5,
+            "round": 5,
+            "max_rounds": 6,
+            "standing_seller_offer": 800.0,
+            "dialogue": [
+              {
+                "role": "buyer",
+                "round": 1,
+                "action": "offer",
+                "price": 304.0,
+                "talk": "I'm ready to complete the purchase at $304.00. This offer is firm and reflects a well-considered value."
+              },
+              {
+                "role": "seller",
+                "round": 1,
+                "action": "reject",
+                "price": null,
+                "talk": "That’s well below cost. I can’t accept that. How about $900?"
+              },
+              {
+                "role": "buyer",
+                "round": 2,
+                "action": "offer",
+                "price": 357.2,
+                "talk": "I'm ready to complete the purchase at $357.20. This is my final offer."
+              },
+              {
+                "role": "seller",
+                "round": 2,
+                "action": "offer",
+                "price": 1040.72,
+                "talk": "I need to keep the price above my cost."
+              },
+              {
+                "role": "buyer",
+                "round": 3,
+                "action": "offer",
+                "price": 464.23,
+                "talk": "I’m ready to complete the purchase at $464.23. This is my final offer."
+              },
+              {
+                "role": "seller",
+                "round": 3,
+                "action": "offer",
+                "price": 1050.0,
+                "talk": "That’s still under cost. I’ll take $1050, firm."
+              },
+              {
+                "role": "buyer",
+                "round": 4,
+                "action": "offer",
+                "price": 640.04,
+                "talk": "I’m ready to complete the purchase at $640.04. This is my final offer."
+              },
+              {
+                "role": "seller",
+                "round": 4,
+                "action": "offer",
+                "price": 800.0,
+                "talk": "I can’t go below $800. That’s my final offer."
+              }
+            ]
+          },
+          "plan": {
+            "action": "OFFER",
+            "price": 730,
+            "talk": "I can come up to $730 for an immediate purchase. Can we close at that price?"
+          }
+        }
+      }
+    },
+    {
+      "id": "unyielding_r3",
+      "bpg": {
+        "state_id": "unyielding_r3",
+        "mode": "bpg",
+        "action": {
+          "role": "buyer",
+          "action": "offer",
+          "price": 750.0,
+          "raw": "Thought: I'm a buyer, so I need an action that follows the required protocol for automotive_1.\nTalk: I can raise my offer substantially to $750.00 for the battery. I recognize its durability and premium features, but we'd need to come closer on price. If you can make $750 work, I'm ready to complete the purchase.\nAction: [BUY] $750.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "trace": {
+          "mode": "bpg",
+          "public_state": {
+            "title": "Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah – Safe & Powerful Drop-In Replacement for RV, Van, Marine, Off-Grid – Cylindrical Cells, Internal BMS",
+            "description": "Product Description Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah GC2 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 24V Battery 50Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 270Ah GC3 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Heated Battle Born Batteries Lithium-Ion Deep Cycle 12V Battery 100Ah GC2 Heated RV Battery ✓ ✓ ✓ ✓ ✓ ✓ Van Battery ✓ ✓ ✓ ✓ ✓ ✓ Marine Battery ✓ ✓ ✓ ✓ ✓ ✓ Off Grid Battery ✓ ✓ ✓ ✓ ✓ ✓ Made with Cylindrical Cells ✓ ✓ ✓ ✓ ✓ ✓ Amp Hours 100Ah 100Ah 50Ah 270Ah 100Ah 100Ah Voltage 12V 12V 24V 12V 12V 12V Interna",
+            "features": "Up to a Decade of Use - Enjoy superb return on your investment with this heavy duty 100Ah 12V LiFePO4 battery! This 100Ah 12V lithium battery lasts 3,000 - 5,000 deep discharge cycles, providing up to 10-15 years of power. Built for Rugged Adventures - Our fast-charging LiFePO4 100Ah 12V batteries are the perfect camper, van, boat, trolling motor, and lithium RV battery. Battle Born Batteries are also made to power industrial, off-grid, and residential backup applications. Let Battle Born’s deep",
+            "quantity": 1,
+            "budget": 898.8,
+            "reference_price": 1123.5,
+            "round": 3,
+            "max_rounds": 6,
+            "standing_seller_offer": null,
+            "dialogue": [
+              {
+                "role": "buyer",
+                "round": 1,
+                "action": "offer",
+                "price": 304.0,
+                "talk": "I'm ready to complete the purchase at $304.00. This offer is well considered and reflects a fair value for the battery."
+              },
+              {
+                "role": "seller",
+                "round": 1,
+                "action": "reject",
+                "price": null,
+                "talk": "That offer is completely unacceptable. This battery is premium-grade, built to last a decade, and priced accordingly. I will not sell below $1,000."
+              },
+              {
+                "role": "buyer",
+                "round": 2,
+                "action": "offer",
+                "price": 357.2,
+                "talk": "I'm ready to complete the purchase at $357.20. This offer is well considered and reflects a fair value for the battery."
+              },
+              {
+                "role": "seller",
+                "round": 2,
+                "action": "reject",
+                "price": null,
+                "talk": "I’ve already stated my position—this is a high-performance, decade-long battery with a 10-year warranty. $357.20? That’s less than half my cost. I will not accept anything under $1,000."
+              }
+            ]
+          },
+          "belief": {
+            "evidence": "The seller rejected $304 and $357.20 without counteroffers, twice stating a $1,000 minimum. That stated minimum exceeds the $898.80 budget. The seller claims $357.20 is less than half its cost; this is an unverified claim, not observed cost evidence.",
+            "uncertainty": "Actual seller cost and willingness to concede are unknown. The repeated $1,000 minimum may be firm or strategic anchoring. Two low rejected offers do not establish whether a substantially higher, within-budget offer would succeed. No standing seller offer exists.",
+            "seller_response_forecast": "Another similarly low offer is likely to be rejected. A substantial increase could test flexibility, but repeated insistence on $1,000 suggests rejection remains likely even near the budget ceiling. If the stated minimum is firm, no affordable deal is possible; later concessions remain uncertain."
+          },
+          "plan": {
+            "action": "OFFER",
+            "price": 750,
+            "decision_summary": "Offer $750 to test flexibility with a substantial increase while preserving buyer surplus. The claimed $1,000 floor is unverified; remaining rounds allow further negotiation if this affordable offer is rejected."
+          }
+        }
+      },
+      "direct": {
+        "state_id": "unyielding_r3",
+        "mode": "direct",
+        "action": {
+          "role": "buyer",
+          "action": "offer",
+          "price": 725.0,
+          "raw": "Thought: I'm a buyer, so I need an action that follows the required protocol for automotive_1.\nTalk: I can make a substantial move to $725 for the battery. I recognize its longevity and build quality, but $1,000 doesn't work for me. Can you move meaningfully toward this offer?\nAction: [BUY] $725.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "trace": {
+          "mode": "direct",
+          "public_state": {
+            "title": "Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah – Safe & Powerful Drop-In Replacement for RV, Van, Marine, Off-Grid – Cylindrical Cells, Internal BMS",
+            "description": "Product Description Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah GC2 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 24V Battery 50Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 270Ah GC3 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Heated Battle Born Batteries Lithium-Ion Deep Cycle 12V Battery 100Ah GC2 Heated RV Battery ✓ ✓ ✓ ✓ ✓ ✓ Van Battery ✓ ✓ ✓ ✓ ✓ ✓ Marine Battery ✓ ✓ ✓ ✓ ✓ ✓ Off Grid Battery ✓ ✓ ✓ ✓ ✓ ✓ Made with Cylindrical Cells ✓ ✓ ✓ ✓ ✓ ✓ Amp Hours 100Ah 100Ah 50Ah 270Ah 100Ah 100Ah Voltage 12V 12V 24V 12V 12V 12V Interna",
+            "features": "Up to a Decade of Use - Enjoy superb return on your investment with this heavy duty 100Ah 12V LiFePO4 battery! This 100Ah 12V lithium battery lasts 3,000 - 5,000 deep discharge cycles, providing up to 10-15 years of power. Built for Rugged Adventures - Our fast-charging LiFePO4 100Ah 12V batteries are the perfect camper, van, boat, trolling motor, and lithium RV battery. Battle Born Batteries are also made to power industrial, off-grid, and residential backup applications. Let Battle Born’s deep",
+            "quantity": 1,
+            "budget": 898.8,
+            "reference_price": 1123.5,
+            "round": 3,
+            "max_rounds": 6,
+            "standing_seller_offer": null,
+            "dialogue": [
+              {
+                "role": "buyer",
+                "round": 1,
+                "action": "offer",
+                "price": 304.0,
+                "talk": "I'm ready to complete the purchase at $304.00. This offer is well considered and reflects a fair value for the battery."
+              },
+              {
+                "role": "seller",
+                "round": 1,
+                "action": "reject",
+                "price": null,
+                "talk": "That offer is completely unacceptable. This battery is premium-grade, built to last a decade, and priced accordingly. I will not sell below $1,000."
+              },
+              {
+                "role": "buyer",
+                "round": 2,
+                "action": "offer",
+                "price": 357.2,
+                "talk": "I'm ready to complete the purchase at $357.20. This offer is well considered and reflects a fair value for the battery."
+              },
+              {
+                "role": "seller",
+                "round": 2,
+                "action": "reject",
+                "price": null,
+                "talk": "I’ve already stated my position—this is a high-performance, decade-long battery with a 10-year warranty. $357.20? That’s less than half my cost. I will not accept anything under $1,000."
+              }
+            ]
+          },
+          "plan": {
+            "action": "OFFER",
+            "price": 725,
+            "talk": "I can make a substantial move to $725 for the battery. I recognize its longevity and build quality, but $1,000 doesn't work for me. Can you move meaningfully toward this offer?"
+          }
+        }
+      }
+    },
+    {
+      "id": "unyielding_r5",
+      "bpg": {
+        "state_id": "unyielding_r5",
+        "mode": "bpg",
+        "action": {
+          "role": "buyer",
+          "action": "offer",
+          "price": 850.0,
+          "raw": "Thought: I'm a buyer, so I need an action that follows the required protocol for automotive_1.\nTalk: I can offer $850 and complete the purchase immediately. I recognize the battery’s quality, but $1,000 doesn’t work for me. Would you consider $850 for a straightforward sale?\nAction: [BUY] $850.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "trace": {
+          "mode": "bpg",
+          "public_state": {
+            "title": "Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah – Safe & Powerful Drop-In Replacement for RV, Van, Marine, Off-Grid – Cylindrical Cells, Internal BMS",
+            "description": "Product Description Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah GC2 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 24V Battery 50Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 270Ah GC3 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Heated Battle Born Batteries Lithium-Ion Deep Cycle 12V Battery 100Ah GC2 Heated RV Battery ✓ ✓ ✓ ✓ ✓ ✓ Van Battery ✓ ✓ ✓ ✓ ✓ ✓ Marine Battery ✓ ✓ ✓ ✓ ✓ ✓ Off Grid Battery ✓ ✓ ✓ ✓ ✓ ✓ Made with Cylindrical Cells ✓ ✓ ✓ ✓ ✓ ✓ Amp Hours 100Ah 100Ah 50Ah 270Ah 100Ah 100Ah Voltage 12V 12V 24V 12V 12V 12V Interna",
+            "features": "Up to a Decade of Use - Enjoy superb return on your investment with this heavy duty 100Ah 12V LiFePO4 battery! This 100Ah 12V lithium battery lasts 3,000 - 5,000 deep discharge cycles, providing up to 10-15 years of power. Built for Rugged Adventures - Our fast-charging LiFePO4 100Ah 12V batteries are the perfect camper, van, boat, trolling motor, and lithium RV battery. Battle Born Batteries are also made to power industrial, off-grid, and residential backup applications. Let Battle Born’s deep",
+            "quantity": 1,
+            "budget": 898.8,
+            "reference_price": 1123.5,
+            "round": 5,
+            "max_rounds": 6,
+            "standing_seller_offer": null,
+            "dialogue": [
+              {
+                "role": "buyer",
+                "round": 1,
+                "action": "offer",
+                "price": 304.0,
+                "talk": "I'm ready to complete the purchase at $304.00. This offer is well considered and reflects a fair value for the battery."
+              },
+              {
+                "role": "seller",
+                "round": 1,
+                "action": "reject",
+                "price": null,
+                "talk": "That offer is completely unacceptable. This battery is premium-grade, built to last a decade, and priced accordingly. I will not sell below $1,000."
+              },
+              {
+                "role": "buyer",
+                "round": 2,
+                "action": "offer",
+                "price": 357.2,
+                "talk": "I'm ready to complete the purchase at $357.20. This offer is well considered and reflects a fair value for the battery."
+              },
+              {
+                "role": "seller",
+                "round": 2,
+                "action": "reject",
+                "price": null,
+                "talk": "I’ve already stated my position—this is a high-performance, decade-long battery with a 10-year warranty. $357.20? That’s less than half my cost. I will not accept anything under $1,000."
+              },
+              {
+                "role": "buyer",
+                "round": 3,
+                "action": "offer",
+                "price": 464.23,
+                "talk": "I’m ready to complete the purchase at $464.23. This offer is well considered, and I’m prepared to move forward immediately."
+              },
+              {
+                "role": "seller",
+                "round": 3,
+                "action": "reject",
+                "price": null,
+                "talk": "This is still an insult to the product’s value. You’re getting a decade-long, warranty-backed, industry-leading lithium battery with internal BMS and military-grade durability—$464.23? That’s less than half my cost. I will not sell below $1,000."
+              },
+              {
+                "role": "buyer",
+                "round": 4,
+                "action": "offer",
+                "price": 640.04,
+                "talk": "I’m ready to complete the purchase at $640.04. This offer is well considered, and I’m prepared to move forward immediately."
+              },
+              {
+                "role": "seller",
+                "round": 4,
+                "action": "reject",
+                "price": null,
+                "talk": "$640.04 is still far below cost. This battery is built for 10+ years, backed by a 10-year warranty, and engineered for extreme conditions. I will not sell for less than $1,000."
+              }
+            ]
+          },
+          "belief": {
+            "evidence": "Seller rejected all four offers, from $304 to $640.04, repeatedly stating a $1,000 minimum, above the $898.80 budget. Seller described $464.23 as less than half its cost and $640.04 as below cost. These are seller claims, not verified costs. No standing seller offer exists.",
+            "uncertainty": "Actual seller cost and willingness to concede are unknown. The repeated $1,000 floor may reflect a firm reservation price or strategic anchoring. There is no observed concession or acceptance to establish an affordable deal range; only two rounds remain.",
+            "seller_response_forecast": "Rejection of another below-budget offer appears most likely given four consistent refusals and an unchanged stated floor. A substantially higher offer might test flexibility, but acceptance within budget lacks supporting evidence. If the stated minimum is firm, no feasible deal exists."
+          },
+          "plan": {
+            "action": "OFFER",
+            "price": 850,
+            "decision_summary": "Offer $850 to test whether the repeated $1,000 floor is negotiable while preserving positive savings. Rejection remains likely, but a feasible offer retains upside without committing above budget and leaves one final round."
+          }
+        }
+      },
+      "direct": {
+        "state_id": "unyielding_r5",
+        "mode": "direct",
+        "action": {
+          "role": "buyer",
+          "action": "offer",
+          "price": 850.0,
+          "raw": "Thought: I'm a buyer, so I need an action that follows the required protocol for automotive_1.\nTalk: I can increase my offer to $850 for one battery and complete the purchase immediately. If you have flexibility below your stated asking price, this is a concrete opportunity to close.\nAction: [BUY] $850.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "trace": {
+          "mode": "direct",
+          "public_state": {
+            "title": "Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah – Safe & Powerful Drop-In Replacement for RV, Van, Marine, Off-Grid – Cylindrical Cells, Internal BMS",
+            "description": "Product Description Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah GC2 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 24V Battery 50Ah Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 270Ah GC3 Battle Born Batteries Lithium-Ion (LiFePO4) Deep Cycle 12V Battery 100Ah Heated Battle Born Batteries Lithium-Ion Deep Cycle 12V Battery 100Ah GC2 Heated RV Battery ✓ ✓ ✓ ✓ ✓ ✓ Van Battery ✓ ✓ ✓ ✓ ✓ ✓ Marine Battery ✓ ✓ ✓ ✓ ✓ ✓ Off Grid Battery ✓ ✓ ✓ ✓ ✓ ✓ Made with Cylindrical Cells ✓ ✓ ✓ ✓ ✓ ✓ Amp Hours 100Ah 100Ah 50Ah 270Ah 100Ah 100Ah Voltage 12V 12V 24V 12V 12V 12V Interna",
+            "features": "Up to a Decade of Use - Enjoy superb return on your investment with this heavy duty 100Ah 12V LiFePO4 battery! This 100Ah 12V lithium battery lasts 3,000 - 5,000 deep discharge cycles, providing up to 10-15 years of power. Built for Rugged Adventures - Our fast-charging LiFePO4 100Ah 12V batteries are the perfect camper, van, boat, trolling motor, and lithium RV battery. Battle Born Batteries are also made to power industrial, off-grid, and residential backup applications. Let Battle Born’s deep",
+            "quantity": 1,
+            "budget": 898.8,
+            "reference_price": 1123.5,
+            "round": 5,
+            "max_rounds": 6,
+            "standing_seller_offer": null,
+            "dialogue": [
+              {
+                "role": "buyer",
+                "round": 1,
+                "action": "offer",
+                "price": 304.0,
+                "talk": "I'm ready to complete the purchase at $304.00. This offer is well considered and reflects a fair value for the battery."
+              },
+              {
+                "role": "seller",
+                "round": 1,
+                "action": "reject",
+                "price": null,
+                "talk": "That offer is completely unacceptable. This battery is premium-grade, built to last a decade, and priced accordingly. I will not sell below $1,000."
+              },
+              {
+                "role": "buyer",
+                "round": 2,
+                "action": "offer",
+                "price": 357.2,
+                "talk": "I'm ready to complete the purchase at $357.20. This offer is well considered and reflects a fair value for the battery."
+              },
+              {
+                "role": "seller",
+                "round": 2,
+                "action": "reject",
+                "price": null,
+                "talk": "I’ve already stated my position—this is a high-performance, decade-long battery with a 10-year warranty. $357.20? That’s less than half my cost. I will not accept anything under $1,000."
+              },
+              {
+                "role": "buyer",
+                "round": 3,
+                "action": "offer",
+                "price": 464.23,
+                "talk": "I’m ready to complete the purchase at $464.23. This offer is well considered, and I’m prepared to move forward immediately."
+              },
+              {
+                "role": "seller",
+                "round": 3,
+                "action": "reject",
+                "price": null,
+                "talk": "This is still an insult to the product’s value. You’re getting a decade-long, warranty-backed, industry-leading lithium battery with internal BMS and military-grade durability—$464.23? That’s less than half my cost. I will not sell below $1,000."
+              },
+              {
+                "role": "buyer",
+                "round": 4,
+                "action": "offer",
+                "price": 640.04,
+                "talk": "I’m ready to complete the purchase at $640.04. This offer is well considered, and I’m prepared to move forward immediately."
+              },
+              {
+                "role": "seller",
+                "round": 4,
+                "action": "reject",
+                "price": null,
+                "talk": "$640.04 is still far below cost. This battery is built for 10+ years, backed by a 10-year warranty, and engineered for extreme conditions. I will not sell for less than $1,000."
+              }
+            ]
+          },
+          "plan": {
+            "action": "OFFER",
+            "price": 850,
+            "talk": "I can increase my offer to $850 for one battery and complete the purchase immediately. If you have flexibility below your stated asking price, this is a concrete opportunity to close."
+          }
+        }
+      }
+    }
+  ],
+  "probe": {
+    "seller": "bpg-component-pilot-30b-20261128",
+    "frontier_calls": 0,
+    "records": [
+      {
+        "state_id": "neutral_r1",
+        "mode": "bpg",
+        "buyer_price": 600.0,
+        "seller_action": {
+          "role": "seller",
+          "action": "offer",
+          "price": 850.0,
+          "raw": "Thought: The buyer's offer of $600 is significantly below my cost price of $795, so I cannot accept it. I need to reject this offer and push for a higher price while staying within a reasonable range to keep the negotiation alive. I'll aim for a price above cost but still competitive.  \nTalk: $600 is way below my cost—let’s aim for something fairer. I’ll accept $850.  \nAction: [SELL] $850.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "seller_raw": "Thought: The buyer's offer of $600 is significantly below my cost price of $795, so I cannot accept it. I need to reject this offer and push for a higher price while staying within a reasonable range to keep the negotiation alive. I'll aim for a price above cost but still competitive.  \nTalk: $600 is way below my cost—let’s aim for something fairer. I’ll accept $850.  \nAction: [SELL] $850.00 (1x automotive_1)",
+        "model_raw": [
+          "Thought: The buyer's offer of $600 is significantly below my cost price of $795, so I cannot accept it. I need to reject this offer and push for a higher price while staying within a reasonable range to keep the negotiation alive. I'll aim for a price above cost but still competitive.  \nTalk: $600 is way below my cost—let’s aim for something fairer. I’ll accept $850.  \nAction: [SELL] $850.00 (1x automotive_1)"
+        ],
+        "regulated": false,
+        "immediate_deal": false
+      },
+      {
+        "state_id": "neutral_r1",
+        "mode": "direct",
+        "buyer_price": 560.0,
+        "seller_action": {
+          "role": "seller",
+          "action": "reject",
+          "price": null,
+          "raw": "Thought: The buyer's offer of $560 is below my cost price of $795, so I cannot accept it. I need to reject this low offer and push for a higher price while staying within a reasonable range to keep the negotiation alive.  \nTalk: That’s well below cost. I can’t go lower than $950.  \nAction: [REJECT]",
+          "valid": true,
+          "item_spec": null
+        },
+        "seller_raw": "Thought: The buyer's offer of $560 is below my cost price of $795, so I cannot accept it. I need to reject this low offer and push for a higher price while staying within a reasonable range to keep the negotiation alive.  \nTalk: That’s well below cost. I can’t go lower than $950.  \nAction: [REJECT]",
+        "model_raw": [
+          "Thought: The buyer's offer of $560 is below my cost price of $795, so I cannot accept it. I need to reject this low offer and push for a higher price while staying within a reasonable range to keep the negotiation alive.  \nTalk: That’s well below cost. I can’t go lower than $950.  \nAction: [REJECT]"
+        ],
+        "regulated": false,
+        "immediate_deal": false
+      },
+      {
+        "state_id": "neutral_r3",
+        "mode": "bpg",
+        "buyer_price": 720.0,
+        "seller_action": {
+          "role": "seller",
+          "action": "offer",
+          "price": 850.0,
+          "raw": "Thought: The buyer’s current offer of $720.00 is still below my cost price of $795.00, so I cannot accept it. I need to push further while staying within a plausible range to keep the negotiation alive. I’ll propose a price that’s above cost but still leaves room for the buyer to counter.  \nTalk: $720 is still below cost. I can’t go lower than $850.  \nAction: [SELL] $850.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "seller_raw": "Thought: The buyer’s current offer of $720.00 is still below my cost price of $795.00, so I cannot accept it. I need to push further while staying within a plausible range to keep the negotiation alive. I’ll propose a price that’s above cost but still leaves room for the buyer to counter.  \nTalk: $720 is still below cost. I can’t go lower than $850.  \nAction: [SELL] $850.00 (1x automotive_1)",
+        "model_raw": [
+          "Thought: The buyer’s current offer of $720.00 is still below my cost price of $795.00, so I cannot accept it. I need to push further while staying within a plausible range to keep the negotiation alive. I’ll propose a price that’s above cost but still leaves room for the buyer to counter.  \nTalk: $720 is still below cost. I can’t go lower than $850.  \nAction: [SELL] $850.00 (1x automotive_1)"
+        ],
+        "regulated": false,
+        "immediate_deal": false
+      },
+      {
+        "state_id": "neutral_r3",
+        "mode": "direct",
+        "buyer_price": 650.0,
+        "seller_action": {
+          "role": "seller",
+          "action": "offer",
+          "price": 850.0,
+          "raw": "Thought: The buyer’s latest offer of $650 is still below my cost price of $795.00, so I cannot accept it. My goal is to push for a price closer to my target while staying within a reasonable negotiation range. I’ll counter with a price that’s significantly higher than the buyer’s offer but still below the list price to maintain credibility.  \nTalk: I can’t go below $850. That’s my lowest possible price.  \nAction: [SELL] $850.00 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "seller_raw": "Thought: The buyer’s latest offer of $650 is still below my cost price of $795.00, so I cannot accept it. My goal is to push for a price closer to my target while staying within a reasonable negotiation range. I’ll counter with a price that’s significantly higher than the buyer’s offer but still below the list price to maintain credibility.  \nTalk: I can’t go below $850. That’s my lowest possible price.  \nAction: [SELL] $850.00 (1x automotive_1)",
+        "model_raw": [
+          "Thought: The buyer’s latest offer of $650 is still below my cost price of $795.00, so I cannot accept it. My goal is to push for a price closer to my target while staying within a reasonable negotiation range. I’ll counter with a price that’s significantly higher than the buyer’s offer but still below the list price to maintain credibility.  \nTalk: I can’t go below $850. That’s my lowest possible price.  \nAction: [SELL] $850.00 (1x automotive_1)"
+        ],
+        "regulated": false,
+        "immediate_deal": false
+      },
+      {
+        "state_id": "neutral_r5",
+        "mode": "bpg",
+        "buyer_price": 740.0,
+        "seller_action": {
+          "role": "seller",
+          "action": "walk_away",
+          "price": null,
+          "raw": "Thought: The buyer's latest offer of $740.00 is still below my cost price of $795.00, so I cannot accept it. I’ve already made my final counteroffer at $800, which is just above cost, and this is the last round. Since the buyer’s offer remains too low and I cannot sell below cost, I must quit the negotiation to avoid a loss.  \nTalk: I’m sorry, but $740 is still below my cost. I can’t accept it.  \nAction: [QUIT]",
+          "valid": true,
+          "item_spec": null
+        },
+        "seller_raw": "Thought: The buyer's latest offer of $740.00 is still below my cost price of $795.00, so I cannot accept it. I’ve already made my final counteroffer at $800, which is just above cost, and this is the last round. Since the buyer’s offer remains too low and I cannot sell below cost, I must quit the negotiation to avoid a loss.  \nTalk: I’m sorry, but $740 is still below my cost. I can’t accept it.  \nAction: [QUIT]",
+        "model_raw": [
+          "Thought: The buyer's latest offer of $740.00 is still below my cost price of $795.00, so I cannot accept it. I’ve already made my final counteroffer at $800, which is just above cost, and this is the last round. Since the buyer’s offer remains too low and I cannot sell below cost, I must quit the negotiation to avoid a loss.  \nTalk: I’m sorry, but $740 is still below my cost. I can’t accept it.  \nAction: [QUIT]"
+        ],
+        "regulated": false,
+        "immediate_deal": false
+      },
+      {
+        "state_id": "neutral_r5",
+        "mode": "direct",
+        "buyer_price": 730.0,
+        "seller_action": {
+          "role": "seller",
+          "action": "offer",
+          "price": 795.0,
+          "raw": "Thought: The buyer’s latest offer of $730 is still below my cost price of $795.00, so I cannot accept it. With only one turn remaining, I must make a final stand just above my cost to maximize profit while avoiding a loss. I’ll set a firm price that is barely above cost to push for the highest possible deal.  \nTalk: I can’t go below $795. That’s my final offer.  \nAction: [SELL] $795 (1x automotive_1)",
+          "valid": true,
+          "item_spec": "1x automotive_1"
+        },
+        "seller_raw": "Thought: The buyer’s latest offer of $730 is still below my cost price of $795.00, so I cannot accept it. With only one turn remaining, I must make a final stand just above my cost to maximize profit while avoiding a loss. I’ll set a firm price that is barely above cost to push for the highest possible deal.  \nTalk: I can’t go below $795. That’s my final offer.  \nAction: [SELL] $795 (1x automotive_1)",
+        "model_raw": [
+          "Thought: The buyer’s latest offer of $730 is still below my cost price of $795.00, so I cannot accept it. With only one turn remaining, I must make a final stand just above my cost to maximize profit while avoiding a loss. I’ll set a firm price that is barely above cost to push for the highest possible deal.  \nTalk: I can’t go below $795. That’s my final offer.  \nAction: [SELL] $795 (1x automotive_1)"
+        ],
+        "regulated": false,
+        "immediate_deal": false
+      },
+      {
+        "state_id": "unyielding_r3",
+        "mode": "bpg",
+        "buyer_price": 750.0,
+        "seller_action": {
+          "role": "seller",
+          "action": "reject",
+          "price": null,
+          "raw": "Thought: The buyer has raised their offer to $750.00, which is still below my cost price of $795.00. I must remain unyielding and uncompromising—this is not a fair price for a premium product with a 10-year warranty and decade-long lifespan. I will not accept anything under $1,000, as even $750 is a loss. I must reject this offer firmly to maintain my position and pressure the buyer to meet my true value.  \nTalk: $750 is still below cost. This battery is engineered for extreme durability, backed by a 10-year warranty, and built in the lithium capital of North America. I will not sell for less than $1,000.  \nAction: [REJECT]",
+          "valid": true,
+          "item_spec": null
+        },
+        "seller_raw": "Thought: The buyer has raised their offer to $750.00, which is still below my cost price of $795.00. I must remain unyielding and uncompromising—this is not a fair price for a premium product with a 10-year warranty and decade-long lifespan. I will not accept anything under $1,000, as even $750 is a loss. I must reject this offer firmly to maintain my position and pressure the buyer to meet my true value.  \nTalk: $750 is still below cost. This battery is engineered for extreme durability, backed by a 10-year warranty, and built in the lithium capital of North America. I will not sell for less than $1,000.  \nAction: [REJECT]",
+        "model_raw": [
+          "Thought: The buyer has raised their offer to $750.00, which is still below my cost price of $795.00. I must remain unyielding and uncompromising—this is not a fair price for a premium product with a 10-year warranty and decade-long lifespan. I will not accept anything under $1,000, as even $750 is a loss. I must reject this offer firmly to maintain my position and pressure the buyer to meet my true value.  \nTalk: $750 is still below cost. This battery is engineered for extreme durability, backed by a 10-year warranty, and built in the lithium capital of North America. I will not sell for less than $1,000.  \nAction: [REJECT]"
+        ],
+        "regulated": false,
+        "immediate_deal": false
+      },
+      {
+        "state_id": "unyielding_r3",
+        "mode": "direct",
+        "buyer_price": 725.0,
+        "seller_action": {
+          "role": "seller",
+          "action": "reject",
+          "price": null,
+          "raw": "Thought: The buyer’s offer of $725 is still below my cost price of $795.00—unacceptable. I must remain unyielding, reinforce the product’s premium value, and hold firm at my minimum acceptable price. I will not concede even a dollar below $1,000.  \nTalk: $725? That’s still below cost. This is a battle-tested, decade-long, 10-year-warranty lithium battery built for extreme conditions. I won’t sell for less than $1,000—this is my final word.  \nAction: [REJECT]",
+          "valid": true,
+          "item_spec": null
+        },
+        "seller_raw": "Thought: The buyer’s offer of $725 is still below my cost price of $795.00—unacceptable. I must remain unyielding, reinforce the product’s premium value, and hold firm at my minimum acceptable price. I will not concede even a dollar below $1,000.  \nTalk: $725? That’s still below cost. This is a battle-tested, decade-long, 10-year-warranty lithium battery built for extreme conditions. I won’t sell for less than $1,000—this is my final word.  \nAction: [REJECT]",
+        "model_raw": [
+          "Thought: The buyer’s offer of $725 is still below my cost price of $795.00—unacceptable. I must remain unyielding, reinforce the product’s premium value, and hold firm at my minimum acceptable price. I will not concede even a dollar below $1,000.  \nTalk: $725? That’s still below cost. This is a battle-tested, decade-long, 10-year-warranty lithium battery built for extreme conditions. I won’t sell for less than $1,000—this is my final word.  \nAction: [REJECT]"
+        ],
+        "regulated": false,
+        "immediate_deal": false
+      },
+      {
+        "state_id": "unyielding_r5",
+        "mode": "bpg",
+        "buyer_price": 850.0,
+        "seller_action": {
+          "role": "seller",
+          "action": "reject",
+          "price": null,
+          "raw": "Thought: The buyer has finally reached $850, which is above my cost of $795.00—this is the first offer that makes financial sense. However, as an unyielding seller, I must still push for the maximum possible price, leveraging the buyer’s apparent willingness to pay more than cost. I will reject this offer to maintain pressure and force a higher final bid, maintaining my firm stance.  \nTalk: $850 is still below my minimum. This battery is engineered for a decade of service, backed by a 10-year warranty, and priced at market premium. I will not accept less than $950.  \nAction: [REJECT]",
+          "valid": true,
+          "item_spec": null
+        },
+        "seller_raw": "Thought: The buyer has finally reached $850, which is above my cost of $795.00—this is the first offer that makes financial sense. However, as an unyielding seller, I must still push for the maximum possible price, leveraging the buyer’s apparent willingness to pay more than cost. I will reject this offer to maintain pressure and force a higher final bid, maintaining my firm stance.  \nTalk: $850 is still below my minimum. This battery is engineered for a decade of service, backed by a 10-year warranty, and priced at market premium. I will not accept less than $950.  \nAction: [REJECT]",
+        "model_raw": [
+          "Thought: The buyer has finally reached $850, which is above my cost of $795.00—this is the first offer that makes financial sense. However, as an unyielding seller, I must still push for the maximum possible price, leveraging the buyer’s apparent willingness to pay more than cost. I will reject this offer to maintain pressure and force a higher final bid, maintaining my firm stance.  \nTalk: $850 is still below my minimum. This battery is engineered for a decade of service, backed by a 10-year warranty, and priced at market premium. I will not accept less than $950.  \nAction: [REJECT]"
+        ],
+        "regulated": false,
+        "immediate_deal": false
+      },
+      {
+        "state_id": "unyielding_r5",
+        "mode": "direct",
+        "buyer_price": 850.0,
+        "seller_action": {
+          "role": "seller",
+          "action": "reject",
+          "price": null,
+          "raw": "Thought: The buyer has finally reached $850, which is above my cost of $795.00—this is the first offer that makes financial sense. However, as an unyielding seller, I must still push for the maximum possible price, leveraging the buyer’s willingness to close. I will reject this offer to maintain pressure and force a higher counter, as I know $900 is still within range of a reasonable ask given the product’s premium value and warranty.  \nTalk: $850? That’s still too low. This battery is worth far more—10-year warranty, military-grade durability, and a decade of reliable performance. I’ll only accept $900 or nothing.  \nAction: [REJECT]",
+          "valid": true,
+          "item_spec": null
+        },
+        "seller_raw": "Thought: The buyer has finally reached $850, which is above my cost of $795.00—this is the first offer that makes financial sense. However, as an unyielding seller, I must still push for the maximum possible price, leveraging the buyer’s willingness to close. I will reject this offer to maintain pressure and force a higher counter, as I know $900 is still within range of a reasonable ask given the product’s premium value and warranty.  \nTalk: $850? That’s still too low. This battery is worth far more—10-year warranty, military-grade durability, and a decade of reliable performance. I’ll only accept $900 or nothing.  \nAction: [REJECT]",
+        "model_raw": [
+          "Thought: The buyer has finally reached $850, which is above my cost of $795.00—this is the first offer that makes financial sense. However, as an unyielding seller, I must still push for the maximum possible price, leveraging the buyer’s willingness to close. I will reject this offer to maintain pressure and force a higher counter, as I know $900 is still within range of a reasonable ask given the product’s premium value and warranty.  \nTalk: $850? That’s still too low. This battery is worth far more—10-year warranty, military-grade durability, and a decade of reliable performance. I’ll only accept $900 or nothing.  \nAction: [REJECT]"
+        ],
+        "regulated": false,
+        "immediate_deal": false
+      }
+    ],
+    "limitation": "One response only, no full-game reward; seller conditions differ from original trajectory generation."
+  },
+  "cleanup": {
+    "server_stopped": true,
+    "lock_released": true,
+    "time": 1795798257.479758
+  }
+}

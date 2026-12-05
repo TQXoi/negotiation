@@ -1,0 +1,16 @@
+<section id="bench-v2">
+<div class="head"><p class="eyebrow">04 · benchmark 本身</p><h2>AgenticPay 已改版为 v2，我们用的是 v1</h2></div>
+<table class="tbl">
+<tr class="h"><th style="width:16%"></th><th style="width:38%">v1（2026-02，我们的代码快照）</th><th style="width:46%">v2（2026-11-13，NeurIPS 2026 正式版）</th></tr>
+<tr><td>任务</td><td>纯文本、只谈价格；111 个任务</td><td>多模态（读商品图片）、多维合同（交付、退货等）；160 个任务</td></tr>
+<tr><td>报价格式</td><td>### SELLER_PRICE($X) ###</td><td>&lt;contract&gt; 块</td></tr>
+<tr><td>打分</td><td>D=30、W=55、E=15，温度 0</td><td>基于效用的 GlobalScore，D=10、W=80、E=10，温度 0.7</td></tr>
+<tr><td>模型</td><td>GPT-5.2、Claude Opus 4.5；Qwen3-14B、Llama-3.1-8B</td><td>GPT-5.4、Claude Sonnet 4.6；Qwen3-VL-32B、InternVL3-38B</td></tr>
+</table>
+<ul class="ul-sm">
+<li>官方仓库在 2026 年 3–5 月被重写；当前只保留 Task1–3 作为“向后兼容的旧版纯价格示例”。</li>
+<li>我们用的两个任务族在当前仓库里已是多模态合同版；论文 v2 没有说明换版原因。</li>
+</ul>
+<div class="pg"></div>
+<aside>AgenticPay 论文 11 月更新到 v2，对应 NeurIPS 2026 正式版，任务、格式、打分、模型全换了。我们所有实验都在 v1 的纯价格版本上，这套任务已不在正式版里。</aside>
+</section>

@@ -1,0 +1,71 @@
+{
+  "observed_at": "2026-12-03T19:06:09.963Z",
+  "source": "read-only nvidia-smi, no model requests",
+  "gpus": [
+    {
+      "index": 0,
+      "uuid": "GPU-153ec66b-cc0e-6130-00eb-980509e6986d",
+      "name": "NVIDIA A100 80GB PCIe",
+      "total_mib": 81920,
+      "used_mib": 4,
+      "utilization": 0
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-01047f85-50f6-e797-ba6c-f8b9b73d20b5",
+      "name": "NVIDIA A100 80GB PCIe",
+      "total_mib": 81920,
+      "used_mib": 67991,
+      "utilization": 0
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-75382f5c-a89e-fce7-e65d-bafab51e34da",
+      "name": "NVIDIA A100 80GB PCIe",
+      "total_mib": 81920,
+      "used_mib": 4,
+      "utilization": 0
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-601f7500-d440-930c-9b0f-ccf9ef4686cd",
+      "name": "NVIDIA A100 80GB PCIe",
+      "total_mib": 81920,
+      "used_mib": 4,
+      "utilization": 0
+    },
+    {
+      "index": 4,
+      "uuid": "GPU-95e84c9f-6172-dc77-3fa6-a3e6382cde2d",
+      "name": "NVIDIA A800 40GB Active",
+      "total_mib": 40960,
+      "used_mib": 30795,
+      "utilization": 100
+    },
+    {
+      "index": 5,
+      "uuid": "GPU-5f0ffaf4-6ef2-d10e-f973-dc1e1cdd703c",
+      "name": "NVIDIA A800 40GB Active",
+      "total_mib": 40960,
+      "used_mib": 34761,
+      "utilization": 100
+    },
+    {
+      "index": 6,
+      "uuid": "GPU-1fa5ae28-4c0d-a895-a186-8b37787f687a",
+      "name": "NVIDIA A800 40GB Active",
+      "total_mib": 40960,
+      "used_mib": 34761,
+      "utilization": 100
+    },
+    {
+      "index": 7,
+      "uuid": "GPU-5d329c8c-5d06-4225-ba05-c30582286a22",
+      "name": "NVIDIA A800 40GB Active",
+      "total_mib": 40960,
+      "used_mib": 34761,
+      "utilization": 100
+    }
+  ],
+  "reservation": false
+}

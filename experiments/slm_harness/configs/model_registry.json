@@ -1,0 +1,37 @@
+{
+  "qwen35_9b": {
+    "repo": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "path": "/work5/qixint/models/Qwen3.5-9B",
+    "runtime_python": "/work5/qixint/venvs/negotiation-qwen35-cu128/bin/python",
+    "endpoint": "http://127.0.0.1:18743/v1",
+    "served_model": "harness-buyer-qwen35-9b",
+    "enable_thinking": false,
+    "language_model_only": true,
+    "phase_config": "experiments/slm_harness/configs/phase1_qwen35_9b.json"
+  },
+  "seller_30b": {
+    "path": "/work5/qixint/models/Qwen3-30B-A3B-Instruct-2507",
+    "runtime_python": "/work5/qixint/venvs/vllm-cu124/bin/python",
+    "endpoint": "http://127.0.0.1:18742/v1",
+    "served_model": "harness-seller-30b"
+  },
+  "gpt_6_1_sol": {
+    "model": "gpt-6.1-sol",
+    "transport": "codex_cli_chatgpt_subscription",
+    "entrypoint": "tools/model_setup/frontier_account.py",
+    "bounded_client": "framework.bpg.frontier_smoke_20261128.SubscriptionClient",
+    "global_ledger": "runs/frontier_smoke_20261128/calls.jsonl",
+    "max_calls": 24,
+    "max_prompt_bytes": 12000,
+    "timeout_seconds": 120,
+    "retries": 0,
+    "fallback_model": null,
+    "hard_output_limit_supported": false,
+    "local_batch_runner_enabled": false
+  },
+  "deepseek": {
+    "status": "deferred_by_user",
+    "weights_downloaded": false
+  }
+}

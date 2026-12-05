@@ -1,0 +1,990 @@
+<title>BPG 议价买方汇报</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root {
+  --bg: #F5F6F8;
+  --surface: #FFFFFF;
+  --ink: #18202B;
+  --muted: #586271;
+  --faint: #8A93A0;
+  --line: #DCE1E7;
+  --accent: #1E5A85;
+  --accent-soft: #E3EDF5;
+  --paper: #A86F14;
+  --paper-soft: #F5ECD9;
+  --good: #2D7549;
+  --good-soft: #E1F0E6;
+  --warn: #93650F;
+  --warn-soft: #F5EBD5;
+  --bad: #A53E37;
+  --bad-soft: #F5E1DF;
+  --grey-bar: #B7BFC9;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11151B; --surface: #181E26; --ink: #E3E7ED; --muted: #9AA3B1; --faint: #6F7886; --line: #2A323D;
+    --accent: #7DB0D9; --accent-soft: #1C2A37; --paper: #E0B25E; --paper-soft: #332916;
+    --good: #6CBF8A; --good-soft: #1A2D22; --warn: #DDB25E; --warn-soft: #322816; --bad: #E4857A; --bad-soft: #38211F;
+    --grey-bar: #4A5463;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11151B; --surface: #181E26; --ink: #E3E7ED; --muted: #9AA3B1; --faint: #6F7886; --line: #2A323D;
+  --accent: #7DB0D9; --accent-soft: #1C2A37; --paper: #E0B25E; --paper-soft: #332916;
+  --good: #6CBF8A; --good-soft: #1A2D22; --warn: #DDB25E; --warn-soft: #322816; --bad: #E4857A; --bad-soft: #38211F;
+  --grey-bar: #4A5463;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.8;
+  padding-inline: 16px;
+  padding-block: 0 64px;
+}
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; }
+@media (max-width: 880px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* table of contents */
+nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); align-self: start; padding-block: 40px 16px; font-size: 14px; line-height: 1.6; }
+nav.toc .label { font-size: 12px; letter-spacing: .12em; color: var(--faint); margin-bottom: 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+nav.toc a { color: var(--muted); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); }
+@media (max-width: 880px) {
+  nav.toc { position: static; padding-block: 24px 0; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+}
+
+main { padding-block: 40px 0; min-width: 0; }
+.prose { max-width: 44em; }
+header.top { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 8px; }
+.eyebrow { font-size: 13px; letter-spacing: .1em; color: var(--faint); }
+h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 5vw, 40px); line-height: 1.3; margin: 8px 0 12px; text-wrap: balance; }
+h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1.4; margin: 56px 0 12px; text-wrap: balance; scroll-margin-top: 16px; }
+h3 { font-size: 18px; font-weight: 700; margin: 32px 0 8px; text-wrap: balance; }
+p { margin: 0 0 14px; }
+ul, ol.list { margin: 0 0 14px; padding-left: 1.3em; }
+li { margin-bottom: 6px; }
+.lede { font-size: 17px; color: var(--muted); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: .93em; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .88em; background: var(--accent-soft); padding: 1px 5px; border-radius: 3px; }
+
+/* one-minute summary */
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px 24px; margin: 24px 0 8px; }
+.summary h2 { margin-top: 0; font-size: 21px; }
+.summary ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.summary li { margin: 0; }
+
+/* callouts */
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; margin: 18px 0; border-radius: 0 6px 6px 0; }
+.note p:last-child { margin-bottom: 0; }
+.note .t { font-weight: 700; display: block; margin-bottom: 4px; }
+.plain { color: var(--muted); font-size: 15px; }
+
+/* status chips */
+.chip { display: inline-block; font-size: 13px; font-weight: 500; line-height: 1; padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+.chip.ok { color: var(--good); background: var(--good-soft); }
+.chip.part { color: var(--warn); background: var(--warn-soft); }
+.chip.no { color: var(--bad); background: var(--bad-soft); }
+.chip.run { color: var(--accent); background: var(--accent-soft); }
+
+/* tables */
+.tbl { overflow-x: auto; margin: 14px 0 20px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.6; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: 13px; letter-spacing: .04em; border-bottom-color: var(--ink); }
+td.r, th.r { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hl td { background: var(--accent-soft); }
+.tbl.claims td:first-child { white-space: nowrap; font-weight: 700; }
+.tbl.claims td:nth-child(3) { white-space: nowrap; }
+
+/* pipeline diagram */
+.pipe { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 10px; margin: 18px 0 8px; }
+.pipe .box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.65; }
+.pipe .box b { display: block; font-size: 16px; margin-bottom: 4px; }
+.pipe .box .who { display: block; color: var(--faint); font-size: 12px; letter-spacing: .06em; margin-bottom: 6px; }
+.pipe .arrow { align-self: center; color: var(--faint); font-size: 20px; }
+@media (max-width: 720px) {
+  .pipe { grid-template-columns: 1fr; }
+  .pipe .arrow { justify-self: center; transform: rotate(90deg); }
+}
+
+/* worked example */
+.example { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+.example .row { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 8px; }
+.example .kv span { color: var(--faint); font-size: 13px; margin-right: 6px; }
+.formula { font-family: var(--mono); font-size: 15px; background: var(--accent-soft); border-radius: 6px; padding: 10px 14px; margin: 10px 0; overflow-x: auto; white-space: nowrap; }
+
+/* charts */
+figure { margin: 22px 0 26px; }
+.chart { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 10px 6px; }
+.chart svg { display: block; width: 100%; min-width: 540px; height: auto; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.65; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); padding: 0 8px 8px; }
+.legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+
+/* glossary */
+dl.gloss { display: grid; grid-template-columns: minmax(8em, 13em) minmax(0, 1fr); gap: 0; margin: 12px 0; border-top: 1px solid var(--line); }
+dl.gloss dt, dl.gloss dd { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); margin: 0; }
+dl.gloss dt { font-weight: 700; }
+dl.gloss dd { color: var(--ink); }
+@media (max-width: 600px) {
+  dl.gloss { grid-template-columns: minmax(0, 1fr); }
+  dl.gloss dt { border-bottom: none; padding-bottom: 0; }
+}
+.gloss-group { font-size: 13px; letter-spacing: .1em; color: var(--faint); margin: 26px 0 4px; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 14px 0; }
+@media (max-width: 720px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+.card h3 { margin-top: 0; font-size: 16px; }
+.card ul { margin-bottom: 0; }
+
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="目录">
+  <div class="label">目录</div>
+  <ol>
+    <li><a href="#summary">一分钟版本</a></li>
+    <li><a href="#goal">总目标与现状</a></li>
+    <li><a href="#task">任务和打分</a></li>
+    <li><a href="#framework">BPG 框架</a></li>
+    <li><a href="#claims">三件事的结论</a></li>
+    <li><a href="#c1">C1 belief</a></li>
+    <li><a href="#c2">C2 planner</a></li>
+    <li><a href="#c3">C3 拆分</a></li>
+    <li><a href="#align">与论文对齐</a></li>
+    <li><a href="#agenticpay">AgenticPay</a></li>
+    <li><a href="#rl">强化学习</a></li>
+    <li><a href="#shift">换卖家</a></li>
+    <li><a href="#os">与 OS 对比</a></li>
+    <li><a href="#arena">NegotiationArena</a></li>
+    <li><a href="#ledger">全部实验一览</a></li>
+    <li><a href="#problems">还没解决的问题</a></li>
+    <li><a href="#fixes">修正记录</a></li>
+    <li><a href="#next">接下来要做的事</a></li>
+    <li><a href="#discuss">想讨论的问题</a></li>
+    <li><a href="#glossary">术语表</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top prose">
+  <div class="eyebrow">春研议价项目 · 阶段汇报 · 2026-10-12 更新</div>
+  <h1>BPG 议价买方：做了什么、结果如何、还缺什么</h1>
+  <p class="lede">内容覆盖 2026-09-29 转向 BPG 框架以来的全部实验，到 10 月 9 日为止。最前面是总目标和离目标还差什么；中间按三条主张和各个环境展开；后面是全部实验一览、还没解决的问题、修正记录和接下来要做的事。每个专有名词第一次出现时都用白话解释，完整解释在最后的<a href="#glossary">术语表</a>。</p>
+</header>
+
+<section class="summary prose" id="summary" aria-labelledby="summary-h">
+  <h2 id="summary-h">一分钟版本</h2>
+  <ol>
+    <li><strong>我们做了一个把“猜对手、做决定、说话”拆开的 LLM 买家</strong>（belief → planner → generator，简称 BPG），在 Simple_Env 和 AgenticPay 上测，并在 Simple_Env 和 NegotiationArena 上复现了 Opponent Simulation（OS）做对比。</li>
+    <li><strong>最稳定的收益来自“用学到的卖家反应模型来规划出价”。</strong>Simple_Env 上比让 LLM 一口气想和说高 <span class="num">0.395</span>；同样多的强化学习对局下比端到端训练的 LLM 高 <span class="num">0.401</span>；AgenticPay 上贡献 <span class="num">+27.2</span> 分；复现的 OS 对比中，BPG 比 OS 高 <span class="num">0.4</span> 以上。</li>
+    <li><strong>猜底价越聊越准，planner 也用得好，瓶颈是猜得不够准。</strong>同一个 planner 下，给它越准的底价猜测，得分越高（E1，显著）：完整 belief 比不更新高 <span class="num">+0.046</span>，直接给真实底价再高 <span class="num">+0.077</span>。我们的猜测误差只比开局先验低 11%；误差每降 0.01，得分约升 0.02。<strong>10-09</strong>：加入读话模块后误差再降 15%，得分 <span class="num">+0.042</span>（显著），幅度符合这条规律。</li>
+    <li><strong>话术</strong>单步上让卖家多接受约 5 个百分点，但整局看不出来；用强化学习训练话术也没有提升。</li>
+    <li><strong>泛化</strong>：AgenticPay 上卖家换成另一个模型，不重新拟合，优势完整保留（<span class="num">+38.5</span>）。</li>
+    <li><strong>AgenticPay 多卖家</strong>：让每个买家统一考虑所有卖家，整体没有提升。重拟合卖家模型后压价狠得多，但被压急的卖家会自己报出低于底价的价格（按规则算买家失败）。把“压价会逼出越界”算进规划（E4）后，越界从 12 次减到 4 次，但也少压了价，整体 <span class="num">+3.2</span>，不显著。</li>
+    <li><strong>与 OS 的关系</strong>：两个环境上 BPG 都显著好于 OS（Simple_Env <span class="num">+0.36～+0.46</span>；NegotiationArena 卖家成本设为私有后 <span class="num">+2.3</span> / <span class="num">+1.3</span> 分）。我们的模型对结果的预测比 OS 的 LLM 模拟器准得多，但把它放进 OS 自己的搜索里，收益很小：优势来自规划。</li>
+    <li><strong>与已发表方法比（新）</strong>：在 Simple_Env 上复现 OG-Narrator、经典让步策略、Zeng &amp; Sycara 贝叶斯买家和 ASTRA，BPG 都显著更好。最强的 OG-Narrator 也低 <span class="num">0.124</span>。ASTRA 只把对卖家底价的估计换成 BPG 的猜测，得分就从 0.08 升到 0.34；但规划方式不同，仍差 <span class="num">0.27</span>。</li>
+    <li><strong>跨局</strong>：把卖家“强硬程度”作为第二个隐藏变量，离线时底价猜得更准，线上得分没有提高（<span class="num">−0.039</span>，不显著）。NegotiationArena 上有记忆对所有方法都有帮助，Simple_Env 上对 BPG 没有帮助。</li>
+  </ol>
+</section>
+
+<section class="prose" id="goal">
+  <h2>0. 总目标与现状</h2>
+  <p><strong>总目标</strong>：证明把一个议价买家拆成“猜对手底价（belief）→ 决定怎么出价（planner）→ 说话（generator）”三块，比让一个 LLM 一次性做完更好，并且说清每一块各自的贡献。具体是三条主张：</p>
+  <div class="tbl"><table>
+    <thead><tr><th>主张</th><th>要证明什么</th><th>现在</th><th>还差什么</th></tr></thead>
+    <tbody>
+      <tr><td>C1</td><td>对卖家底价的猜测会随对话越来越准，而且它给出的把握可信</td><td><span class="chip part">离线成立，线上不稳</span></td><td>Simple_Env 谈判拖得越久，越把底价估低（线上第 5 次决策以后覆盖率 0.56，漏掉的都在高的一侧），按轮次校准修不了；卖家风格变化、竞争、被压价时会估偏</td></tr>
+      <tr><td>C2</td><td>planner 能把这个猜测用好</td><td><span class="chip ok">成立（E1 剂量-反应）</span></td><td>瓶颈是猜测的精度。读话模块已把误差降 15%、得分 +0.042；还要继续降误差，并在新数据上确认</td></tr>
+      <tr><td>C3</td><td>拆开“做决定”和“说话”，价格更好、话也更好</td><td><span class="chip part">价格成立，话术不成立</span></td><td>措辞风格对整局没有作用；只有“说出有用的信息”有效，样本小</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>打算写成的论文主线</strong>：有校准的对手模型 + 决策论规划 + 代码锁定动作。在 Simple_Env、AgenticPay、NegotiationArena 三个环境里，都优于单个 LLM、端到端强化学习和 Opponent Simulation（OS），而且调用模型的次数更少。belief 是这条主线中的一个组件，证据是 E1 的剂量-反应。两个方法学发现：planner 会钻对手模型的空子，需要用自己的对局修正；以及更准的 belief 不一定得分更高，因为模型的其他偏差会被暴露出来。</p>
+  <p><strong>离目标最近的三步</strong>：提高 belief 精度（第 16 节 P0-1）；在没碰过的数据上做一次最终确认（P0-2）；换一个卖家模型家族复现（P0-3）。还没解决的问题见<a href="#problems">第 14 节</a>。</p>
+</section>
+
+<section class="prose" id="task">
+  <h2>1. 任务是什么，分数怎么算</h2>
+  <p>两个 LLM 扮演买家和卖家，就一件商品讨价还价。买家知道自己的<strong>预算</strong>（最多愿意付多少），卖家知道自己的<strong>成本</strong>（最低能卖多少）。双方都看不到对方的底线，只能从对方的出价和说的话里去猜。</p>
+  <div class="example" aria-label="例子">
+    <div class="row"><div class="kv"><span>商品</span>beauty_29（RLVR 论文附录里的例子）</div></div>
+    <div class="row">
+      <div class="kv"><span>标价</span><span class="num">$70.00</span></div>
+      <div class="kv"><span>买家预算 B</span><span class="num">$56.00</span></div>
+      <div class="kv"><span>卖家成本 C</span><span class="num">$23.24</span></div>
+    </div>
+    <div class="formula">reward = (预算 − 成交价) / (预算 − 成本)</div>
+    <p class="plain" style="margin:0">表示在“可以砍掉的空间”（56 − 23.24 = 32.76 美元）里，买家拿走了多少比例。以 $40 成交得 <span class="num">0.49</span>；以 $30 成交得 <span class="num">0.79</span>；刚好以成本价成交得 1。没谈成记 0；出价超过预算或格式错误记 −1。</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>环境</th><th>是什么</th><th>对齐的论文</th><th>我们用的模型</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Simple_Env</strong></td><td>AmazonHistoryPrice 数据集，930 件商品。一买一卖，最多 6 轮</td><td>RLVR（arXiv 2604.09855）</td><td>Qwen3-30B-A3B，买卖双方都是它</td></tr>
+      <tr><td><strong>AgenticPay</strong></td><td>111 个任务，含多买多卖、多商品，最多 20 轮。分数是 0–100 的 BuyerScore</td><td>AgenticPay（arXiv 2602.06008）</td><td>Qwen3-14B，关闭 thinking</td></tr>
+      <tr><td><strong>OS 对比</strong></td><td>和同一个卖家连续谈 20 局</td><td>Opponent Simulation（arXiv 2602.19309）</td><td>在 Simple_Env 上复现，模型同上</td></tr>
+    </tbody>
+  </table></div>
+  <p class="plain">Simple_Env 按论文划分为 802 件训练商品、128 件测试商品。测试集是数据文件里的前 128 件（first-128），每件跑 4 次，共 512 局。</p>
+</section>
+
+<section class="prose" id="framework">
+  <h2>2. BPG 框架：把一个买家拆成三件事</h2>
+  <div class="pipe" role="img" aria-label="belief 到 planner 到 generator 的流程">
+    <div class="box"><span class="who">BELIEF · 猜底价</span><b>卖家底价大概在哪</b>用一个概率分布表示。卖家每说一句话、每做一个动作，就按贝叶斯规则更新一次。LLM 负责读懂卖家的话，统计模型负责把证据合起来。</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box"><span class="who">PLANNER · 做决定</span><b>这一轮出多少、要不要接受</b>用“卖家反应模型”预测出价后卖家接受、还价、走人的概率，再结合对底价的猜测，选期望得分最高的出价计划。</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box"><span class="who">GENERATOR · 说话</span><b>把决定说出口</b>LLM 只负责措辞。价格和动作由代码直接写进消息，LLM 改不了（动作锁）。</div>
+  </div>
+  <ul>
+    <li><strong>卖家反应模型</strong>：用以往对局训练的统计模型，输入出价、轮次、卖家上次还价，输出卖家各种反应的概率。它既帮 belief 理解卖家的反应，也帮 planner 预测卖家会怎么做。</li>
+    <li><strong>决策论 planner（DT）</strong>：纯数学的 planner，枚举出价计划，选期望得分最高的。不用 LLM。</li>
+    <li><strong>单体 LLM</strong>：对照组，一个 LLM 一次性想、说、出价。</li>
+  </ul>
+</section>
+
+<section class="prose" id="claims">
+  <h2>3. 要证明的三件事，目前的结论</h2>
+  <div class="tbl claims"><table>
+    <thead><tr><th>主张</th><th>白话</th><th>状态</th><th>关键证据</th></tr></thead>
+    <tbody>
+      <tr><td>C1</td><td>对卖家底价的猜测会越聊越准，而且可信</td><td><span class="chip part">离线成立，线上不稳</span></td><td>离线误差从 <span class="num">0.114</span> 降到 <span class="num">0.057</span>，“80% 把握”的区间实际命中 71–77%；AgenticPay 线上各轮覆盖率 0.72–0.88，基本合格；但 Simple_Env 谈判拖长时把底价估低（线上第 5 次决策以后覆盖率 0.56），换卖家风格或被压价时会估偏</td></tr>
+      <tr><td>C2</td><td>planner 能把这个猜测用好</td><td><span class="chip ok">成立，瓶颈是精度</span></td><td><strong>E1</strong>：同一个 planner，猜测越准得分越高（σ 每翻一倍 <span class="num">−0.018</span>，显著）；完整比不更新 <span class="num">+0.046</span>，显著；真实底价 <span class="num">+0.123</span>；<strong>读话模块</strong>：误差 −15%，得分 <span class="num">+0.042</span>，显著</td></tr>
+      <tr><td>C3</td><td>拆开“做决定”和“说话”，价格更好、话也更好</td><td><span class="chip part">价格这半成立，话术不成立</span></td><td>拆开比单体 <span class="num">+0.087</span>；同预算强化学习 <span class="num">+0.401</span>；措辞单步约 +5 个百分点，整局和训练都没提升；“说出另一家的报价”在单买家多卖家任务上 <span class="num">+4.8</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <span class="t">怎么读后面的数字</span>
+    <p>比较大多写成 <span class="num">+0.198 [+0.121, +0.273]</span>：前面是差值，方括号里是 95% 置信区间（把测试商品重抽样几千次算出来的范围）。<strong>整个区间在 0 的同一侧，叫“显著”</strong>；跨过 0 就是“看不出差别”。比较都是同一件商品上两种做法各跑一遍再相减（配对），去掉商品难易带来的噪声。</p>
+  </div>
+</section>
+
+<section class="prose" id="c1">
+  <h2>4. C1：猜底价能不能越聊越准</h2>
+  <p><strong>怎么测</strong>：拿 Simple_Env 以往的对局记录回放。测试用 128 件没参与训练的商品（1,751 局），所有模型只在另外 802 件商品上训练。每看到卖家一条消息，就让各种方法给出一次“底价分布”，再和真实底价比。</p>
+  <ul>
+    <li><strong>CRPS</strong>：整个猜测分布离真实底价有多远，0 最好，单位是“预算的比例”。</li>
+    <li><strong>80% 区间覆盖率</strong>：说“有 80% 把握在这个范围”的区间，实际命中的比例，理想是 80%。</li>
+  </ul>
+  <figure>
+    <div class="chart">
+      <div class="legend" id="crps-legend"></div>
+      <svg id="crps-chart" viewBox="0 0 640 300" role="img" aria-label="各方法的 CRPS 随已看到的卖家消息数变化"></svg>
+    </div>
+    <figcaption>横轴是已看到的卖家消息条数，纵轴是 CRPS（越低越准）。“只用开局信息”那条线后面上升，是因为拖得越久的局本身越难猜；配对比较时，我们的方法在每一步都显著更好。</figcaption>
+  </figure>
+  <ol class="list">
+    <li><strong>让 LLM 直接说出“底价大概在哪”不行</strong>：区间只有 19–43% 的时候命中，严重过度自信。改成让 LLM 只回答离散问题，再由统计模型校准、合起来，效果好得多。<strong>LLM 负责读，贝叶斯负责算。</strong></li>
+    <li><strong>卖家的话不能按字面理解</strong>：出价其实高于成本时，卖家仍有 10.2% 的时候说“低于成本”；出价低于成本时，卖家一次都没说过“可以接受”（0/3,481）。</li>
+    <li><strong>用 30B 模型微调读话模块</strong>，AUC 为 <span class="num">0.952</span>，超过传统文本分类器（<span class="num">0.937</span>，差 +0.015，显著）。</li>
+    <li><strong>谈判拖长时会估低（10-09）</strong>：线上决策时，没覆盖到的几乎都是“真实底价高于 90% 分位”，比例从第 1 次决策的 18% 升到第 5 次以后的 42%，中位数偏低 0.14。这是位置偏差，不是区间宽度问题，按轮次放宽或收窄都修不了；读话模块能减轻一部分（见第 5 节）。</li>
+  </ol>
+</section>
+
+<section class="prose" id="c2">
+  <h2>5. C2：planner 有没有用好这个猜测</h2>
+  <h3>给 planner 不同的底价信息（Simple_Env，128 件商品）</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>给 planner 的底价信息</th><th>白话</th><th class="r">得分</th></tr></thead>
+    <tbody>
+      <tr><td><strong>神谕（oracle）</strong></td><td>直接告诉 planner 卖家的真实底价，只用来测上限</td><td class="r">0.736</td></tr>
+      <tr class="hl"><td><strong>完整</strong>（我们的方法）</td><td>用对话中的动作和话语逐轮更新</td><td class="r">0.584</td></tr>
+      <tr><td><strong>冻结</strong></td><td>只用开局时的初始猜测，之后不再更新</td><td class="r">0.539</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>神谕 − 冻结 = <span class="num">+0.198 [+0.121, +0.273]</span></strong>：猜得准，planner 就能多拿分。</li>
+    <li>完整 − 冻结 = <span class="num">+0.046</span>，当时不显著；10 月 7 日在 first-128 上重测后显著（见下）。</li>
+  </ul>
+
+  <h3>换了卖家之后：逐轮更新的作用变得清楚（新）</h3>
+  <p>卖家换成论文里的三种人设（哀求型、辱骂型、强硬型），模型只用中性卖家的数据训练过，测试时不改动：</p>
+  <figure>
+    <div class="chart">
+      <div class="legend" id="shift-legend"></div>
+      <svg id="shift-chart" viewBox="0 0 640 260" role="img" aria-label="四种卖家下逐轮更新与冻结 belief 的得分"></svg>
+    </div>
+    <figcaption>每种卖家下，逐轮更新（蓝）都比冻结（灰）高。合并后 <span class="num">+0.034 [+0.016, +0.053]</span>，显著；卖家越强硬，更新后少谈崩得越多（走人率降幅从中性卖家的 4 个百分点扩大到强硬卖家的 12 个百分点）。</figcaption>
+  </figure>
+
+  <h3>AgenticPay 上的消融（新）</h3>
+  <ul>
+    <li><strong>直接给真实底价比我们的猜测多 <span class="num">+7.3 [+1.1, +13.7]</span> 分</strong>（55 个单卖家任务）。和 Simple_Env 一样，猜得准就能多拿分。</li>
+    <li>逐轮更新不提高买家自己的得分（−0.5），但让双方分得更均衡（Global 得分 +6.3，显著）。</li>
+    <li>即使对底价完全没有信息，规划仍比“直接接受卖家要价”高 +23.6：规划的大部分收益不依赖猜测的内容。</li>
+  </ul>
+
+  <h3>E1：给 planner 越准的猜测，得分越高（10-07，新）</h3>
+  <p>同一个 planner、同一个卖家模型，只换 belief：开局先验、只看卖家动作、完整 belief，以及“带噪声的神谕”。带噪声的神谕是把真实底价加上一个已知大小的误差（σ = 0.20 / 0.10 / 0.05），所以精度可以精确控制；每件商品的误差方向固定，各档之间可以配对比较。Simple_Env，first-128 × 4，每组 512 局。belief 的误差统一用分位数损失衡量：猜测的 10%、50%、90% 分位离真实底价有多远。</p>
+  <figure>
+    <div class="chart">
+      <div class="legend" id="e1-legend"></div>
+      <svg id="e1-chart" viewBox="0 0 640 300" role="img" aria-label="得分随 belief 误差的变化"></svg>
+    </div>
+    <figcaption>蓝色是带噪声的神谕，误差由我们控制；橙色方块是三种真实 belief；虚线是对带噪声那一组做的线性拟合，得分 = 0.675 − 2.16 × 误差。真实 belief 的误差（0.050–0.056）在拟合范围之外，落点是外推值。</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>比较（按商品配对）</th><th class="r">差值 [95% CI]</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td><strong>主判据</strong>：带噪声的神谕，σ 每翻一倍</td><td class="r"><strong>−0.018 [−0.028, −0.008]</strong></td></tr>
+      <tr><td>完整 belief − 不更新</td><td class="r">+0.046 [+0.011, +0.082]</td></tr>
+      <tr><td>完整 − 只看动作</td><td class="r">+0.022 [−0.005, +0.050]</td></tr>
+      <tr><td>真实底价 − 完整 belief</td><td class="r">+0.077 [+0.032, +0.123]</td></tr>
+      <tr><td>σ = 0.05 − 完整 belief</td><td class="r">+0.067 [+0.029, +0.107]</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>得分随猜测精度单调上升</strong>，而且这里的精度是我们直接控制的，所以这是因果证据。</li>
+    <li><strong>planner 用得好</strong>：三种真实 belief 都落在拟合线附近，完整 belief 还略高于线（实际 0.589，线上 0.567）。</li>
+    <li><strong>瓶颈是猜得不够准</strong>：完整 belief 的误差只比开局先验低 11%。误差每降 0.01，得分约升 0.022；误差减半约 +0.05。</li>
+  </ul>
+
+  <h3>读话模块与按轮次校准：提高猜测精度（10-09，新）</h3>
+  <p>按 E1 的结论，下一步是提高猜测精度。两项改动：<strong>读话模块</strong>是一个文本分类器（TF-IDF），读卖家的回复，判断“我们的出价是否已经高于卖家成本”，作为 belief 的一个额外证据；<strong>按轮次校准</strong>是按已看到的卖家消息条数，把 belief 统一放宽或收窄。参数只在验证商品上选，不碰测试集。Simple_Env，first-128 × 4，每组 512 局。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>组</th><th class="r">得分</th><th class="r">猜测误差</th><th class="r">误差差值 [95% CI]</th><th class="r">得分差值 [95% CI]</th></tr></thead>
+    <tbody>
+      <tr><td>基线（完整 belief）</td><td class="r">0.568</td><td class="r">0.0499</td><td class="r">—</td><td class="r">—</td></tr>
+      <tr><td>+ 读话模块</td><td class="r">0.597</td><td class="r">0.0432</td><td class="r">−0.0068 [−0.0088, −0.0049]</td><td class="r">+0.029 [+0.000, +0.059]</td></tr>
+      <tr><td>+ 按轮次校准</td><td class="r">0.566</td><td class="r">0.0504</td><td class="r">+0.0005 [−0.0008, +0.0018]</td><td class="r">−0.002 [−0.033, +0.028]</td></tr>
+      <tr class="hl"><td><strong>+ 两者（主判据）</strong></td><td class="r"><strong>0.610</strong></td><td class="r"><strong>0.0425</strong></td><td class="r"><strong>−0.0074 [−0.0097, −0.0053]</strong></td><td class="r"><strong>+0.042 [+0.006, +0.077]</strong></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>主判据成立</strong>：猜测误差下降约 15%，全部来自读话模块；校准单独用没有作用。</li>
+    <li><strong>得分也显著上升 +0.042</strong>（事先没把得分当主判据）。按 E1 的线只该有约 +0.016；但这次基线比 E1 同设置的那组低 0.021（运行间波动约 0.02），和 E1 那组比是 +0.021，与 E1 的线一致。</li>
+    <li><strong>校准为什么没用</strong>：原以为谈判中段区间太窄、要放宽；按验证集选出来的却是收窄（系数 1.3–1.5）。拆开看，没覆盖到的几乎都在同一侧：<strong>真实底价高于 90% 分位</strong>。这是“估低了”的位置偏差，不是宽度问题，统一放宽或收窄修不了。</li>
+    <li>30B 读话模块在验证集上不比 TF-IDF 好（0.0961 对 0.0947），没达到事先定的门槛，不做在线实验。</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>第几次决策（基线组）</th><th class="r">1</th><th class="r">2</th><th class="r">3</th><th class="r">4</th><th class="r">5 及以后</th></tr></thead>
+    <tbody>
+      <tr><td>80% 区间覆盖率</td><td class="r">0.70</td><td class="r">0.70</td><td class="r">0.71</td><td class="r">0.65</td><td class="r">0.56</td></tr>
+      <tr><td>真实底价高于 90% 分位的比例</td><td class="r">0.18</td><td class="r">0.18</td><td class="r">0.22</td><td class="r">0.31</td><td class="r">0.42</td></tr>
+      <tr><td>中位数偏差（猜测 − 真实）</td><td class="r">−0.024</td><td class="r">−0.023</td><td class="r">−0.062</td><td class="r">−0.096</td><td class="r">−0.139</td></tr>
+      <tr><td>同上，加读话模块和校准</td><td class="r">−0.024</td><td class="r">−0.030</td><td class="r">−0.062</td><td class="r">−0.069</td><td class="r">−0.059</td></tr>
+    </tbody>
+  </table></div>
+  <p class="plain">谈判拖得越久，往往越是底价高、守价硬的卖家，belief 没跟上。读话模块把后期的偏差减掉一半以上，但没有消除。</p>
+
+  <h3>一个重要发现：planner 会钻对手模型的空子</h3>
+  <p>第一版里连给真实底价都没用：planner 知道底价后开局就报到底价附近，而卖家模型在这种少见的情况下把接受率高估了一倍（预测 30%，实际 15%）。planner 专门往模型出错的地方走，叫 <strong>optimizer's curse</strong>。用 planner 自己打出来的对局重新训练卖家模型后才修正过来（Simple_Env +0.198，AgenticPay +10.4）。后面重复对局里又出现了类似现象（第 10 节）。</p>
+</section>
+
+<section class="prose" id="c3">
+  <h2>6. C3：拆开到底有没有用</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>比较（Simple_Env）</th><th class="r">差值 [95% 区间]</th></tr></thead>
+    <tbody>
+      <tr><td>拆开（LLM planner + generator）− 单体 LLM，同一个 LLM</td><td class="r">+0.087 [+0.019, +0.156]</td></tr>
+      <tr><td>决策论 planner − 单体 LLM</td><td class="r">+0.395 [+0.306, +0.484]</td></tr>
+      <tr class="hl"><td>同样多的强化学习对局：BPG（只训练出价模块）− 端到端训练的单体 LLM</td><td class="r">+0.401 [+0.353, +0.447]</td></tr>
+      <tr><td>LLM 话术 − 极简话术，整局得分</td><td class="r">+0.003</td></tr>
+      <tr><td>强化学习训练话术（价格锁定，8 轮）− 不训练，整局得分</td><td class="r">−0.014 [−0.046, +0.018]</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>同价格测试</strong>：固定价格、只换措辞，卖家的接受率提高约 5 个百分点，可以复现。但这点效应摊到整局里太小，检测不出来。</li>
+    <li><strong>“锁价”本身不是新东西</strong>：OG-Narrator、negmas-llm 都是“代码定价、LLM 说话”。C3 能主张的是锁价之外的部分：同样锁价，BPG 的猜测加规划比 OG-Narrator 高 +0.124 [+0.084, +0.164]（第 7 节）。</li>
+    <li><strong>训练话术为什么没用</strong>：同一个时刻采样出的 8 种说法几乎只是同义改写，得分差别主要来自卖家的随机性，模型学不到东西。</li>
+  </ul>
+</section>
+
+<section class="prose" id="align">
+  <h2>7. 和 RLVR 论文对齐（Simple_Env）</h2>
+  <figure>
+    <div class="chart">
+      <svg id="lb-chart" viewBox="0 0 640 290" role="img" aria-label="Simple_Env 得分对比"></svg>
+    </div>
+    <figcaption>蓝色是我们的结果，橙色是论文报告的数字，灰色是我们按论文 prompt 复现的基线，红色是同样多强化学习对局下端到端训练的单体 LLM。</figcaption>
+  </figure>
+  <ul>
+    <li>不训练的 BPG（<strong>0.565</strong>）已经高于论文里所有零样本模型。</li>
+    <li>训练出价模块后 0.611，离 RLVR 训练后的 0.766 还差约 0.15。<strong>修订</strong>：0.611 比不训练高 +0.046 的结论来自一次运行；同样条件重跑后只高 +0.017，不显著，这个优势应视为不稳定。</li>
+    <li>论文 prompt 的未训练基线：得分和论文一致，但成交率对不上（38% 对 73%），原因无法进一步核实。</li>
+  </ul>
+
+  <h3>和已发表的方法比：OG-Narrator、经典让步、贝叶斯买家、ASTRA（10-11 / 10-12，新）</h3>
+  <p>“代码定价、LLM 只负责说话”不是我们首创：OG-Narrator（2024，用的正是 AmazonHistoryPrice）就是这样做的。所以要量化的是：BPG 的猜测和规划，比单纯锁价多带来多少。四个对照组都在 Simple_Env 上按原文复现，参数都没有在测试集上调过。</p>
+  <ul>
+    <li><strong>OG-Narrator</strong>（ACL Findings 2024）：出价从预算的 0.5 倍线性升到 1 倍，LLM 只负责把价格说出来。</li>
+    <li><strong>Boulware 让步</strong>（Faratin 等 1998）：起点、终点同上，但前几轮几乎不让步，最后才让。</li>
+    <li><strong>Zeng &amp; Sycara 贝叶斯买家</strong>（1998）：按“卖家报价比底价高多少”的经验来更新对底价的猜测，出价靠近猜测。</li>
+    <li><strong>ASTRA</strong>（EMNLP 2025）：LLM 判断对方的公平性和立场，线性规划给候选报价，再由 LLM 模拟对方的接受概率并挑选。原版做 CaSiNo 的三种物资分配，我们把价格映射到它的 36 分制后移植过来。</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>买家（每组 512 局）</th><th class="r">得分</th><th class="r">成交率</th><th class="r">成交价 / 预算</th><th class="r">BPG 比它高 [95% CI]</th></tr></thead>
+    <tbody>
+      <tr><td>OG-Narrator</td><td class="r">0.485</td><td class="r">0.79</td><td class="r">0.78</td><td class="r"><strong>+0.124 [+0.084, +0.164]</strong></td></tr>
+      <tr><td>Boulware 让步 + LLM 说话</td><td class="r">0.273</td><td class="r">0.43</td><td class="r">0.68</td><td class="r">+0.337 [+0.283, +0.390]</td></tr>
+      <tr><td>Zeng &amp; Sycara 贝叶斯买家</td><td class="r">0.196</td><td class="r">0.34</td><td class="r">0.73</td><td class="r"><strong>+0.414 [+0.365, +0.463]</strong></td></tr>
+      <tr><td>ASTRA（原版对手模型）</td><td class="r">0.080</td><td class="r">0.60</td><td class="r">0.96</td><td class="r"><strong>+0.532 [+0.482, +0.581]</strong></td></tr>
+      <tr><td>ASTRA，换上 BPG 的猜测（探索）</td><td class="r">0.341</td><td class="r">0.54</td><td class="r">0.78</td><td class="r">+0.269 [+0.216, +0.321]</td></tr>
+      <tr class="hl"><td><strong>BPG（加读话模块）</strong></td><td class="r"><strong>0.610</strong></td><td class="r">0.79</td><td class="r">0.70</td><td class="r">—</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>三条事先写定的主判据都成立</strong>：BPG 比 OG-Narrator、贝叶斯买家、ASTRA 都显著更好。最强的对照是 OG-Narrator，两者成交率相同（0.79），BPG 的成交价更低（预算的 0.70 对 0.78）。</li>
+    <li><strong>ASTRA 的低分约一半来自它的对手模型</strong>：它的 LLM 几乎总把卖家最低价估在预算的 0.95 以上（真实中位数 0.66），于是出价接近预算。只把这一步换成 BPG 的猜测，得分从 0.08 升到 0.34（+0.261 [+0.218, +0.305]）。同一个规划器，猜测越准，得分越高，这也是 C1 的价值。</li>
+    <li><strong>猜测相同时，BPG 的规划仍高 0.27</strong>：换上 BPG 猜测的 ASTRA 有 17% 的局会按自己的规则主动走人，其中 79/85 局本可以成交。这是 C2 的又一条证据，但 ASTRA 是移植版，只能作探索性结论。</li>
+    <li>第一批里三个经典对照组有约 62% 的轮次没用上 LLM 写的话（解析过严）。修正后重跑，它们的得分几乎不变（OG 0.483 → 0.485），结论也不变。</li>
+  </ul>
+</section>
+
+<section class="prose" id="agenticpay">
+  <h2>8. AgenticPay：framework 有用，靠的是规划</h2>
+  <div class="example">
+    <div class="formula">BuyerScore = 0.99<sup>轮数−1</sup> × (30 + 55 × r<sub>b</sub> + 15)</div>
+    <p class="plain" style="margin:0">r<sub>b</sub> 是买家在可谈空间里拿走的比例。满分 100：第 1 轮就以卖家最低价成交；以买家最高价成交也有 45 分；每多拖一轮打 99 折；无效或没谈成约 −2.6。<strong>Global</strong> 分数在双方分得均匀时最高，是论文的主要排名指标。</p>
+  </div>
+  <figure>
+    <div class="chart">
+      <svg id="wf-chart" viewBox="0 0 640 262" role="img" aria-label="AgenticPay 买方得分的来源分解"></svg>
+    </div>
+    <figcaption>论文版本 AgenticPay，111 个任务，Qwen3-14B（关闭 thinking）同时当卖家。虚线是论文报告的 Qwen3-14B 买方得分（47.6），本地无法精确复现，只作参考。</figcaption>
+  </figure>
+  <ul>
+    <li><strong>BPG − 原生买家 = <span class="num">+36.0 [+29.7, +42.0]</span></strong>，得分为负的任务从 36 个减到 3 个。最大的一项是基于卖家模型的规划（+27.2）。</li>
+    <li>LLM 话术在这里没有作用（−1.3）。</li>
+    <li><strong>卖家换成另一个模型（Qwen3-30B-A3B），不重新拟合：BPG 仍比原生高 <span class="num">+38.5 [+32.2, +45.0]</span></strong>，优势完整保留。（新）</li>
+    <li><strong>每个买家统一做 belief–planner（10-03，新）</strong>：以前每个“买家–卖家”对各自估底价、各自出价；新做法让一个买家统一考虑所有卖家，包括共享价位、统一规划，以及如实说“另一家报价更低”。56 个多卖家任务 × 2 遍，整体 <span class="num">−0.89 [−5.67, +2.70]</span>，没有提升。只在“一个买家、同一商品、多个卖家”的 14 个任务上显著提高 <span class="num">+4.5</span>，提升来自“另一家报价更低”这句话。压得太狠时，LLM 卖家会答应低于自己底价的价格，而官方计分把这种成交算作失败（3 / 112 次）。</li>
+    <li><strong>后续：安全下限 + 重拟合（10-05，新）</strong>：越界成交其实都是卖家<strong>自己报出</strong>低于底价的价格、我们接受了；当时我们对底价的估计偏低（真实底价高于我们的 90% 分位）。
+      <ul>
+        <li><strong>安全下限</strong>（成交价不低于 belief 底价的 30% 分位）一次也没拦下过，只让开价更高，略差（<span class="num">−2.5</span>），和事先写下的预期一致。</li>
+        <li><strong>重拟合卖家模型</strong>（用联合版自己的对局，按场景组留出）：planner 压价狠得多，parallel 任务 <span class="num">+25.6</span>（显著），不算失败局时买家分 86.6 对 75.6；但越界成交从 3 次增加到 11 次，整体只有 <span class="num">+3.7</span>，不显著。</li>
+        <li><strong>两者合起来相对逐对 BPG</strong>（预设主判据）：<span class="num">−1.88 [−9.55, +5.42]</span>，不成立。根本问题是 belief 默认“卖家报价不会低于底价”，识别不出被压出来的越界报价。</li>
+      </ul>
+    </li>
+    <li><strong>E4：把“压价会逼出越界报价”算进规划（10-07，新）</strong>：越界报价几乎都是被我们压出来的：原生买家 0.13%，逐对 BPG 约 1%，重拟合版 6.7%–8.8%。我们用以往对局拟合了一个“卖家报价低于底价”的风险模型（按场景组留出，AUC 0.844；最强的信号是我们的出价占标价的比例），让 planner 推演出价计划时计入越界失败的风险。
+      <ul>
+        <li>越界成交从 12 次减到 <strong>4 次</strong>（各 112 局）；全局分回到基线水平（79.3 对 79.5），不再靠压榨卖家拿分。</li>
+        <li>但 planner 也压得没那么狠了：不算失败局时买家分从 86.9 降到 79.0。整体相对逐对 BPG <span class="num">+3.21 [−1.26, +7.52]</span>，不显著；parallel 任务 <span class="num">+15.3</span>，显著（8 个任务）。</li>
+        <li>结论：风险模型是靠“少压价”避免越界，而不是精确认出哪一次报价有问题。这个机制是在这 56 个测试任务上发现的，估计偏乐观。</li>
+      </ul>
+    </li>
+    <li>之前 Slack 消息里说“提升主要来自合同提取、adapter、validator”，只适用于仓库最新版（多属性合同）；论文对应的只谈价格版本上，最大的收益来自规划。</li>
+  </ul>
+</section>
+
+<section class="prose" id="rl">
+  <h2>9. 强化学习：训练出价模块，以及和“端到端训练”的对照</h2>
+  <ul>
+    <li><strong>做法</strong>：先让 LLM planner 模仿决策论 planner（蒸馏），再用 GRPO 训练 8 轮。每轮 64 件训练商品 × 8 局，同一件商品里得分高于平均的决定被加强。只训练 LoRA（一小组附加参数）。</li>
+    <li><strong>结果</strong>：0.611，强化学习本身相对蒸馏起点只高 +0.015，不显著；和决策论 planner 相比的优势也不稳定（见第 7 节）。出价模块的训练接近饱和。</li>
+  </ul>
+  <h3>同预算对照：端到端训练整个 LLM</h3>
+  <figure>
+    <div class="chart">
+      <div class="legend" id="rl-legend"></div>
+      <svg id="rl-chart" viewBox="0 0 640 300" role="img" aria-label="训练过程中每轮的平均得分"></svg>
+    </div>
+    <figcaption>同样的训练配方和对局数（4,608 局），两边用同一批训练商品。单体 LLM 在测试集上只有 0.210，比 BPG 低 0.401（显著）。它学会了不超预算、开价更低，但压价后不会说服，卖家走人率达 62%；它的训练曲线最后两轮还在快速上升，没有收敛。</figcaption>
+  </figure>
+  <p class="plain">这个对照回答的是“同样多的强化学习对局谁学得快”，不是“训练到头谁更强”。RLVR 训练了约 60 轮（约 30,700 局）。</p>
+</section>
+
+<section class="prose" id="shift">
+  <h2>10. 换卖家：模型是不是只认一个卖家（新）</h2>
+  <p>我们的卖家模型是用某一个卖家的对局学出来的。担心换了卖家就不管用，所以做了四组测试：</p>
+  <div class="tbl"><table>
+    <thead><tr><th>测试</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>Simple_Env，卖家换成三种人设（模型只学过中性卖家）</td><td>得分下降（0.594 → 0.509 / 0.326 / 0.072），相对降幅和 RLVR 论文里训练后的模型相近（0.766 → 0.695 / 0.499 / 0.117）</td></tr>
+      <tr><td>Simple_Env，用 128 局新卖家对局重新训练卖家模型</td><td>没有帮助：+0.005 [−0.012, +0.023]</td></tr>
+      <tr><td>Simple_Env，训练过的出价模块在三种人设下</td><td>和决策论 planner 没有显著差别</td></tr>
+      <tr class="hl"><td><strong>AgenticPay，卖家换成 Qwen3-30B-A3B，不重新训练</strong></td><td><strong>BPG 仍比原生高 +38.5</strong>（原来是 +36.0）</td></tr>
+      <tr class="hl"><td><strong>NegotiationArena，卖家开价只比成本高几块（新）</strong></td><td><strong>直接沿用 Simple_Env 的模型会看错高成本卖家</strong>：卖家开价 60–65 时，模型以为成本只有 36 左右；每局从零开始时，成本 50 以上的卖家一单都没谈成。用另外 64 个卖家的 512 局重拟合后修好：+2.7（S）/ +1.2（R）</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>结论（10-03 修订）</strong>：新卖家的定价习惯和原来相近时，模型能直接迁移，换卖家后的得分下降主要是卖家本身更难谈；定价习惯不同时（NegotiationArena 的卖家开价贴着成本），直接迁移会出错，需要用几百局新卖家的对局重拟合。卖家变化时，对局中逐轮更新底价猜测也起作用（第 5 节，+0.034）。</p>
+</section>
+
+<section class="prose" id="os">
+  <h2>11. 与 Opponent Simulation（OS）的对比（新）</h2>
+  <p>OS 的做法：先让 LLM 想出 5 个策略、各写一句出价，再让另一个 LLM 扮演卖家，把每个候选模拟到局末，选模拟结果最好的那个。它的“在线适应”发生在和同一个对手连续谈的 20 局之间。我们在 Simple_Env 上复现了它，比较四组买家，两种设定：</p>
+  <ul>
+    <li><strong>R：和同一个卖家连谈 20 局</strong>，买卖双方都能看到之前各局的记录；</li>
+    <li><strong>S：每局从零开始</strong>，双方都不记得之前的局。</li>
+  </ul>
+  <figure>
+    <div class="chart">
+      <div class="legend" id="os-legend"></div>
+      <svg id="os-chart" viewBox="0 0 640 250" role="img" aria-label="四组买家在两种设定下的平均得分"></svg>
+    </div>
+    <figcaption>32 件商品 × 20 局 × 4 组 × 2 种设定，共 5,120 局。“OS + 我们的 belief”与 OS 完全相同，只是把扮演卖家的 LLM 换成我们的底价猜测和卖家模型。</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>比较（按商品配对）</th><th class="r">R：连谈 20 局</th><th class="r">S：从零开始</th></tr></thead>
+    <tbody>
+      <tr><td>OS 框架里，我们的 belief − LLM 扮演卖家（主要比较）</td><td class="r">−0.011，不显著</td><td class="r">−0.031，显著稍差</td></tr>
+      <tr class="hl"><td>BPG − OS（完整方法）</td><td class="r">+0.401 [+0.309, +0.491]</td><td class="r">+0.446 [+0.352, +0.534]</td></tr>
+      <tr><td>OS 在 R 中：后 5 局 − 前 5 局</td><td class="r">+0.061，显著（在学习）</td><td class="r">无趋势</td></tr>
+      <tr><td>BPG 在 R 中：后 5 局 − 前 5 局</td><td class="r">−0.120，显著（变差；只在这 32 件商品上，128 件合计 −0.056，重跑 −0.004）</td><td class="r">无趋势</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="list">
+    <li><strong>在 OS 的框架里，换上我们的 belief 没有用。</strong>瓶颈在候选：5 个出价都由 LLM 写，通常都报得很高，扮演卖家的模型再准也只能在差的候选里挑。</li>
+    <li><strong>完整方法上 BPG 远好于 OS</strong>，差距几乎全部来自决策论 planner。belief 要交给能用概率优化价格的 planner 才能发挥作用。</li>
+    <li><strong>OS 会随局数学习，BPG 带上跨局记忆后反而略差。</strong>进一步拆解（只让买家记得之前的局）发现，主因是我们自己：底价猜得越准，planner 越敢在开局就压到底价附近，卖家走人率从 0.19 升到 0.28–0.36。卖家记住我们、越要越高只是次要原因。</li>
+    <li><strong>三次修正都没有显著效果</strong>：降低之前各局证据的权重 +0.047（96 件新商品，不显著）；用重复对局数据重新训练卖家模型 +0.012（不显著）；把卖家“强硬程度”作为第二个隐藏变量 −0.039 [−0.089, +0.012]（128 件商品，不显著；离线时后期的底价误差降了 24%，线上没有转化成得分）。</li>
+    <li><strong>更正</strong>：“BPG 跨局越打越差”只在这 32 件商品上成立（两次运行 −0.120 和 −0.103）；32–127 号商品上两次分别是 −0.035 和 +0.028，没有稳定的下滑。</li>
+  </ol>
+  <p><strong>和 OS 的定位</strong>：我们的长处在单局内的规划；OS 的长处是会随局数适应同一个对手。BPG 的跨局问题集中在少数商品上，而且在 NegotiationArena 上有记忆反而有帮助（下一节）。</p>
+</section>
+
+<section class="prose" id="arena">
+  <h2>12. NegotiationArena 上的 OS 对比：连谈 20 局与每局从零开始（新）</h2>
+  <p>OS 论文的买卖游戏里，双方的提示词都写着对方的成本 43 和估值 63，没有要猜的东西（9 月 28 日测过：每轮都报 43 的常数策略就能打平所有方法）。所以这里只改一处：<strong>每一方只看到自己的奖励规则，卖家成本变成私有</strong>。32 个卖家的成本均匀铺在 21–57 ZUP（游戏里的货币），买家估值 63，买家得分 = 63 − 成交价，没成交为 0。其余按论文：卖家先开价，10 个回合，卖家用作者的 brainstorming 提示词，两边都是 Qwen3-30B-A3B。</p>
+  <figure>
+    <div class="chart">
+      <div class="legend" id="arena-legend"></div>
+      <svg id="arena-chart" viewBox="0 0 640 300" role="img" aria-label="五组买家在两种设定下的平均得分（ZUP）"></svg>
+    </div>
+    <figcaption>32 个卖家 × 20 局 × 5 组 × 2 种设定，共 6,400 局。“OS 候选 + 我们的模型”与 OS 用同样的 5 个候选，只是改由我们的底价猜测、卖家模型和 planner 的后续计划来打分。</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>比较（按卖家配对，单位 ZUP）</th><th class="r">R：连谈 20 局</th><th class="r">S：从零开始</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>BPG − OS（主要比较）</td><td class="r">+2.32 [+1.13, +3.58]</td><td class="r">+1.35 [+0.26, +2.45]</td></tr>
+      <tr><td>OS 框架里，我们的模型 − LLM 扮演卖家（主要比较）</td><td class="r">+1.33 [−0.00, +2.69]，刚好不显著</td><td class="r">+0.68，不显著</td></tr>
+      <tr><td>预测的得分与实际得分的平均误差：我们的模型 / OS 的 LLM</td><td class="r">0.85 / 2.06</td><td class="r">2.35 / 3.40</td></tr>
+      <tr><td>BPG：用 Arena 对局重拟合 − 直接沿用 Simple_Env 的模型</td><td class="r">+1.19</td><td class="r">+2.73</td></tr>
+      <tr><td>OS 在 R 中：后 5 局 − 前 5 局</td><td class="r">+2.05，显著（在学习）</td><td class="r">无趋势</td></tr>
+      <tr><td>有记忆 − 没记忆（R − S）：BPG / OS</td><td class="r" colspan="2">+2.91 / +1.94，都显著</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="list">
+    <li><strong>BPG 两种设定下都显著好于 OS</strong>，而且每局只调用约 3 次模型，OS 要 13 次。幅度比 Simple_Env 小：按卖家的可谈空间归一化后，这里是 +0.07～+0.16，Simple_Env 上约 +0.4。</li>
+    <li><strong>从零开始时，OS 的 LLM 模拟器也能用</strong>：比只采样一次的 LLM 买家高 +1.16（显著），但它预测的得分平均高估 2.5 分（OS 的提示词要求它在拿不准时往有利方向推演）。</li>
+    <li><strong>我们的模型预测得更准，但放进 OS 的搜索里收益有限</strong>：5 个候选都由 LLM 写，评估器再准也只能在它们之间挑。两个环境合起来看，BPG 的优势主要来自它自己的 planner 直接出价。</li>
+    <li><strong>这里有记忆对所有方法都有帮助</strong>，和 Simple_Env 相反。直接沿用 Simple_Env 模型的 BPG 跨局进步最大（后 5 局比前 5 局高 +2.64），往局的证据把它看错的高成本卖家纠正了过来。</li>
+  </ol>
+  <p><strong>需要注意</strong>：即使成本设为私有，每局从零开始时仍有 98.7% 的对局里卖家自己说出成本（例如“我开价 35，高于我的生产成本 27”）。所以这组实验主要考“知道成本后怎么出价”，对“猜得准不准”的检验力度不强。</p>
+</section>
+
+<section class="prose" id="ledger">
+  <h2>13. 全部实验一览</h2>
+  <p>按时间排列。每个实验都在运行前写定判据；“结论”一栏指预设判据是否成立。详细文档都在 <code>docs/</code> 下，判定记录在 <code>CLAIMS_LEDGER_CN.md</code>。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>日期</th><th>实验（环境）</th><th>问的是什么</th><th>主要结果</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td>09-29</td><td>belief 离线回放（Simple_Env）</td><td>猜测会不会越聊越准</td><td>误差 0.114 → 0.057；让 LLM 直接说，命中只有 19–43%</td><td><span class="chip ok">成立</span></td></tr>
+      <tr><td>09-29</td><td>在线 v0 → v2b（Simple_Env）</td><td>planner 能否用好猜测；拆开是否有用</td><td>真实底价 − 不更新 +0.198；拆开 − 单体 +0.087；决策论 planner − 单体 +0.395</td><td><span class="chip ok">成立</span></td></tr>
+      <tr><td>09-29</td><td>与 RLVR 对齐（Simple_Env）</td><td>和已发表方法比</td><td>BPG 不训练 0.565、训练出价后 0.611；RLVR 训练模型 0.766；gpt-5.4-high 0.402</td><td><span class="chip part">差 0.15</span></td></tr>
+      <tr><td>09-29</td><td>出价模块强化学习（Simple_Env）</td><td>训练 planner 有没有用</td><td>第 8 轮 0.611；重跑后优势 +0.017，不显著</td><td><span class="chip part">不稳定</span></td></tr>
+      <tr><td>09-30</td><td>同预算端到端强化学习（Simple_Env）</td><td>只训 planner 与训整个 LLM 比</td><td>BPG − 端到端 +0.401 [+0.353, +0.447]</td><td><span class="chip ok">成立</span></td></tr>
+      <tr><td>09-30</td><td>话术强化学习（Simple_Env）</td><td>训练话术有没有用</td><td>−0.014 [−0.046, +0.018]</td><td><span class="chip no">不成立</span></td></tr>
+      <tr><td>09-30</td><td>换卖家人设（Simple_Env）</td><td>换了卖家，逐轮更新还有没有用</td><td>四种卖家合并 +0.034，显著；用新卖家对局重拟合 +0.005</td><td><span class="chip ok">成立</span></td></tr>
+      <tr><td>09-30</td><td>belief 消融（AgenticPay）</td><td>belief 的贡献</td><td>真实底价 +7.3；逐轮更新 −0.5；规划本身 +23.6～+27.2</td><td><span class="chip part">规划有效，更新无效</span></td></tr>
+      <tr><td>09-30</td><td>卖家换成 30B（AgenticPay）</td><td>能否迁移</td><td>BPG − 原生 +38.5（原来 +36.0）</td><td><span class="chip ok">成立</span></td></tr>
+      <tr><td>10-01</td><td>复现 OS，R / S 两种设定（Simple_Env）</td><td>我们的 belief 与 LLM 模拟器比；BPG 与 OS 比</td><td>OS 框架内换上我们的 belief：−0.011 / −0.031；BPG − OS +0.401 / +0.446</td><td><span class="chip part">BPG 赢，belief 打平</span></td></tr>
+      <tr><td>10-01</td><td>跨局折扣、重复对局重拟合（Simple_Env）</td><td>修复跨局变差</td><td>+0.047、+0.012，都不显著</td><td><span class="chip no">不成立</span></td></tr>
+      <tr><td>10-02</td><td>卖家强硬程度作为第二个隐藏变量（Simple_Env）</td><td>跨局能不能更准</td><td>离线后期误差 −24%；线上 −0.039</td><td><span class="chip no">不成立</span></td></tr>
+      <tr><td>10-02</td><td>复现 OS，R / S，卖家成本私有（NegotiationArena）</td><td>BPG 与 OS 比</td><td>BPG − OS +2.32 / +1.35；我们的模型 − LLM 模拟器 +1.33（刚好不显著）；预测误差 0.85 对 2.06</td><td><span class="chip part">BPG 赢</span></td></tr>
+      <tr><td>10-03</td><td>每个买家统一考虑所有卖家（AgenticPay）</td><td>联合 belief 与规划</td><td>−0.89；单买家多卖家任务 +4.5</td><td><span class="chip no">不成立</span></td></tr>
+      <tr><td>10-05</td><td>安全下限 + 重拟合（AgenticPay）</td><td>避免越界</td><td>−1.88；越界 3 次 → 13 次</td><td><span class="chip no">不成立</span></td></tr>
+      <tr><td>10-07</td><td><strong>E1 剂量-反应</strong>（Simple_Env）</td><td>猜得越准，得分是否越高</td><td>σ 每翻一倍 −0.018，显著；完整 − 不更新 +0.046，显著</td><td><span class="chip ok">成立</span></td></tr>
+      <tr><td>10-07</td><td><strong>E4 越界风险计入规划</strong>（AgenticPay）</td><td>减少越界，同时保住压价收益</td><td>+3.21，不显著；越界 12 次 → 4 次</td><td><span class="chip part">只减了越界</span></td></tr>
+      <tr><td>10-11</td><td><strong>补充对照：OG-Narrator、Boulware、贝叶斯买家、ASTRA</strong>（Simple_Env）</td><td>BPG 比已发表的方法好多少</td><td>BPG − OG +0.130、− 贝叶斯 +0.436、− ASTRA +0.532，都显著</td><td><span class="chip ok">成立</span></td></tr>
+      <tr><td>10-12</td><td>补跑：修正话术解析；ASTRA 换上 BPG 的猜测（Simple_Env）</td><td>结论是否稳健；ASTRA 输在哪</td><td>BPG − OG +0.124；ASTRA 换猜测后 +0.261，仍比 BPG 低 0.269</td><td><span class="chip ok">成立</span></td></tr>
+      <tr><td>10-09</td><td><strong>读话模块 + 按轮次校准</strong>（Simple_Env）</td><td>提高猜测精度，能否转化为得分</td><td>误差 −0.0074（−15%），显著；得分 +0.042，显著；校准单独无效</td><td><span class="chip ok">读话模块成立</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="prose" id="problems">
+  <h2>14. 还没解决的问题</h2>
+  <ol class="list">
+    <li><strong>猜测不够准（C2 的瓶颈）</strong>：E1 显示 planner 用得好，但完整 belief 的误差只比开局先验低 11%。真实底价能多拿 +0.077，σ = 0.05 的猜测能多拿 +0.067。读话模块又把误差降了 15%（0.0499 → 0.0425，得分 +0.042），离 σ = 0.05 的水平（0.012）还很远。</li>
+    <li><strong>猜测的把握不可信，卖家一变就估偏（C1）</strong>：Simple_Env 上“80% 把握”的区间在谈判中段只命中 62–66%（离线回放），线上第 5 次决策以后只有 56%；漏掉的几乎都是真实底价高于 90% 分位，即卖家守价时我们估低了，按轮次校准修不了。AgenticPay 上各轮覆盖率 0.72–0.88，基本合格（此前“第 6 轮以后只命中 36%”的说法已撤回，见修正记录）。NegotiationArena 直接沿用 Simple_Env 的卖家模型时，高成本卖家被估成 36 左右，实际可达 57。AgenticPay 被压价时，越界那几局的真实底价都高于我们的 90% 分位。</li>
+    <li><strong>话术的作用说不清（C3）</strong>：措辞风格对整局没有作用，训练话术也没用。唯一有效的是“如实说出另一家的报价”，样本只有 14 个任务。</li>
+    <li><strong>和 OS 的区别</strong>：我们赢在规划，不是对手模型本身。我们的模型预测更准，但把它放进 OS 的搜索里，得分差不显著。OS 会跨局适应同一个对手，我们在 Simple_Env 上做不到。</li>
+    <li><strong>卖家模型依赖训练时的卖家</strong>：定价风格不同时必须重拟合（NegotiationArena），但需要多少局新卖家的对局还没测。</li>
+    <li><strong>AgenticPay 多卖家里的越界</strong>：LLM 卖家被压急了会违反自己的底价，而我们事后识别不出来；E4 只能靠少压价来避免。</li>
+    <li><strong>方法学</strong>：
+      <ul>
+        <li>测试集被很多实验反复使用；</li>
+        <li>卖家始终是 Qwen 系列；</li>
+        <li>AgenticPay 没有独立的训练集，只能按场景组留出；</li>
+        <li>和 RLVR 还差约 0.15；</li>
+        <li>端到端强化学习只训到第 9 轮，没有收敛。</li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<section class="prose" id="fixes">
+  <h2>15. 发现并修正的问题</h2>
+  <ul>
+    <li><strong>对话泄露</strong>：早期结果里卖家的内部思考被买家看到了，这是我们评测代码的 bug。所有结果都是修正后的。</li>
+    <li><strong>模型规模</strong>：RLVR 用的是 Qwen3-30B-A3B，不是 32B；OS 主模型是 Gemini-2.5-Flash。</li>
+    <li><strong>AgenticPay 版本</strong>：已换成论文版本；之前跑在最新版上的数字不能和论文比。</li>
+    <li><strong>出价模块强化学习的优势</strong>：重跑后不稳定（+0.046 → +0.017），已修订。</li>
+    <li><strong>C2 的判定</strong>：从“在线收益不显著”更新为“换卖家测试中合并后显著（+0.034）”。</li>
+    <li><strong>BPG 跨局变差</strong>：只在 0–31 号商品上成立，已在第 11 节更正。</li>
+    <li><strong>NegotiationArena 冒烟测试时的判断过宽</strong>：一开始说“沿用的模型读不懂卖家开价”，实际只在开价接近或高于买家估值 63 时才读错，已更正。同一轮还修了两个代码问题：一个属性名覆盖了 LLM 的模型名；日志复制对象时会碰到带锁的组件。</li>
+    <li><strong>AgenticPay“后期过度自信”的说法</strong>：此前写“第 6 轮以后，80% 区间只命中 36%”。10-09 用当前的 belief 在以往全部对局（8,503 个时点，按场景组留出）上重算，各轮覆盖率 0.72–0.88；BPG 自己的对局在第 6 条消息以后为 0.92。原数字只统计了“拖到第 6 轮以后才结束的局”，样本有偏，已撤回。真正偏自信的是 Simple_Env 谈判中段。</li>
+    <li><strong>“中段过度自信”的诊断</strong>：原以为是区间太窄，于是设计了按轮次放宽的校准；结果按验证集选出来的是收窄（系数 1.3–1.5），覆盖率也没改善。线上拆开后发现，漏掉的几乎都在高的一侧，是位置偏差，不是宽度问题。校准不再采用。分析脚本里有一行写法错误导致报错，已修正，不影响统计。</li>
+    <li><strong>补充对照的两处实现问题（10-11）</strong>：一是三个经典对照组的话术解析照搬原版、要求固定前缀，Qwen 常常不写，约 62% 的轮次用了兜底句；修正后重跑，得分基本不变。二是 ASTRA 的卖家最低价估计被移植时设的上限（预算的 0.95）截住；补跑时换上 BPG 的猜测，单独测出了这一步的影响。另外有一次补跑因为别人刚好在同一张卡上加载服务而显存不足，等待器已改为“连续两次检查都空闲才占用”。</li>
+    <li><strong>AgenticPay sequential 任务的输入</strong>：最初的逐对 BPG 把多个卖家拼接后的对话当作一条来读，回复里也不点名卖家；联合版已改正（56 个多卖家任务里 48 个是 sequential）。</li>
+    <li><strong>安全下限的设想</strong>：原以为“不低于猜测的 30% 分位”能挡住越界，查明越界都是卖家自己报低、而我们的猜测本身就偏低后，事先写明“不会生效”，实测也一次没触发。</li>
+    <li><strong>GPU 与运行</strong>：GPU 0 有不可纠正的显存错误；GPU 4 被他人占用过；少数任务因请求超时中断，都已补齐。所有结论只用补齐后的完整数据。</li>
+  </ul>
+</section>
+
+<section class="prose" id="next">
+  <h2>16. 接下来要做的事</h2>
+  <p><strong>已完成</strong>：读话模块并入默认 belief（10-09）；补充 OG-Narrator、经典让步、贝叶斯买家、ASTRA 四个对照（10-11、10-12，第 7 节）。<strong>正在做</strong>：Simple_Env 多卖家版（1 个买家同时对 3 个卖家、总共只能发 7 条消息），比较单体 LLM、OG-Narrator、BPG 每个卖家单独谈、BPG 联合规划、CANO 式统一上限。目前没有找到买家一侧的现成方法，这个设置是空位。按优先级：</p>
+  <div class="tbl"><table>
+    <thead><tr><th>优先级</th><th>要做的事</th><th>为了证明什么</th><th>判据（运行前写定）</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip no">P0-1</span></td><td><strong>继续提高猜测精度</strong>：修“卖家守价时把底价估低”，让“不让步、重复同一要价”在似然里更强地推高底价估计（Simple_Env，读话模块已并入）</td><td>C2、C1</td><td>误差下降，得分按 E1 的曲线上升（误差每降 0.01，约 +0.02）</td></tr>
+      <tr><td><span class="chip no">P0-4</span></td><td><strong>多卖家版（进行中）</strong>：1 个买家对 3 个卖家，按 2607.05863 的设定镜像</td><td>联合猜测和规划的价值</td><td>BPG 联合 − BPG 单独谈 &gt; 0；BPG 联合 − 其他对照 &gt; 0</td></tr>
+      <tr><td><span class="chip no">P0-2</span></td><td><strong>最终确认</strong>：930 件商品分 5 折交叉拟合，只评测主结论，跑一次</td><td>所有主结论；解决测试集复用</td><td>BPG − 单体、BPG − OS、完整 − 不更新的方向和显著性不变</td></tr>
+      <tr><td><span class="chip no">P0-3</span></td><td><strong>换一个卖家模型家族</strong>（非 Qwen）复现，分直接迁移和用 128 局重拟合两种</td><td>泛化</td><td>主结论方向不变</td></tr>
+      <tr><td><span class="chip part">P1-1</span></td><td>拆解 OS：把我们的最优出价放进 OS 的候选；计算量相同时再比</td><td>和 OS 的区别</td><td>说明优势来自规划，而不是模拟器</td></tr>
+      <tr><td><span class="chip part">P1-2</span></td><td>新卖家需要多少局：在 NegotiationArena 上用 0 / 32 / 128 / 512 局重拟合</td><td>卖家模型的迁移</td><td>得分随局数上升的曲线</td></tr>
+      <tr><td><span class="chip part">P1-3</span></td><td>NegotiationArena 上的“更新 vs 不更新”，最好禁止卖家说出成本</td><td>C2</td><td>更新 − 不更新 &gt; 0</td></tr>
+      <tr><td><span class="chip part">P1-4</span></td><td>话术拆开“信息”和“风格”：同一个价格计划下，比较带论据、只有风格、极简三种</td><td>C3</td><td>带信息的话术在整局上显著更好</td></tr>
+      <tr><td><span class="chip part">P1-5</span></td><td>AgenticPay 越界：用卖家话里的信号识别越界报价；风险项的权重按场景组交叉验证</td><td>保住压价收益（有效局约 +11）</td><td>越界少、有效局得分不降</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>建议不再投入</strong>：</p>
+  <ul>
+    <li>跨局的卖家强硬程度这个第二隐藏变量；</li>
+    <li>用强化学习训练话术风格；</li>
+    <li>以猜测分位数做安全下限；</li>
+    <li>按轮次统一放宽或收窄 belief（校准）；</li>
+    <li>在线接入 30B 读话模块（验证集上不优于 TF-IDF，且要单独占一张 GPU）。</li>
+  </ul>
+  <p>“跨局变差”只出现在 0–31 号商品上，建议写进局限；和 RLVR 的差距也不是证明主张所必需的。</p>
+</section>
+
+<section class="prose" id="discuss">
+  <h2>17. 想和老师讨论的问题</h2>
+  <div class="two">
+    <div class="card"><h3>贡献怎么定位</h3><p>两个环境和 OS 对比都显示，最稳的贡献是“有校准的对手模型 + 规划”，以及“规划会钻对手模型的空子，需要用自己的对局修正”。论文要不要以此为主线，把逐轮更新 belief 作为其中一个组件？</p></div>
+    <div class="card"><h3>和 OS 的关系</h3><p>Simple_Env 和 NegotiationArena 上 BPG 都好于 OS；我们的模型预测更准，但放进 OS 的搜索里收益小；OS 会随局数进步。论文里是正面比较两种方法，还是突出“有校准的对手模型 + 规划”比“LLM 模拟对手 + 多采样”更省、更准？</p></div>
+    <div class="card"><h3>资源投在哪</h3><p>E1 给出了量化目标：猜测误差每降 0.01，得分约升 0.02；读话模块已经兑现一次（误差 −15%，得分 +0.042）。下一步是继续修“守价时估低”，还是先做最终确认和换卖家模型复现，把已有结论坐实？</p></div>
+    <div class="card"><h3>新意的边界</h3><p>“代码定价、LLM 说话”已有 OG-Narrator 等先例，“LLM 读话 + 贝叶斯”也有 2026 年的两篇（多方多议题、CaSiNo）。我们能站住的是：对底价有校准的猜测、学到的卖家反应模型、因果证据（E1），以及同样锁价下高出 OG-Narrator 0.12。论文要不要把多卖家（买家一侧还没人做）作为第二个重点？</p></div>
+    <div class="card"><h3>AgenticPay 的定位</h3><p>BPG 高 36–38 分，换卖家也成立，但主要来自规划，而且论文自己的 Qwen3-14B 数字复现不了。它适合当主实验，还是“框架可迁移”的补充实验？</p></div>
+  </div>
+</section>
+
+<section class="prose" id="glossary">
+  <h2>18. 术语表</h2>
+  <div class="gloss-group">框架和模块</div>
+  <dl class="gloss">
+    <dt>BPG</dt><dd>belief–planner–generator：猜底价、做决定、说话三个模块分开。</dd>
+    <dt>belief</dt><dd>买家对卖家底价（成本）的猜测，用概率分布表示。</dd>
+    <dt>先验 / 后验</dt><dd>开局时只根据标价、品类给出的初始猜测 / 看到对话之后更新过的猜测。</dd>
+    <dt>卖家反应模型</dt><dd>从对局数据训练的统计模型，预测卖家对某个出价接受、还价、拒绝、走人的概率。</dd>
+    <dt>决策论 planner（DT）</dt><dd>纯数学的出价模块：枚举出价计划，用卖家反应模型算期望得分，选最高的。</dd>
+    <dt>generator / 动作锁</dt><dd>把决定写成话；价格和动作由代码写入，LLM 改不了。</dd>
+    <dt>单体 LLM</dt><dd>一个 LLM 一次性想、说、出价，对照组。</dd>
+  </dl>
+  <div class="gloss-group">对照组和设定</div>
+  <dl class="gloss">
+    <dt>带噪声的神谕</dt><dd>把真实底价加上一个已知大小的误差再交给 planner，用来精确控制猜测的准确度（E1）。</dd>
+    <dt>剂量-反应</dt><dd>“给得越多，效果越大”的关系。这里指猜测越准，得分越高。</dd>
+    <dt>读话模块</dt><dd>一个文本分类器，读卖家的回复，判断“我们的出价是否已经高于卖家成本”，作为 belief 的一个额外证据。</dd>
+    <dt>按轮次校准</dt><dd>按已看到的卖家消息条数，把 belief 统一放宽或收窄，系数在验证商品上选。</dd>
+    <dt>位置偏差</dt><dd>猜测整体偏向一侧（这里是把底价估低），和“区间太窄或太宽”是两回事。</dd>
+    <dt>OG-Narrator</dt><dd>2024 年的买家方法：代码按固定曲线出价（预算的 0.5 倍升到 1 倍），LLM 只负责把价格说出来。</dd>
+    <dt>ASTRA</dt><dd>2025 年的谈判方法：LLM 判断对方态度，线性规划给候选报价，LLM 模拟对方接受概率后挑选。原版用于三种物资的分配谈判。</dd>
+    <dt>Boulware 让步</dt><dd>经典的按时间让步策略：前期几乎不让，临近结束才大幅让步。</dd>
+    <dt>Zeng &amp; Sycara 贝叶斯买家</dt><dd>1998 年的经典方法：根据“卖家报价一般比底价高多少”的经验，用贝叶斯规则更新对底价的猜测。</dd>
+    <dt>分位数损失</dt><dd>衡量一个概率猜测准不准：看它的 10%、50%、90% 分位离真实值有多远，越小越准。</dd>
+    <dt>越界成交</dt><dd>成交价低于卖家自己的底价。卖家（LLM）被压急时会答应，但 AgenticPay 的规则把它算作买家失败。</dd>
+    <dt>R / S 设定</dt><dd>R：同一对买卖双方连谈 20 局，双方都记得之前的局；S：20 局彼此独立，每局都从零开始。</dd>
+    <dt>ZUP</dt><dd>NegotiationArena 游戏里的货币单位。买家得分 = 63 − 成交价。</dd>
+    <dt>强硬程度（τ）</dt><dd>第二个隐藏变量，描述卖家比“按底价推算”更不肯让步的程度，和底价一起推断。</dd>
+    <dt>联合 belief</dt><dd>一个买家对所有卖家的底价一起推断，用一个共同的价位把它们联系起来。</dd>
+    <dt>神谕（oracle）</dt><dd>直接把卖家真实底价告诉 planner，只用来测“猜得完全准时最多能拿多少”。</dd>
+    <dt>冻结 belief</dt><dd>只用开局的初始猜测，之后不更新。</dd>
+    <dt>同价格测试</dt><dd>固定价格，只换措辞，看卖家反应有什么不同。</dd>
+    <dt>卖家人设</dt><dd>RLVR 论文里的三种卖家：哀求型（begging）、辱骂型（insulting）、强硬型（unyielding），用来测换卖家后的表现。</dd>
+    <dt>R / S / Rb</dt><dd>和同一个卖家连谈 20 局、双方都记得之前的局 / 每局从零开始 / 只有买家记得之前的局。</dd>
+    <dt>OS（Opponent Simulation）</dt><dd>先让 LLM 写出几个候选出价，再让另一个 LLM 扮演卖家把每个候选模拟到局末，选最好的。</dd>
+    <dt>on-policy 数据</dt><dd>用我们自己的策略打出来的对局。</dd>
+    <dt>optimizer's curse</dt><dd>对着有误差的模型做优化，结果会专门挑模型高估的地方。</dd>
+  </dl>
+  <div class="gloss-group">分数和指标</div>
+  <dl class="gloss">
+    <dt>reward（Simple_Env）</dt><dd>(预算 − 成交价) / (预算 − 成本)；没谈成 0，违规 −1。</dd>
+    <dt>BuyerScore / Global</dt><dd>AgenticPay 的买家得分（0–100）/ 双方分得均匀时最高的整体得分。</dd>
+    <dt>CRPS</dt><dd>整个猜测分布离真实值有多远，0 最好。</dd>
+    <dt>80% 区间覆盖率</dt><dd>“80% 把握”的区间实际命中的比例，理想是 80%。</dd>
+    <dt>95% 置信区间 / 显著</dt><dd>重抽样算出的差值范围；整个区间在 0 的一侧叫显著。</dd>
+    <dt>first-128 × 4</dt><dd>数据文件里前 128 件商品作测试集，每件跑 4 局，共 512 局。</dd>
+  </dl>
+  <div class="gloss-group">训练</div>
+  <dl class="gloss">
+    <dt>SFT / 蒸馏</dt><dd>监督微调 / 让 LLM planner 模仿决策论 planner，作为强化学习的起点。</dd>
+    <dt>LoRA</dt><dd>在大模型上加一小组可训练参数（约 0.04%），原模型不动。</dd>
+    <dt>GRPO</dt><dd>同一件商品跑一组对局，比组内平均好的决定被加强，差的被减弱。</dd>
+    <dt>Qwen3-30B-A3B</dt><dd>混合专家模型，总参数 30B，每次只用 3B。</dd>
+  </dl>
+</section>
+
+<footer class="prose">
+  数据来源：<code>docs/shared/2026-10-02_BPG实验全程报告_CN.md</code> 及其引用的各阶段报告和运行目录。时间均为 UTC。
+</footer>
+</main>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(parent, x, y, s, attrs) {
+    const t = el("text", Object.assign({ x: x, y: y, "font-size": 13, style: "fill: var(--muted)", "font-family": "IBM Plex Mono, ui-monospace, monospace" }, attrs || {}), parent);
+    t.textContent = s;
+    return t;
+  }
+  function legend(id, items) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    items.forEach(function (it) {
+      const span = document.createElement("span");
+      const i = document.createElement("i");
+      i.style.background = it.color;
+      if (it.dash) i.style.background = "repeating-linear-gradient(90deg, " + it.color + " 0 4px, transparent 4px 7px)";
+      span.appendChild(i);
+      span.appendChild(document.createTextNode(it.name));
+      box.appendChild(span);
+    });
+  }
+
+  function lineChart(opts) {
+    const svg = document.getElementById(opts.id);
+    const W = 640, H = 300, L = 56, R = 150, T = 14, B = 44;
+    const pw = W - L - R, ph = H - T - B;
+    const xs = opts.x, xmin = xs[0], xmax = xs[xs.length - 1];
+    const X = function (v) { return L + (v - xmin) / (xmax - xmin) * pw; };
+    const Y = function (v) { return T + (opts.ymax - v) / (opts.ymax - opts.ymin) * ph; };
+    opts.yticks.forEach(function (v) {
+      el("line", { x1: L, x2: L + pw, y1: Y(v), y2: Y(v), style: "stroke: var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, L - 8, Y(v) + 4, opts.yfmt(v), { "text-anchor": "end" });
+    });
+    if (opts.zero !== undefined) {
+      el("line", { x1: L, x2: L + pw, y1: Y(opts.zero), y2: Y(opts.zero), style: "stroke: var(--faint)", "stroke-width": 1 }, svg);
+    }
+    xs.forEach(function (v) { txt(svg, X(v), H - B + 20, String(v), { "text-anchor": "middle" }); });
+    txt(svg, L + pw / 2, H - 6, opts.xlabel, { "text-anchor": "middle", "font-family": "Noto Sans SC, sans-serif" });
+    opts.series.forEach(function (s) {
+      const pts = s.values.map(function (v, i) { return [X(xs[i]), Y(v)]; });
+      el("polyline", { points: pts.map(function (p) { return p.join(","); }).join(" "), fill: "none", style: "stroke: " + s.color, "stroke-width": s.width || 2.2, "stroke-dasharray": s.dash || "none", "stroke-linejoin": "round" }, svg);
+      pts.forEach(function (p, i) {
+        const last = i === pts.length - 1;
+        el("circle", { cx: p[0], cy: p[1], r: last ? 4.2 : 2.6, style: "fill: " + s.color + "; stroke: var(--surface)", "stroke-width": 1.2 }, svg);
+      });
+      const lp = pts[pts.length - 1];
+      const ly = lp[1] + (s.labelDy || 0) + 4;
+      txt(svg, lp[0] + 9, ly, s.endLabel, { style: "fill: " + s.color, "font-weight": 500 });
+    });
+  }
+
+  // C1: CRPS by number of seller messages seen
+  const c1 = [
+    { name: "只用开局信息（先验）", color: "var(--grey-bar)", values: [0.114, 0.114, 0.114, 0.116, 0.118, 0.133, 0.158], endLabel: "先验 0.158" },
+    { name: "只用动作", color: "var(--faint)", dash: "5 4", values: [0.114, 0.112, 0.106, 0.102, 0.096, 0.088, 0.098], endLabel: "只用动作 0.098" },
+    { name: "动作 + 话语（我们的方法）", color: "var(--accent)", width: 3, values: [0.114, 0.105, 0.095, 0.088, 0.079, 0.064, 0.057], endLabel: "我们 0.057" },
+    { name: "LLM 直接给出分布", color: "var(--bad)", values: [0.235, 0.218, 0.194, 0.172, 0.123, 0.123, 0.138], endLabel: "LLM 直接 0.138" }
+  ];
+  legend("crps-legend", c1.map(function (s) { return { name: s.name, color: s.color, dash: !!s.dash }; }));
+  lineChart({ id: "crps-chart", x: [0, 1, 2, 3, 4, 5, 6], ymin: 0.04, ymax: 0.24, yticks: [0.05, 0.10, 0.15, 0.20],
+    yfmt: function (v) { return v.toFixed(2); }, xlabel: "已看到的卖家消息条数", series: c1 });
+
+  // RL training curves (training-rollout means on the same items)
+  const rl = [
+    { name: "BPG：只训练出价模块", color: "var(--accent)", width: 3, values: [0.476, 0.515, 0.555, 0.606, 0.553, 0.594, 0.564, 0.615], endLabel: "BPG 0.615" },
+    { name: "单体：端到端训练整个 LLM", color: "var(--bad)", values: [-0.005, -0.028, 0.026, 0.011, 0.026, 0.087, 0.083, 0.210, 0.298], endLabel: "单体 0.298" }
+  ];
+  legend("rl-legend", rl.map(function (s) { return { name: s.name, color: s.color }; }));
+  (function () {
+    const svg = document.getElementById("rl-chart");
+    const W = 640, H = 300, L = 56, R = 150, T = 14, B = 44, pw = W - L - R, ph = H - T - B;
+    const xs = [0, 1, 2, 3, 4, 5, 6, 7, 8], ymin = -0.1, ymax = 0.7;
+    const X = function (v) { return L + v / 8 * pw; };
+    const Y = function (v) { return T + (ymax - v) / (ymax - ymin) * ph; };
+    [0.0, 0.2, 0.4, 0.6].forEach(function (v) {
+      el("line", { x1: L, x2: L + pw, y1: Y(v), y2: Y(v), style: "stroke: " + (v === 0 ? "var(--faint)" : "var(--line)"), "stroke-width": 1 }, svg);
+      txt(svg, L - 8, Y(v) + 4, v.toFixed(1), { "text-anchor": "end" });
+    });
+    xs.forEach(function (v) { txt(svg, X(v), H - B + 20, String(v), { "text-anchor": "middle" }); });
+    txt(svg, L + pw / 2, H - 6, "训练轮次（iteration）", { "text-anchor": "middle", "font-family": "Noto Sans SC, sans-serif" });
+    rl.forEach(function (s) {
+      const pts = s.values.map(function (v, i) { return [X(i), Y(v)]; });
+      el("polyline", { points: pts.map(function (p) { return p.join(","); }).join(" "), fill: "none", style: "stroke: " + s.color, "stroke-width": s.width || 2.2, "stroke-linejoin": "round" }, svg);
+      pts.forEach(function (p, i) {
+        el("circle", { cx: p[0], cy: p[1], r: i === pts.length - 1 ? 4.2 : 2.6, style: "fill: " + s.color + "; stroke: var(--surface)", "stroke-width": 1.2 }, svg);
+      });
+      const lp = pts[pts.length - 1];
+      txt(svg, lp[0] + 9, lp[1] + 4, s.endLabel, { style: "fill: " + s.color, "font-weight": 500 });
+    });
+  })();
+
+  // Simple_Env leaderboard (first-128 x 4)
+  (function () {
+    const svg = document.getElementById("lb-chart");
+    const rows = [
+      { label: "论文 prompt 未训练（我们复现）", v: -0.001, color: "var(--grey-bar)" },
+      { label: "单体 LLM，同预算强化学习", v: 0.210, color: "var(--bad)" },
+      { label: "论文：gpt-5.4-high 零样本", v: 0.402, color: "var(--paper)" },
+      { label: "BPG 不训练（决策论 planner）", v: 0.565, color: "var(--accent)" },
+      { label: "BPG + 训练出价模块（it8）", v: 0.611, color: "var(--accent)" },
+      { label: "论文：RLVR 训练后的 30B", v: 0.766, color: "var(--paper)" }
+    ];
+    const W = 640, L = 232, R = 60, T = 10, rowH = 40, pw = W - L - R, vmax = 0.8;
+    const X = function (v) { return L + Math.max(v, 0) / vmax * pw; };
+    [0, 0.2, 0.4, 0.6, 0.8].forEach(function (v) {
+      el("line", { x1: X(v), x2: X(v), y1: T, y2: T + rows.length * rowH, style: "stroke: var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, X(v), T + rows.length * rowH + 18, v.toFixed(1), { "text-anchor": "middle" });
+    });
+    rows.forEach(function (r, i) {
+      const y = T + i * rowH + 9;
+      txt(svg, L - 10, y + 15, r.label, { "text-anchor": "end", "font-family": "Noto Sans SC, sans-serif", style: "fill: var(--ink)" });
+      const w = Math.max(X(r.v) - L, 2);
+      el("rect", { x: L, y: y, width: w, height: 22, rx: 3, style: "fill: " + r.color }, svg);
+      txt(svg, L + w + 8, y + 15, (r.v < 0 ? "−" : "") + Math.abs(r.v).toFixed(3), { style: "fill: var(--ink)", "font-weight": 500 });
+    });
+    svg.setAttribute("viewBox", "0 0 640 " + (T + rows.length * rowH + 30));
+  })();
+
+  // AgenticPay waterfall (arm means, BuyerScore)
+  (function () {
+    const svg = document.getElementById("wf-chart");
+    const rows = [
+      { label: "原生 Qwen3-14B 买方", a: 0, b: 38.7, color: "var(--grey-bar)", val: "38.7" },
+      { label: "+ 代码精确接受卖家要价", a: 38.7, b: 47.4, color: "var(--faint)", val: "+8.7 → 47.4" },
+      { label: "+ 用卖家反应模型规划", a: 47.4, b: 64.3, color: "var(--accent)", val: "+16.9 → 64.3" },
+      { label: "+ 用自己的对局修正模型", a: 64.3, b: 74.7, color: "var(--accent)", val: "+10.4 → 74.7" },
+      { label: "BPG 合计", a: 0, b: 74.7, color: "var(--accent)", val: "74.7", strong: true }
+    ];
+    const W = 640, L = 196, R = 110, T = 12, rowH = 42, pw = W - L - R, vmax = 80;
+    const X = function (v) { return L + v / vmax * pw; };
+    const bottom = T + rows.length * rowH;
+    [0, 20, 40, 60, 80].forEach(function (v) {
+      el("line", { x1: X(v), x2: X(v), y1: T, y2: bottom, style: "stroke: var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, X(v), bottom + 18, String(v), { "text-anchor": "middle" });
+    });
+    el("line", { x1: X(47.6), x2: X(47.6), y1: T - 4, y2: bottom, style: "stroke: var(--paper)", "stroke-width": 1.5, "stroke-dasharray": "4 4" }, svg);
+    txt(svg, X(47.6) + 4, bottom + 36, "论文 Qwen3-14B 47.6", { style: "fill: var(--paper)", "font-family": "Noto Sans SC, sans-serif", "font-size": 12 });
+    rows.forEach(function (r, i) {
+      const y = T + i * rowH + 9;
+      txt(svg, L - 10, y + 15, r.label, { "text-anchor": "end", "font-family": "Noto Sans SC, sans-serif", style: "fill: var(--ink)", "font-weight": r.strong ? 700 : 400 });
+      el("rect", { x: X(r.a), y: y, width: X(r.b) - X(r.a), height: 22, rx: 3, style: "fill: " + r.color, opacity: r.strong ? 1 : 0.9 }, svg);
+      if (i > 0 && i < rows.length - 1) {
+        el("line", { x1: X(r.a), x2: X(r.a), y1: y - 20, y2: y, style: "stroke: var(--faint)", "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
+      }
+      txt(svg, X(r.b) + 8, y + 15, r.val, { style: "fill: var(--ink)", "font-weight": 500 });
+    });
+    svg.setAttribute("viewBox", "0 0 640 " + (bottom + 46));
+  })();
+
+  // grouped horizontal bars (two series per group)
+  function groupedBars(id, legendId, groups, series, vmax, ticks, dec) {
+    const vd = dec === undefined ? 3 : dec, td = dec === undefined ? 1 : 0;
+    const svg = document.getElementById(id);
+    legend(legendId, series);
+    const W = 640, L = 196, R = 70, T = 10, barH = 17, gap = 4, groupGap = 20, pw = W - L - R;
+    const X = function (v) { return L + Math.max(v, 0) / vmax * pw; };
+    const groupH = series.length * (barH + gap) - gap;
+    const bottom = T + groups.length * (groupH + groupGap) - groupGap;
+    ticks.forEach(function (v) {
+      el("line", { x1: X(v), x2: X(v), y1: T, y2: bottom, style: "stroke: var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, X(v), bottom + 18, v.toFixed(td), { "text-anchor": "middle" });
+    });
+    groups.forEach(function (g, gi) {
+      const y0 = T + gi * (groupH + groupGap);
+      txt(svg, L - 10, y0 + groupH / 2 + 5, g.label, { "text-anchor": "end", "font-family": "Noto Sans SC, sans-serif", style: "fill: var(--ink)" });
+      series.forEach(function (s, si) {
+        const y = y0 + si * (barH + gap), v = g.values[si], w = Math.max(X(v) - L, 2);
+        el("rect", { x: L, y: y, width: w, height: barH, rx: 3, style: "fill: " + s.color }, svg);
+        txt(svg, L + w + 6, y + 13, v.toFixed(vd), { style: "fill: var(--ink)", "font-size": 12 });
+      });
+    });
+    svg.setAttribute("viewBox", "0 0 640 " + (bottom + 30));
+  }
+
+  groupedBars("shift-chart", "shift-legend", [
+    { label: "中性卖家", values: [0.594, 0.556] },
+    { label: "哀求型卖家", values: [0.509, 0.473] },
+    { label: "辱骂型卖家", values: [0.326, 0.295] },
+    { label: "强硬型卖家", values: [0.072, 0.042] }
+  ], [{ name: "逐轮更新底价猜测", color: "var(--accent)" }, { name: "冻结在开局猜测", color: "var(--grey-bar)" }], 0.7, [0, 0.2, 0.4, 0.6]);
+
+  groupedBars("os-chart", "os-legend", [
+    { label: "LLM 基线", values: [0.015, 0.042] },
+    { label: "OS（LLM 扮演卖家）", values: [0.153, 0.144] },
+    { label: "OS + 我们的 belief", values: [0.142, 0.114] },
+    { label: "BPG（我们的完整方法）", values: [0.554, 0.590] }
+  ], [{ name: "R：和同一卖家连谈 20 局", color: "var(--accent)" }, { name: "S：每局从零开始", color: "var(--grey-bar)" }], 0.7, [0, 0.2, 0.4, 0.6]);
+
+  groupedBars("arena-chart", "arena-legend", [
+    { label: "LLM 买家", values: [17.38, 16.11] },
+    { label: "OS（LLM 扮演卖家）", values: [19.21, 17.27] },
+    { label: "OS 候选 + 我们的模型", values: [20.54, 17.95] },
+    { label: "BPG（Arena 重拟合）", values: [21.53, 18.62] },
+    { label: "BPG（沿用旧模型）", values: [20.34, 15.89] }
+  ], [{ name: "R：和同一卖家连谈 20 局", color: "var(--accent)" }, { name: "S：每局从零开始", color: "var(--grey-bar)" }], 25, [0, 5, 10, 15, 20, 25], 2);
+
+  // E1: score vs belief error under the same planner (noisy-oracle family, the three real beliefs, fitted line)
+  (function () {
+    const svg = document.getElementById("e1-chart");
+    if (!svg) return;
+    legend("e1-legend", [{ name: "带噪声的神谕（误差可控）", color: "var(--accent)" }, { name: "真实 belief", color: "var(--warn)" },
+                         { name: "线性拟合", color: "var(--faint)", dash: true }]);
+    const W = 640, H = 300, L = 56, R = 70, T = 18, B = 46, pw = W - L - R, ph = H - T - B;
+    const xmax = 0.06, ymin = 0.52, ymax = 0.68;
+    const X = function (v) { return L + v / xmax * pw; };
+    const Y = function (v) { return T + (ymax - v) / (ymax - ymin) * ph; };
+    [0.54, 0.58, 0.62, 0.66].forEach(function (v) {
+      el("line", { x1: L, x2: L + pw, y1: Y(v), y2: Y(v), style: "stroke: var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, L - 8, Y(v) + 4, v.toFixed(2), { "text-anchor": "end" });
+    });
+    [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06].forEach(function (v) { txt(svg, X(v), H - B + 20, v.toFixed(2), { "text-anchor": "middle" }); });
+    txt(svg, L + pw / 2, H - 8, "belief 误差（分位数损失，越小越准）", { "text-anchor": "middle", "font-family": "Noto Sans SC, sans-serif" });
+    el("line", { x1: X(0), y1: Y(0.675), x2: X(0.06), y2: Y(0.675 - 2.16 * 0.06), style: "stroke: var(--faint)", "stroke-width": 1.4, "stroke-dasharray": "5 4" }, svg);
+    const fam = [[0.0017, 0.666, "神谕"], [0.0124, 0.656, "σ=0.05"], [0.0240, 0.619, "σ=0.10"], [0.0411, 0.586, "σ=0.20"]];
+    el("polyline", { points: fam.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" "), fill: "none", style: "stroke: var(--accent)", "stroke-width": 2.2 }, svg);
+    fam.forEach(function (p, i) {
+      el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 4, style: "fill: var(--accent); stroke: var(--surface)", "stroke-width": 1.2 }, svg);
+      const last = i === fam.length - 1;
+      txt(svg, X(p[0]) + (last ? -8 : 8), Y(p[1]) - 9, p[2] + " " + p[1].toFixed(3),
+          { style: "fill: var(--accent)", "font-size": 12, "text-anchor": last ? "end" : "start" });
+    });
+    [[0.0498, 0.589, "完整 0.589"], [0.0519, 0.567, "只看动作 0.567"], [0.0560, 0.543, "不更新 0.543"]].forEach(function (p) {
+      el("rect", { x: X(p[0]) - 4.5, y: Y(p[1]) - 4.5, width: 9, height: 9, style: "fill: var(--warn)" }, svg);
+      txt(svg, X(p[0]) + 9, Y(p[1]) + 4, p[2], { style: "fill: var(--warn)", "font-size": 12 });
+    });
+  })();
+})();
+</script>

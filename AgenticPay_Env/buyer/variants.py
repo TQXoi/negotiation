@@ -50,6 +50,15 @@ BUYER_VARIANTS: Dict[str, BuyerVariantSpec] = {
         source="style prompting / anchoring baseline",
         description="Firm/dominant anchoring style prompt.",
     ),
+    "locked_price_planner": BuyerVariantSpec(
+        name="locked_price_planner",
+        family="planner",
+        source="portable belief-planner structure with a hard action lock",
+        description=(
+            "Native buyer for the envelope; the price is overwritten by a measured-surface "
+            "concession policy. Every other AgenticPay variant lets the model pick the number."
+        ),
+    ),
     "rule_offer_generator": BuyerVariantSpec(
         name="rule_offer_generator",
         family="planner",

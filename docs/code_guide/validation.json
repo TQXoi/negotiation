@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-03",
+  "scope": "offline tests after local archival; no model/API calls",
+  "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
+  "versions": {
+    "numpy": "1.26.4",
+    "sklearn": "1.5.2",
+    "openai": "0.28.0"
+  },
+  "tests": [
+    {
+      "test": "tests/test_agenticpay_evaluation_score.py",
+      "exit": 0,
+      "output": "..                                                                       [100%]\n2 passed in 0.17s\n"
+    },
+    {
+      "test": "tests/test_agenticpay_runner_instrumentation.py",
+      "exit": 0,
+      "output": "............                                                             [100%]\n12 passed in 1.76s\n"
+    },
+    {
+      "test": "tests/test_agorabench_bpg_20261124.py",
+      "exit": 0,
+      "output": "...                                                                      [100%]\n3 passed in 1.12s\n"
+    },
+    {
+      "test": "tests/test_anl_continuation_20261104.py",
+      "exit": 0,
+      "output": "....                                                                     [100%]\n4 passed in 2.45s\n"
+    },
+    {
+      "test": "tests/test_anl_fitted_20261104.py",
+      "exit": 0,
+      "output": "....                                                                     [100%]\n4 passed in 2.66s\n"
+    },
+    {
+      "test": "tests/test_anl_refinement_20261104.py",
+      "exit": 0,
+      "output": "...                                                                      [100%]\n3 passed in 1.65s\n"
+    },
+    {
+      "test": "tests/test_ap_action_repair_20261120.py",
+      "exit": 0,
+      "output": "........                                                                 [100%]\n8 passed in 0.42s\n"
+    },
+    {
+      "test": "tests/test_ap_action_repair_runner_20261120.py",
+      "exit": 0,
+      "output": "...                                                                      [100%]\n3 passed in 0.26s\n"
+    },
+    {
+      "test": "tests/test_ap_information_ablation_20261119.py",
+      "exit": 0,
+      "output": ".....                                                                    [100%]\n5 passed in 0.48s\n"
+    },
+    {
+      "test": "tests/test_ap_simpleenv_seller_20261124.py",
+      "exit": 0,
+      "output": ".....                                                                    [100%]\n5 passed in 5.89s\n"
+    },
+    {
+      "test": "tests/test_bpg_online.py",
+      "exit": 0,
+      "output": ".....                                                                    [100%]\n5 passed in 2.48s\n"
+    },
+    {
+      "test": "tests/test_bpg_online_search.py",
+      "exit": 0,
+      "output": ".....                                                                    [100%]\n5 passed in 1.78s\n"
+    },
+    {
+      "test": "tests/test_concession_20261124.py",
+      "exit": 0,
+      "output": "...........                                                              [100%]\n11 passed in 0.78s\n"
+    },
+    {
+      "test": "tests/test_concession_v2_20261125.py",
+      "exit": 0,
+      "output": "........                                                                 [100%]\n8 passed in 0.86s\n"
+    },
+    {
+      "test": "tests/test_concession_v3_20261125.py",
+      "exit": 0,
+      "output": ".....                                                                    [100%]\n5 passed in 2.38s\n"
+    },
+    {
+      "test": "tests/test_frontier_components_20261128.py",
+      "exit": 0,
+      "output": "......                                                                   [100%]\n6 passed in 6.02s\n"
+    },
+    {
+      "test": "tests/test_ladder_20261123.py",
+      "exit": 0,
+      "output": "..........                                                               [100%]\n=============================== warnings summary ===============================\ntests/test_ladder_20261123.py: 30 warnings\n  /work5/qixint/miniconda3/envs/research/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:455: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.\n    opt_res = optimize.minimize(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n10 passed, 30 warnings in 24.56s\n"
+    },
+    {
+      "test": "tests/test_prompt_method_baselines_20261126.py",
+      "exit": 0,
+      "output": "....                                                                     [100%]\n4 passed in 1.76s\n"
+    },
+    {
+      "test": "tests/test_threshold_20261123.py",
+      "exit": 0,
+      "output": "............                                                             [100%]\n12 passed in 2.99s\n"
+    },
+    {
+      "test": "tests/test_walk_hazard_20261124.py",
+      "exit": 0,
+      "output": "......                                                                   [100%]\n6 passed in 0.95s\n"
+    },
+    {
+      "test": "tests/marketplace",
+      "exit": 0,
+      "output": ".........................                                                [100%]\n25 passed in 2.29s\n/work5/qixint/venvs/magentic-bpg/lib/python3.11/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+    }
+  ],
+  "passed": 146,
+  "failed_suites": [],
+  "active_code_files": 398,
+  "archived_files": 400,
+  "archive_hashes_verified": true,
+  "restore_roundtrip_verified": true,
+  "numeric_prior_loader_equality": true,
+  "limitations": [
+    "No live negotiation or paid model calls",
+    "Marketplace tested in its dedicated existing venv; research has legacy OpenAI SDK",
+    "External ANL/AP tests may use existing local pinned upstreams; bundle isolation checked separately"
+  ],
+  "bundle_isolation": {
+    "directory": "/tmp/bpg_bundle_isolated_20261203",
+    "core_tests_passed": 62,
+    "marketplace_tests_passed": 25,
+    "artifact_instantiation": {
+      "variants": [
+        "bpgCZ",
+        "bpgCZ2",
+        "bpgCZ3",
+        "bpgCF",
+        "bpgCF2",
+        "bpgCF3",
+        "bpgF_dt_rc_full",
+        "bpgF_dt_reader",
+        "bpgF_dt_cal",
+        "bpgF_dt_reader_cal",
+        "bpgA_dt"
+      ],
+      "project_modules": 60,
+      "network_blocked": true,
+      "all_project_imports_inside_bundle": true
+    },
+    "agenticpay_task_selection_dry_run": true,
+    "bundled_mit_upstream_imports_network_blocked": true,
+    "python_ast_all_published_sources": true,
+    "guide_links_checked": true,
+    "credential_pattern_scan": "no matches; filename/content scan is not a formal security audit"
+  }
+}

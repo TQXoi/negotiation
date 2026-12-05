@@ -1,0 +1,3555 @@
+{
+  "status": "PASS",
+  "volumes": [
+    {
+      "file": "/work5/qixint/negotiation_final/code_review_export/01_repo_map_protocol_and_z3_controller.txt",
+      "bytes": 4573022,
+      "KB": 4573.022,
+      "KiB": 4465.842,
+      "source_blocks": 183,
+      "ast_definitions": 1504,
+      "sha256": "f640c4e15556959b9aeda3eecf67eeb130d6ef6ecf9ff11bb5e4589d6cc29e07"
+    },
+    {
+      "file": "/work5/qixint/negotiation_final/code_review_export/02_candidate_and_seller_response_model.txt",
+      "bytes": 1744318,
+      "KB": 1744.318,
+      "KiB": 1703.436,
+      "source_blocks": 169,
+      "ast_definitions": 1666,
+      "sha256": "30a77e5012895b4f7755e96f7021cc3f5642ba991a0c84496ba12f5824a80c76"
+    },
+    {
+      "file": "/work5/qixint/negotiation_final/code_review_export/03_universal_framework_and_offline_calibration.txt",
+      "bytes": 6303418,
+      "KB": 6303.418,
+      "KiB": 6155.682,
+      "source_blocks": 617,
+      "ast_definitions": 4955,
+      "sha256": "97e378f837bd4f0ca35a239b2962fce50f5002ef579b16e8333698305891a03f"
+    },
+    {
+      "file": "/work5/qixint/negotiation_final/code_review_export/04_cross_env_response_models_ap_arena_casino_agora.txt",
+      "bytes": 10746210,
+      "KB": 10746.21,
+      "KiB": 10494.346,
+      "source_blocks": 798,
+      "ast_definitions": 5550,
+      "sha256": "904ba80367f3d88f2e6e06bcb597ebc3fdba9b4c13795f281b7bed30eaf2f15f"
+    }
+  ],
+  "static_report_lines": 175,
+  "physical_python_files_audited": 15931,
+  "distinct_own_python_revisions": 817,
+  "distinct_exported_paths": 1193,
+  "source_bytes_verified": true,
+  "utf8_verified": true,
+  "all_ast_definitions_untruncated": true,
+  "all_local_graph_edges_in_volume": true,
+  "missing_own_python_revisions": [],
+  "source_manifest_coverage": [
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/anl2024/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/anl2024/agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/anl2024/belief.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/anl2024/planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/anl2024/planner_v2.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/anl2024/runner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/anl2025/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/anl2025/agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/anl2025/belief.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/anl2025/planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/ANL_Env/belief_planner_anl/anl2025/runner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/buyer/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/buyer/issue_classifier.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/buyer/universal_framework.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/buyer/variants.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/environment/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/environment/all_tasks.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/environment/multi_agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/environment/single28.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/eval.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/seller/variants.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/tools/read_trajectories.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/AgenticPay_Env/tools/summarize.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/buyer/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/buyer/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/buyer/belief_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/buyer/belief_usable_planner/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/buyer/belief_usable_planner/belief_model.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/buyer/belief_usable_planner/buyer.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/buyer/belief_usable_planner/generator.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/buyer/belief_usable_planner/llm_chooser.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/buyer/belief_usable_planner/planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/buyer/direct_prompt.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/buyer/factory.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/environment/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/environment/actions.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/environment/casino.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/environment/episode.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/environment/io.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/environment/metrics.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/eval.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/seller/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/seller/factory.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/seller/llm_partner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/tools/prepare_casino_data.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/tools/read_trajectories.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/CaSiNo_Env/tools/summarize.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/arena_integration/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/arena_integration/belief.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/arena_integration/bootstrap_explore_agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/arena_integration/bpg_arena.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/arena_integration/constant_price_agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/arena_integration/decision_calibrated_agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/arena_integration/paper_aligned_opponent_simulation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/arena_integration/persona_framework_agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/arena_integration/repeated_agents.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/arena_integration/repeated_games.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/arena_integration/run_opponent_simulation_setting.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/games/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/games/buy_sell_game/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/games/buy_sell_game/game.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/games/buy_sell_game/prompt.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/games/simple_game/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/games/trading_game/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/games/trading_game/game.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/games/trading_game/interface.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/games/trading_game/prompt.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/games/ultimatum/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/agent_message.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/agents/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/agents/agent_behaviours.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/agents/agents.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/agents/chatgpt.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/agents/claude.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/agents/llama2.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/alternating_game.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/constants.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/game_objects/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/game_objects/game.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/game_objects/goal.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/game_objects/resource.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/game_objects/trade.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/game_objects/valuation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/logging.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/openai_compat.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/parser.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/negotiationarena/utils.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/NegotiationArena/webapp/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/astra_price.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/belief_prompt.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/bpg_buyer.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/bpg_concession_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/bpg_online_buyer.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/bpg_online_search_buyer.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/bpg_threshold_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/classical_baselines.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/component_ablation_20261128.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/belief_model/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/belief_model/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/belief_model/posterior.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/generator/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/generator/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/generator/prompt_generator.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/generator/strict_candidate_generator.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/identifiable/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/identifiable/adaptive.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/identifiable/oracle.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/identifiable/probe.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/identifiable/profiles.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/identifiable/regime.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/pipeline.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/planner/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/planner/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/planner/bayesian_candidate_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/planner/conservative_ev_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/planner/contextual_ev_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/planner/contextual_params.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/planner/ev_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/planner/parametric_ev_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/planner/params.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/planner/prompt_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/update/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/update/hybrid.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/update/llm_assisted.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/continuous_solver/update/rule_based.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/cost_reading_buyer.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/cot_prompt.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/direct_prompt.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/factory.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/opponent_simulation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/price_policy_v03/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/price_policy_v03/buyer.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/price_policy_v03/policy_model.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/price_policy_v03/schema.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/price_policy_v03/verifier_generator.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/prompt_method_baselines_20261126.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/rlvr_paper_baseline.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/scheduled_buyer.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/buyer/universal_framework.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/environment/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/environment/data.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/environment/episode.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/environment/io.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/environment/types.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/eval.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/multi_seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/seller/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/seller/default.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/Simple_Env/seller/factory.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_fixed_seller_metrics.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/baselines/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/baselines/astra_baseline.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/baselines/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/baselines/cot_prompt.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/baselines/direct_prompt.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/baselines/dominant_prompt.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/baselines/helpers.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/baselines/rule_offer_generator.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/baselines/warm_prompt.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/buyer_agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/components.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/locked_price_buyer.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_framework/schemas.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/agenticpay_qwen_eval.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/external_comparisons/rlvr_counterfactual_offer_model.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/external_comparisons/run_rlvr_negotiation_paper_eval.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/model_clients.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/negotiation_rl/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/negotiation_rl/run_utils.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/experiments/run_agenticpay_single28_framework.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/agents/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/agents/base_agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/agents/buyer_agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/agents/seller_agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/core.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_products/Task1_parallel_two_buyer_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_products/Task2_parallel_three_buyer_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_products/Task3_sequential_two_buyer_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_products/Task4_sequential_three_buyer_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_products/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_products_multi_seller/Task1_parallel_two_buyer_two_seller_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_products_multi_seller/Task2_parallel_three_buyer_three_seller_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_products_multi_seller/Task3_sequential_two_buyer_two_seller_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_products_multi_seller/Task4_sequential_three_buyer_three_seller_three_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_products_multi_seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_seller/Task1_parallel_two_buyer_two_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_seller/Task2_parallel_three_buyer_three_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_seller/Task3_sequential_two_buyer_two_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_seller/Task4_sequential_three_buyer_three_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_buyer_multi_seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_products_multi_seller/Task1_parallel_two_seller_per_one_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_products_multi_seller/Task2_parallel_three_seller_per_one_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_products_multi_seller/Task3_sequential_two_seller_per_one_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_products_multi_seller/Task4_sequential_three_seller_per_one_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/multi_products_multi_seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_buyer/Task1_parallel_two_buyer_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_buyer/Task2_parallel_three_buyer_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_buyer/Task3_sequential_two_buyer_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_buyer/Task4_sequential_three_buyer_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_buyer/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_products/Task1_multi_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_products/Task2_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_products/Task3_five_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_products/Task4_select_three_from_five_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_products/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_seller/Task1_parallel_two_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_seller/Task2_parallel_three_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_seller/Task3_sequential_two_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_seller/Task4_sequential_three_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/only_multi_seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/registration.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/single_buyer_product_seller/Task1_basic_price_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/single_buyer_product_seller/Task2_close_price_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/single_buyer_product_seller/Task3_close_to_market_price_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/envs/single_buyer_product_seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/config_example.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task10_s6_home_renovation_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task11_s7_saas_software_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task12_s8_raw_materials_procurement_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task13_s9_luxury_watch_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task14_s10_business_acquisition_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task1_parallel_two_buyer_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task2_parallel_three_buyer_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task3_sequential_two_buyer_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task4_sequential_three_buyer_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task5_s1_used_smartphone_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task6_s2_used_car_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task7_s3_vacation_rental_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task8_s4_website_development_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/Task9_s5_commercial_photography_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task10_s6_home_renovation_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task11_s7_saas_software_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task12_s8_raw_materials_procurement_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task13_s9_luxury_watch_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task14_s10_business_acquisition_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task1_parallel_two_buyer_two_seller_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task2_parallel_three_buyer_three_seller_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task3_sequential_two_buyer_two_seller_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task4_sequential_three_buyer_three_seller_three_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task5_s1_used_smartphone_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task6_s2_used_car_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task7_s3_vacation_rental_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task8_s4_website_development_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/Task9_s5_commercial_photography_package_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_products_multi_seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task10_s6_home_renovation_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task11_s7_saas_software_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task12_s8_raw_materials_procurement_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task13_s9_luxury_watch_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task14_s10_business_acquisition_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task1_parallel_two_buyer_two_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task2_parallel_three_buyer_three_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task3_sequential_two_buyer_two_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task4_sequential_three_buyer_three_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task5_s1_used_smartphone_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task6_s2_used_car_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task7_s3_short_term_rental_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task8_s4_website_development_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/Task9_s5_commercial_photography_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_buyer_multi_seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task10_s6_home_renovation_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task11_s7_saas_software_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task12_s8_raw_materials_procurement_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task13_s9_luxury_watch_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task14_s10_business_acquisition_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task1_parallel_two_seller_per_one_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task2_parallel_three_seller_per_one_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task3_sequential_two_seller_per_one_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task4_sequential_three_seller_per_one_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task5_s1_used_smartphone_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task6_s2_used_car_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task7_s3_short_term_rental_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task8_s4_website_development_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/Task9_s5_commercial_photography_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/multi_products_multi_seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task10_s6_home_renovation_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task11_s7_saas_software_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task12_s8_raw_materials_procurement_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task13_s9_luxury_watch_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task14_s10_business_acquisition_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task1_parallel_two_buyer_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task2_parallel_three_buyer_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task3_sequential_two_buyer_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task4_sequential_three_buyer_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task5_s1_used_smartphone_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task6_s2_used_car_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task7_s3_short_term_rental_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task8_s4_website_development_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/Task9_s5_commercial_photography_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_buyer/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task10_s6_home_renovation_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task11_s7_saas_software_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task12_s8_raw_materials_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task13_s9_luxury_watch_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task14_s10_business_acquisition_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task1_multi_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task2_two_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task3_five_product_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task4_select_three_from_five_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task5_s1_used_smartphone_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task6_s2_used_car_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task7_s3_vacation_rental_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task8_s4_website_development_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/Task9_s5_commercial_photography_bundle_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_products/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task10_s6_home_renovation_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task11_s7_saas_procurement_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task12_s8_raw_materials_procurement_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task13_s9_luxury_watch_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task14_s10_business_acquisition_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task1_parallel_two_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task2_parallel_three_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task3_sequential_two_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task4_sequential_three_seller_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task5_s1_used_smartphone_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task6_s2_used_car_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task7_s3_short_term_rental_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task8_s4_website_development_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/Task9_s5_commercial_photography_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/only_multi_seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task10_s7_saas_procurement_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task11_s8_raw_materials_procurement_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task12_s9_luxury_watch_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task13_s10_business_acquisition_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task1_basic_price_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task2_close_price_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task3_close_to_market_price_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task4_s1_used_smartphone_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task5_s2_used_car_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task6_s3_short_term_rental_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task7_s4_website_development_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task8_s5_commercial_photography_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/Task9_s6_home_renovation_negotiation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/single_buyer_product_seller/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/examples/utils/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/memory/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/memory/conversation_memory.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/models/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/models/base_llm.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/models/base_vlm.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/models/custom_llm.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/models/openai_llm.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/models/openai_vlm.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/models/qwen3_vl.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/models/sglang_vlm.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/models/vllm_lm.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/models/vllm_vlm.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/test/test_sglang.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/test/test_vllm_qwen3vl.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/utils/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/utils/negotiation_state.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/agenticpay/utils/user_profile.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/AgenticPay/setup.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/pyproject.toml",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/_version.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/cli.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/export_experiment.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/extract_agent_llm_traces.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/list_experiments.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/models/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/models/analytics.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/run_analytics.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/run_audit.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/run_experiment.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/utils/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/utils/color_formatter.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/experiments/utils/yaml_loader.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/actions/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/actions/actions.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/actions/messaging.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/business/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/business/agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/business/models.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/business/prompts.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/business/responses.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/customer/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/customer/agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/customer/models.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/customer/prompts.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/history_storage.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/agents/proposal_storage.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/database/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/database/queries/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/database/queries/actions/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/database/queries/actions/fetch_messages.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/database/queries/actions/search.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/database/queries/actions/send_message.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/database/queries/logs/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/database/queries/logs/llm_call.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/llm/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/llm/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/llm/clients/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/llm/clients/anthropic.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/llm/clients/gemini.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/llm/clients/openai.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/llm/config.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/llm/functional.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/fetch_messages.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/protocol.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/search/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/search/filtered.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/search/lexical.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/search/lexical_algo.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/search/optimal.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/search/rnr.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/search/rnr_algo.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/search/search.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/search/simple.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/search/utils.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/protocol/send_message.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/shared/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/marketplace/shared/models.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/agent/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/agent/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/client/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/client/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/client/client.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/client/resources/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/client/resources/actions.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/client/resources/agents.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/client/resources/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/client/resources/logs.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/converter.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/models.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/postgresql/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/postgresql/postgresql.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/postgresql/utils.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/queries/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/queries/actions.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/queries/agents.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/queries/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/queries/logs.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/sqlite/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/sqlite/queries/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/sqlite/queries/actions.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/sqlite/queries/agents.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/sqlite/queries/logs.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/database/sqlite/sqlite.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/launcher.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/logger.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/protocol/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/protocol/base.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/server/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/server/auth/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/server/auth/dependencies.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/server/auth/service.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/server/routes/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/server/routes/actions.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/server/routes/agents.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/server/routes/health.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/server/routes/logs.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/server/server.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/shared/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/platform/shared/models.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/ui/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/external_upstreams/magentic-marketplace/packages/magentic-marketplace/src/magentic_marketplace/ui/server.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/anl_continuation_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/anl_fitted_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/anl_refinement_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_action_repair_20261120.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_belief_adaptive_20261111.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_closure_control_20261121.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_closure_counterfactual_20261121.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_counterfactual_20261119.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_decomposition_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_floor_anchored_seller_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_information_ablation_20261119.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_og_residual_20261111_r1.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_oracle_rollout_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_os_json_v4_20261105.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_os_protocol_20261103.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_os_protocol_20261105.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_probe_adapter.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_public_portfolio_20261110.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_reaction_repair_20261112.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_refinement_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_request_cache_20261111.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_research_20261103.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_seller_guard_20261122.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_seller_guard_reset_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/ap_simpleenv_seller_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/belief.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/agent.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/agenticpay_baselines.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/agenticpay_joint.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/agenticpay_paper.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/belief.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/component_ablation_20261128.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/concession_controller_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/concession_v3_20261125.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/dialogue.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/evidence.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/frontier_smoke_20261128.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/generator.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/ladder_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/llm.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/llm_led_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/metrics.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/public_fit_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/rl_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/seller_model.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/structured_seller_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/threshold_seller_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/walk_hazard_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg/walk_hazard_v3_20261125.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg_online.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/bpg_online_search.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/conservative_awr_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/engine.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/marketplace/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/marketplace/action_envelopes_20261116.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/marketplace/baselines_20261115.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/marketplace/bpg_v0.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/marketplace/bpg_v1_nocost.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/marketplace/compat.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/marketplace/raw_transport_20261114.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/marketplace/schema_recovery_20261114.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/persona_belief.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/private_reasoning.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/reservation_belief.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/response_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/schemas.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/stated_cost_extractor.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/stated_cost_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/framework/trainable_planner.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/pyproject.toml",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/scripts/bootstrap_upstreams.sh",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/scripts/check_publication.sh",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/__init__.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/marketplace/test_action_envelopes_20261116.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/marketplace/test_action_flow.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/marketplace/test_baselines_20261115.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/marketplace/test_bpg_v0.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/marketplace/test_compat.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/marketplace/test_nocost.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/marketplace/test_raw_transport.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/marketplace/test_schema_recovery.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_agenticpay_evaluation_score.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_agenticpay_runner_instrumentation.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_agorabench_bpg_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_anl_continuation_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_anl_fitted_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_anl_refinement_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_ap_action_repair_20261120.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_ap_action_repair_runner_20261120.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_ap_belief_adaptive_20261111.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_ap_information_ablation_20261119.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_ap_og_anchor_runner_20261111_r1.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_ap_og_residual_20261111_r1.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_ap_os_protocol_20261105.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_ap_public_portfolio_20261110.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_ap_reaction_repair_20261112.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_ap_simpleenv_seller_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_bpg_online.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_bpg_online_search.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_concession_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_concession_v2_20261125.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_concession_v3_20261125.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_frontier_components_20261128.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_ladder_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_llama_os_control_20261107.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_prompt_method_baselines_20261126.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_threshold_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tests/test_walk_hazard_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_action_repair_repro_20261120.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_baseline_repro.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_closure_control_repro_20261121.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_family_extension_repro_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_information_repro_20261119.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_joint_analyze.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_joint_run.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_og_anchor_repro_20261111_r1.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_oracle_repro_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_os_json_v4_repro_20261105.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_os_wrapup_repro_20261105.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_paper_repro.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_paper_summary.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_probe_repro.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_public_portfolio_repro_20261110.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_reaction_repro_20261112.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_refinement_repro_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_research_repro_20261103.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_seller_condition_repro_20261122.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_simpleenv_ceiling_repro_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_simpleenv_seller_repro_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/agenticpay_to_canonical.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/analyze_simple_baselines_20261126.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/analyze_simpleenv_main_table_20261125.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/analyze_wrapup_gaps_20261105.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/anl2025_revalidate_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/anl2025_rufl_compat_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/arena_refit_cv.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/arena_repeated_analyze.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/arena_repeated_compare.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/arena_to_canonical.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/arena_to_simple_episodes.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/bpg_language_counterfactual.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/bpg_reader_cal_analyze.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/bpg_reader_cal_run.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/bpg_reader_calibration_fit.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/bpg_refit_for_seller.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/bpg_rl_build_dataset.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/bpg_rl_loop.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/bpg_version_archive_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/classical_baselines_run.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/diagnose_ap_actions_20261119.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/fit_agenticpay_ask_hazard.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/fit_agenticpay_seller_model.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/fit_ap_opening_20261103.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/fit_floor_anchored_seller_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/fit_public_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/fit_public_v2_20261125.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/fit_public_v3_20261125.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/fit_walk_v3_20261125.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/inventory_closure_triggers_20261121.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/launch_closure_fixed_states_20261121.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/launch_component_pilot_20261128.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/launch_family_extension_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/launch_oracle_ceiling_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/launch_seller_condition_20261122.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/launch_simple_baselines_20261126.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/launch_simpleenv_selfplay_ceiling_20261125.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/launch_simpleenv_seller_ceiling_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/launch_threshold_online_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/llm_elicit_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/maintenance/build_active_bundle.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/maintenance/curate_code.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/maintenance/fetch_upstreams.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/marketplace/run_baselines_20261116.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/marketplace/run_pilot.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/measure_negotiation_surface.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/measure_persona_surface.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/merge_attn_lora_safetensors.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/offline_ladder_check_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/offline_llmled_check_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/offline_threshold_check_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/offline_walk_check_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/probe_frontier_seller_20261128.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/replay_component_ablation_20261128.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/resume_ap_multproduct_20261102.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_agorabench_bpg_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_anl_continuation_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_anl_fitted_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_anl_refinement_20261104.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_ap_action_repair_20261120.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_ap_adapter_followups_20261102.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_ap_information_20261119.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_ap_og_anchor_20261111_r1.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_ap_public_portfolio_20261110.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_ap_reaction_20261112.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_ap_research_20261103.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_closure_dev_20261121.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_closure_fixed_states_20261121.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_family_extension_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_frontier_smoke_20261128.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_llama_os_control_20261107.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_oracle_ceiling_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_seller_condition_20261122.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_simple_unfitted_search_20261102.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_simpleenv_selfplay_ceiling_20261125.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_simpleenv_seller_ceiling_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/run_wrapup_gaps_20261105.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/seller_turns_20261124.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/simple_baselines_eval_20261126.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/simple_component_eval_20261128.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/simple_env_to_canonical.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/simple_threshold_eval_20261123.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/summarize_ap_information_20261119.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    },
+    {
+      "path": "active_code/tools/train_lora_pg.py",
+      "exported": true,
+      "manifest_hash_matches": true
+    }
+  ],
+  "allowed_json": [
+    "Simple_Env/buyer/continuous_solver/identifiable/frozen_planner.json",
+    "Simple_Env/research_splits/universal_v1/manifest.json",
+    "active_code/SOURCE_MANIFEST.json",
+    "runs/agorabench_bpg_20261124/r0/manifest.json",
+    "runs/frontier_smoke_20261128/preflight_manifest.json"
+  ],
+  "model_calls": 0,
+  "limitations": [
+    "Static imports do not prove runtime dispatch or installed dependency compatibility.",
+    "External historical benchmark snapshots are inventoried, not exported wholesale.",
+    "No datasets or learned model artifacts included; not a runnable release."
+  ]
+}

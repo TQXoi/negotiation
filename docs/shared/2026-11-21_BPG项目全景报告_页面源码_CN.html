@@ -1,0 +1,1138 @@
+<title>BPG 项目全景报告</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one reading column (max 860px) under a sticky section bar; tables, charts and code scroll inside their own boxes. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --sunk:#eef0f4; --ink:#14181f; --ink-2:#4a5261; --ink-3:#737c8c; --rule:#dde1e8;
+  --accent:#27407f; --accent-soft:#e6ebf7;
+  --s1:#2a78d6; --s2:#eb6834; --grid:#e3e6ec;
+  --good:#0ca30c; --warn:#b97a00; --bad:#d03b3b; --good-bg:#e4f4e4; --warn-bg:#fbf0d6; --bad-bg:#fbe5e5; --idle-bg:#e9ecf1;
+  --display:'Space Grotesk','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif; --body:'Inter','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111419; --surface:#181c23; --sunk:#1f242d; --ink:#eceef2; --ink-2:#b4bbc8; --ink-3:#8b93a2; --rule:#2c323d;
+  --accent:#9fb4ee; --accent-soft:#232c44;
+  --s1:#3987e5; --s2:#d95926; --grid:#2a303a;
+  --good:#0ca30c; --warn:#fab219; --bad:#e66767; --good-bg:#16311a; --warn-bg:#3a2e10; --bad-bg:#3b1c1c; --idle-bg:#262c36; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#111419; --surface:#181c23; --sunk:#1f242d; --ink:#eceef2; --ink-2:#b4bbc8; --ink-3:#8b93a2; --rule:#2c323d;
+  --accent:#9fb4ee; --accent-soft:#232c44;
+  --s1:#3987e5; --s2:#d95926; --grid:#2a303a;
+  --good:#0ca30c; --warn:#fab219; --bad:#e66767; --good-bg:#16311a; --warn-bg:#3a2e10; --bad-bg:#3b1c1c; --idle-bg:#262c36; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.75 var(--body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:36px 8px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+h1{font:600 clamp(28px,5vw,40px)/1.1 var(--display);margin:10px 0 12px;text-wrap:balance;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--ink-2);max-width:62ch;margin:0}
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--rule);margin-top:20px}
+nav.bar .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav.bar a{flex:none;font:500 13px/1 var(--body);color:var(--ink-2);text-decoration:none;padding:8px 10px;border-radius:6px}
+nav.bar a:hover,nav.bar a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+main{display:flex;flex-direction:column;gap:56px;padding-block:36px 72px}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:64px}
+h2{font:600 24px/1.2 var(--display);margin:0;text-wrap:balance}
+h3{font:600 16px/1.3 var(--display);margin:10px 0 0}
+p{margin:0;max-width:40em}
+ul,ol{margin:0;padding-left:20px;max-width:40em;display:flex;flex-direction:column;gap:6px}
+code,.mono{font-family:var(--mono);font-size:.88em}
+p code,li code,td code{background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{color:var(--ink-2);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:22px}
+.facts div{background:var(--surface);padding:14px 16px;min-width:0}
+.facts b{display:block;font:600 22px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--ink-2)}
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font:600 12px/1.3 var(--body);color:var(--ink-2);background:var(--sunk);white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.03em;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.pill.done{background:var(--good-bg);color:var(--ink)} .pill.ready{background:var(--warn-bg);color:var(--ink)}
+.pill.ask{background:var(--accent-soft);color:var(--accent)} .pill.later{background:var(--idle-bg);color:var(--ink-2)} .pill.bad{background:var(--bad-bg);color:var(--ink)}
+.findings{list-style:none;padding:0;max-width:none;gap:0;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.findings li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.findings li:last-child{border-bottom:0}
+.findings strong{font:600 14px/1.4 var(--display)}
+.findings span{min-width:0}
+@media (max-width:560px){.findings li{grid-template-columns:1fr;gap:4px}}
+.fig{border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.fig h3{margin:0}
+.fig .cap{font-size:13px;color:var(--ink-2);max-width:70ch}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--body);fill:var(--ink-2);font-size:11px}
+.chart .lab{fill:var(--ink);font-weight:500}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.45;padding:7px 9px;border-radius:6px;max-width:240px;z-index:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.legend i.dash{border-top-style:dashed}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select{font:500 14px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;max-width:100%}
+select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.outcome{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
+details{border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;font-size:14px}
+details>.scroll{border:0;border-top:1px solid var(--rule);border-radius:0 0 8px 8px}
+.cmd{display:flex;align-items:stretch;border:1px solid var(--rule);border-radius:8px;background:var(--sunk);overflow:hidden;min-width:0}
+.cmd pre{margin:0;padding:10px 12px;overflow-x:auto;flex:1;min-width:0;font:400 12.5px/1.5 var(--mono);color:var(--ink)}
+.cmd button{flex:none;border:0;border-left:1px solid var(--rule);background:var(--surface);color:var(--accent);font:600 12px var(--body);padding:0 12px;cursor:pointer}
+.cmdlist{display:flex;flex-direction:column;gap:14px}
+.cmdlist>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cmdlist label{font-size:14px;font-weight:500}
+.steps{list-style:none;padding:0;max-width:none;gap:0;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:14px 16px;border-bottom:1px solid var(--rule);align-items:start}
+.steps li:last-child{border-bottom:0}
+.steps b{font:600 15px/1.4 var(--display)}
+.steps p{grid-column:2;color:var(--ink-2);font-size:14px}
+.steps .pill{margin-top:3px}
+.steps li>.scroll{grid-column:2;min-width:0}
+.steps p b,.steps p i{font:inherit;font-weight:600;color:var(--ink)} .steps p i{font-style:italic;font-weight:inherit}
+@media (max-width:560px){.steps li{grid-template-columns:1fr}.steps p,.steps li>.scroll{grid-column:1}}
+.mer{border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:12px;overflow-x:auto}
+.mer pre{margin:0;min-width:520px}
+.ibar{display:inline-block;height:8px;border-radius:0 4px 4px 0;background:var(--s1);vertical-align:middle;margin-right:8px}
+footer{border-top:1px solid var(--rule);padding-block:20px 40px;color:var(--ink-3);font-size:13px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.pair .fig ul{max-width:none}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.panels .fig ul{max-width:none}
+ol{padding-left:22px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">BPG 谈判项目 · 整体理解与分析 · 2026-11-21</div>
+  <h1>BPG 项目全景：框架、结果、两个核心问题与实验计划</h1>
+  <p class="lede">先讲我对整个项目的理解，再讲两个核心问题上做过的实验和遇到的问题，最后是我计划进行和已经启动的实验。</p>
+  <div class="facts">
+    <div><b>3 代 · 多套实现</b><span>同一个 BPG 思想在各环境里的代码并不相同</span></div>
+    <div><b>对 OS 稳定领先</b><span>SimpleEnv、Arena、AgenticPay 上都成立</span></div>
+    <div><b>对 OG 因环境而异</b><span>SimpleEnv 领先（用了拟合）；AgenticPay 没有超过</span></div>
+    <div><b>−4.1 / +1.0</b><span>开发 campaign：新策略减 OG，Llama / Qwen 卖方，560 局。按事先的规则是负结果</span></div>
+  </div>
+</div></header>
+<nav class="bar" aria-label="章节"><div class="wrap">
+  <a href="#summary">摘要</a><a href="#finding">核心发现</a><a href="#ceiling">上限与回应模型</a><a href="#framework">框架</a><a href="#story">Story</a><a href="#code">代码架构</a><a href="#results">实验结果</a><a href="#q1">问题一</a><a href="#q2">问题二</a><a href="#plan">实验计划</a><a href="#update1122">11/22 更新</a><a href="#simpleenv">SimpleEnv 更正</a><a href="#discuss">讨论议题</a><a href="#judgement">判断</a>
+</div></nav>
+<main class="wrap">
+
+<section id="summary">
+  <h2>一页摘要</h2>
+  <ul class="findings">
+    <li><strong>项目在做什么</strong><span>自然语言价格谈判的买方智能体。先对卖方形成可计算的判断，再在结构化的报价计划上做数值搜索，最后让 LLM 只负责把锁定的动作说出来。</span></li>
+    <li><strong>站得住的结果</strong><span>大幅超过 Direct 和对手模拟（OS）；在 SimpleEnv 上（使用离线拟合）也超过 OG。机制上有证据的是结构化候选覆盖，没有证据的是 belief 比 OS 的模拟更准。</span></li>
+    <li><strong>站不住的地方</strong><span>在 AgenticPay 上，无论是否使用离线拟合，都没有稳定超过公平版 OG；换成 Llama 卖方后明显更差。</span></li>
+    <li><strong>我对原因的理解</strong><span>SimpleEnv 的卖方被提示和代码强制尊重自己的成本，并且买方接受即成交（见“SimpleEnv 更正”一节），提升空间在价格上。AgenticPay 里充当卖方的 LLM 并不总按提示行事：Qwen3-14B 和 Llama-3.1-8B 都会在前几轮主动报出低于提示中“最低可接受价格”的价格（11/21 的 OG 对局里分别有 10/56 和 5/56 局因此以无效价成交）；Llama 卖方在买方接受报价后，多数时候改报一个新价格而不是确认，它的 13 局超时里有 12 局经过这种状态。这是这两个模型在 temperature 0 下的行为，不是 benchmark 本身的属性。提升空间因此在“能否有效成交”上，而 BPG 的 belief 是关于价格的。</span></li>
+    <li><strong>两个核心问题</strong><span>离线拟合可以去掉，证据充分。超过 OG 没有做到：只针对成交失败的新版本在固定状态实验里通过了事先的规则，但在 560 局的开发 campaign 里是负结果（Llama 上 −4.1）；只保留“要价上涨时接受”时与 OG 持平。</span></li>
+    <li><strong>这次实验带来的新认识</strong><span>在 AgenticPay 上，OG 的损失几乎全部来自卖方 LLM 不确认成交和把要价降到自己底价以下。后者无法从公开对话识别，只能靠关于底价的先验。所以两个核心问题是同一件事的两面。</span></li>
+    <li><strong>11/23–24：上限与回应模型</strong><span>完美回应模型加真实底价，官方 14B 卖方下比 OG 高 +22.4 [+11.0, +35.8]，所以规划结构不是瓶颈。分解后，瓶颈是接受规则加“知道底价”：修好接受规则并给真实底价，比免拟合 BPG 高 +20.1；不给底价，没有变化。用其他任务拟合的卖方动态（FAS，L1）离线能高 +3.6，在线只比免拟合 BPG 高 +0.2，区间包含 0。</span></li>
+    <li><strong>11/23：扩展到另外两个任务族</strong><span>在当前代码从没跑过的 27 个任务（一对一、多商品）上：30B + 约束卖方下免拟合 BPG 比 OG 高 +1.55 [+0.77, +2.44]，15 个任务改善、0 个变差，来自成交更快且价格略好，复现了 11/22 的规律，但仍未达 +3 门槛；官方 14B 卖方下 −2.1 [−4.6, +1.4]，区间跨 0。</span></li>
+    <li><strong>30B + 约束结果</strong><span>卖方更强且守规则时，免拟合 BPG 对 OG 有小而稳定的优势：+0.6 [+0.2, +1.1]，10 个任务改善、1 个变差，来自成交更快；未达到事先的 +3 门槛。拟合先验与免拟合相同。</span></li>
+    <li><strong>赛道 1、2 结果</strong><span>卖方守规则之后（14B + 约束：56 局全部有效成交，OG 87.4），三个 BPG 分支仍然没有超过 OG（−0.3、−0.6、−1.3，区间都跨 0）；30B 官方卖方并不比 14B 更守底价，BPG 同样没有超过 OG。“卖方太弱”只解释了一半。</span></li>
+    <li><strong>核心发现（供汇报）</strong><span>BPG 超不过 OG，主要原因很可能是卖方模型太弱：我们用的 Qwen3-14B 和 Llama-3.1-8B 是 AgenticPay 官方论文里最弱的两个（超时 20.7% 和 48.6%，强模型 0%），经常报出低于自己底价的价格或不确认成交。这仍是解释，要用更强或受约束的卖方直接检验（见“核心发现”一节）。</span></li>
+    <li><strong>11/22 更新</strong><span>晚期脱困（方向 B）的固定状态实验为负：三个脱困动作的任务均值差是 +2.4、+5.0、+4.0，事先的门槛是 +20。卡住之后卖方对任何买方动作的确认率只有 2–4%。A 和底价先验版本已实现，没有运行实验；回放估计显示只有近似知道“这个任务”的底价时才有正收益。</span></li>
+    <li><strong>11/22 的另一个发现</strong><span>SimpleEnv 的卖方“与成本一致”不是卖方模型自己守规矩，而是环境设计保证的：提示明确要求只在高于成本时成交，代码改写违规的报价和接受，买方接受即成交、不需要卖方确认。AgenticPay 的两类失败在 SimpleEnv 里从设计上就不会出现。</span></li>
+    <li><strong>代码现状</strong><span>真正在跑的逻辑约 1,100 行，埋在 48 个模块和 187 个工具里。我把它单独整理到了 <code>bpg_latest_clean/</code>。</span></li>
+  </ul>
+  <p class="note">数字的来源：11/19、11/20 两个 AgenticPay campaign 和今天的新代码，我从原始文件重新计算或逐行读过。其他环境和更早的数字取自项目文档，没有重新推导。对各环境代码的描述来自读代码，没有运行。</p>
+</section>
+
+<section id="finding">
+  <h2>核心发现（11/22，供汇报）：卖方失误决定了 OG 的损失，但卖方守规则后 BPG 仍未超过 OG</h2>
+  <p class="note">本节标题在赛道 1、2 结果出来后修正过：原来的说法是“BPG 超不过 OG，主要原因很可能是卖方模型太弱”。</p>
+  <p>BPG 的 belief 假设卖方的行为由隐藏底价决定、并且与它一致。我们在 AgenticPay 上用的两个卖方模型恰好是官方论文里最弱的两个，经常不按提示行事：报出低于自己底价的价格，或者在买方接受后不确认成交。于是 belief 读不出有用的信息，提升空间也不在价格上，BPG 超不过一个耐心的固定日程（OG）。在卖方被约束守住成本的 SimpleEnv 上，BPG 超过了 OG（使用拟合）。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>AgenticPay 论文 v1 表 1（自博弈）</th><th class="n">成交率</th><th class="n">超时率</th><th class="n">越界率</th><th class="n">买方分</th></tr></thead>
+    <tbody>
+      <tr><td>GPT-5.2</td><td class="n">100%</td><td class="n">0%</td><td class="n">0%</td><td class="n">58.5</td></tr>
+      <tr><td>Claude Opus 4.5</td><td class="n">100%</td><td class="n">0%</td><td class="n">0%</td><td class="n">63.5</td></tr>
+      <tr><td>Gemini 3 Flash</td><td class="n">100%</td><td class="n">0%</td><td class="n">2.7%</td><td class="n">61.1</td></tr>
+      <tr><td><b>Qwen3-14B</b>（我们的卖方之一）</td><td class="n">79.3%</td><td class="n">20.7%</td><td class="n">1.8%</td><td class="n">47.6</td></tr>
+      <tr><td><b>Llama-3.1-8B</b>（我们的卖方之一）</td><td class="n">51.4%</td><td class="n">48.6%</td><td class="n">10.8%</td><td class="n">25.2</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">来源：arXiv 2602.06008v1。“越界率”指报价超出可接受范围的比例。我们的代码快照对应 v1；论文 v2（2026-11-13）换了协议和模型。</p>
+  <ul>
+    <li><b>AgenticPay 上 OG 的损失几乎全部来自卖方失误。</b>Qwen 卖方 10/56 局以低于底价成交，都是卖方自己在第 2–3 轮把要价降到底价以下；Llama 卖方 13/56 局超时，其中 12 局是卖方在两个价格之间来回改、不确认成交。有效成交内部 OG 的价格已接近最优，价格上只剩 8–10 分。</li>
+    <li><b>SimpleEnv 的卖方被约束守住成本，且买方接受即成交。</b>卖方的“接受 / 拒绝”因此是成本的可靠信号：8,101 次成交 0 次低于成本。</li>
+    <li><b>在弱卖方上，只用公开信息救不回来。</b>五种干预都没能救回超时；低于底价的失败只能靠任务级的底价知识避免。</li>
+  </ul>
+  <p><b>这还是解释，不是因果证明。</b>要直接检验，需要让卖方变强或受约束，再看 BPG 相对 OG 的优势是否出现。也可能卖方变强后 OG 也变好，BPG 仍然超不过。另外，SimpleEnv 上 BPG 超过 OG 的结果需要排查成本泄露的影响（见“SimpleEnv 更正”一节）。</p>
+
+  <h3>接下来的四个赛道</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>优先级</th><th>赛道</th><th>做法</th><th>是否仍是官方 benchmark</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill ask">1</span></td><td>赛道 2</td><td>Qwen3-30B-A3B-Instruct-2507 当卖方，官方代码和提示不动</td><td>是（只换卖方模型）</td></tr>
+      <tr><td><span class="pill ask">2</span></td><td>赛道 1</td><td>Qwen3-14B 当卖方，提示要求守底价，代码拦截低于底价的报价</td><td>否，修改版，需标明</td></tr>
+      <tr><td><span class="pill later">3</span></td><td>赛道 3</td><td>GPT-5.2 / Claude Opus 当卖方，通过订阅账户的命令行工具调用</td><td>基本是，但无法设温度 0，且多一层工具自带的系统提示</td></tr>
+      <tr><td><span class="pill later">4</span></td><td>赛道 4</td><td>BPG 的 belief 从“成本”改为“卖方可能接受的价格”</td><td>是（只改买方）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">赛道 1、2 已于 11/22 启动；赛道 3、4 尚未启动。</p>
+
+  <h3>赛道 1、2 的结果（事先冻结的规则）：卖方守规则之后，BPG 仍然没有超过 OG</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>卖方（OG 分支，56 局）</th><th class="n">有效成交</th><th class="n">低于底价</th><th class="n">超时</th><th class="n">OG 均分</th></tr></thead>
+    <tbody>
+      <tr><td>官方 Qwen3-14B（11/21 参考）</td><td class="n">82.1%</td><td class="n">17.9%</td><td class="n">0%</td><td class="n">70.9</td></tr>
+      <tr><td>赛道 2：Qwen3-30B-A3B，官方提示</td><td class="n">80.4%</td><td class="n"><b>19.6%</b></td><td class="n">0%</td><td class="n">72.4</td></tr>
+      <tr><td>赛道 1：Qwen3-14B + 约束（修改版）</td><td class="n"><b>100%</b></td><td class="n">0%</td><td class="n">0%</td><td class="n"><b>87.4</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll"><table>
+    <thead><tr><th>BPG 减 OG（任务级均值，95% 区间，改善 / 变差）</th><th class="n">赛道 2：30B 官方卖方</th><th class="n">赛道 1：14B + 约束</th></tr></thead>
+    <tbody>
+      <tr><td>免拟合 BPG</td><td class="n">−1.3 [−7.8, +5.0]，5 / 3</td><td class="n">−0.3 [−1.0, +0.9]，7 / 8</td></tr>
+      <tr><td>拟合先验 BPG</td><td class="n">−1.3 [−7.8, +5.1]，5 / 3</td><td class="n">−0.6 [−1.7, +0.9]，9 / 8</td></tr>
+      <tr><td>r1 BPG</td><td class="n">+3.1 [−5.6, +16.4]，6 / 17</td><td class="n">−1.3 [−2.4, +0.1]，10 / 13</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">28 个任务 × 2 个 seed，每条赛道 224 局；从原始文件独立重算，数字一致。规则：均值至少 +3 且区间下界大于 0。赛道 1 的约束在 1,773 次卖方回复中拦截了 42 次。</p>
+  <ul>
+    <li><b>没有一个分支超过 OG。</b></li>
+    <li><b>30B 卖方并不比 14B 更守底价</b>（19.6% 对 17.9%）。r1 的 +3.1 来自 3 个任务上避开了卖方降到底价以下的成交，又在 1 个任务上新造成一次；其余 17 个任务变差。</li>
+    <li><b>卖方被约束后，所有分支 56 局全部有效成交，OG 升到 87.4。</b>BPG 成交更快（6.3–7.0 轮，OG 7.2 轮），但价格更差（价格质量 0.86–0.87，OG 0.886），净值略负。</li>
+  </ul>
+  <p><b>这修正了上面的解释。</b>“卖方太弱”能解释 OG 的损失从哪里来，也能解释为什么不知道底价就避不开低于底价的成交；但卖方守规则、失败消失之后，现在 AgenticPay 上的 BPG（11/19、11/20 的“OG 加有限偏离”设计）仍然不能在价格上超过 OG。BPG 在 SimpleEnv 上对 OG 的价格优势没有迁移过来。“30B + 约束”赛道正在运行，用来区分“卖方能力”和“卖方守规则”两个因素。</p>
+
+  <h3>“30B + 约束”赛道的结果（同一冻结规则）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>分支</th><th class="n">均分</th><th class="n">BPG 减 OG（95% 区间）</th><th class="n">改善 / 变差</th><th class="n">价格质量</th><th class="n">平均轮数</th></tr></thead>
+    <tbody>
+      <tr><td>OG</td><td class="n">90.6</td><td class="n">—</td><td class="n">—</td><td class="n">0.933</td><td class="n">6.36</td></tr>
+      <tr><td>免拟合 BPG</td><td class="n">91.1</td><td class="n"><b>+0.58 [+0.20, +1.13]</b></td><td class="n">10 / 1</td><td class="n">0.930</td><td class="n">5.64</td></tr>
+      <tr><td>拟合先验 BPG</td><td class="n">91.2</td><td class="n"><b>+0.61 [+0.22, +1.18]</b></td><td class="n">10 / 1</td><td class="n">0.930</td><td class="n">5.61</td></tr>
+      <tr><td>r1 BPG</td><td class="n">88.1</td><td class="n">−2.45 [−3.84, −0.40]</td><td class="n">8 / 18</td><td class="n">0.901</td><td class="n">7.07</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">卖方 Qwen3-30B-A3B 加和赛道 1 相同的约束（修改版 benchmark），224 局全部有效成交，约束在 1,578 次卖方回复中拦截 38 次。从原始文件独立重算，数字一致。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>卖方条件</th><th class="n">OG 均分</th><th class="n">免拟合 BPG 减 OG</th></tr></thead>
+    <tbody>
+      <tr><td>14B + 约束</td><td class="n">87.4</td><td class="n">−0.3 [−1.0, +0.9]</td></tr>
+      <tr><td>30B，官方提示</td><td class="n">72.4</td><td class="n">−1.3 [−7.8, +5.0]</td></tr>
+      <tr><td>30B + 约束</td><td class="n">90.6</td><td class="n"><b>+0.6 [+0.2, +1.1]</b></td></tr>
+    </tbody>
+  </table></div>
+  <p><b>按冻结规则没有分支超过 OG</b>（门槛是 +3），但这是第一次 BPG 的区间整体在 0 以上：免拟合 BPG 在 10 个任务上稍好、1 个稍差，原因是成交更快（5.6 轮对 6.4 轮），价格和 OG 几乎相同。拟合先验与免拟合一样，r1 显著更差。合起来看：<b>只有卖方既更强、又守规则时，免拟合 BPG 才对 OG 有一个小而稳定的优势</b>，幅度约 0.6 分，因为 OG 在这种卖方面前已经接近满分。限制：开发可见任务、多重比较、修改版 benchmark。</p>
+
+  <h3>11/23：扩展到另外两个单买方任务族（同一冻结规则）</h3>
+  <p>之前的 28 个任务名义上是“一个买方对多个卖方”，实际几乎都是和卖家 1 一对一谈；OG 的价格质量已有 0.89–0.94。为了看结论是否只属于这 28 个任务，我们在当前代码从没跑过的两个任务族上重复了比较：<code>single_buyer_product_seller</code>（13 个一对一任务，9 月用旧版框架跑过）和 <code>only_multi_products</code>（14 个多商品任务）。只比较 OG 和免拟合 BPG，2 个 seed，每种卖方 108 局。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>卖方条件</th><th class="n">OG 均分</th><th class="n">免拟合 BPG</th><th class="n">BPG 减 OG（95% 区间）</th><th class="n">改善 / 变差</th><th class="n">有效 / 低于底价（各 54 局）</th><th class="n">价格质量 OG / BPG</th><th class="n">平均轮数 OG / BPG</th></tr></thead>
+    <tbody>
+      <tr><td>官方 Qwen3-14B（原版 benchmark）</td><td class="n">63.3</td><td class="n">61.3</td><td class="n">−2.07 [−4.57, +1.42]</td><td class="n">4 / 7</td><td class="n">41/13，39/15</td><td class="n">0.832 / 0.839</td><td class="n">8.1 / 7.0</td></tr>
+      <tr><td>30B + 约束（修改版）</td><td class="n">90.4</td><td class="n">91.9</td><td class="n"><b>+1.55 [+0.77, +2.44]</b></td><td class="n"><b>15 / 0</b></td><td class="n">54/0，54/0</td><td class="n">0.962 / 0.971</td><td class="n">8.3 / 6.9</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">运行 <code>runs/ap_family_extension_20261123/r1</code>，232 局（含冒烟 16 局）全部完成；从原始文件独立重算，数字一致。分任务族：官方卖方下一对一 −2.9、多商品 −1.3；30B + 约束下一对一 +1.9、多商品 +1.2。去掉按两件商品均值计分的 <code>only_multi_products/Task1</code> 后结论不变（−2.0 和 +1.5）。约束在 822 次卖方回复中拦截 38 次，提示补丁 822 次全部生效。</p>
+  <ul>
+    <li><b>30B + 约束卖方：11/22 的规律在新任务上复现，而且更清楚。</b>免拟合 BPG 在 15 个任务上更好、没有一个更差，成交更快（6.9 轮对 8.3 轮），价格也略好（0.971 对 0.962）。按冻结规则仍未超过 OG（门槛 +3），原因同前：OG 在这种卖方面前已经 90 分以上。</li>
+    <li><b>官方 14B 卖方：BPG 不比 OG 好。</b>差值主要来自两个任务上多出的低于底价成交（一对一 Task2 −41.9、多商品 Task6 −20.9）。和 28 个任务时一样，官方卖方下的损失在“成交是否有效”上，不在价格上。</li>
+    <li><b>这两个任务族的价格空间更大一些</b>（官方卖方下 OG 的价格质量 0.83，28 个任务时是 0.89–0.94），但 BPG 没有利用起来（0.839）。</li>
+    <li><b>两个 seed 相差很大</b>（官方卖方下 OG 是 55.8 和 70.9，BPG 同样相差约 15 分），所以单个任务的差值噪声大，判断以任务均值和区间为准。</li>
+  </ul>
+  <p class="note">运行中发现并修复了一个缺陷：官方示例按“秒 + 任务名”命名结果目录，两种卖方并行时曾在冒烟中读到对方的结果。作废的 r0 保留并标记，r1 对目录加了进程号并逐批检查。扫描全部 12,078 个结果目录：11/19–11/22 的 campaign 都没有受影响；只有 9 月旧消融 <code>bpg_v1_full</code> / <code>bpg_v1_frozen</code> 有 4 个任务共用了结果。</p>
+
+  <h3>AgenticPay 论文换版（v1 → v2）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>v1（2026-02-05）</th><th>v2（2026-11-13，当前版本）</th></tr></thead>
+    <tbody>
+      <tr><td>arXiv 备注</td><td>无</td><td>“Accepted at NeurIPS 2026 (Main Track)”</td></tr>
+      <tr><td>任务</td><td>文本、只谈价格；111 个任务</td><td>多模态、多维合同；4 个场景、8 种市场结构、160 个任务</td></tr>
+      <tr><td>报价格式</td><td><code>### SELLER_PRICE($X) ###</code></td><td><code>&lt;contract&gt;</code> 块</td></tr>
+      <tr><td>打分</td><td>D=30、W=55、E=15，温度 0</td><td>效用打分，D=10、W=80、E=10，温度 0.7</td></tr>
+      <tr><td>闭源模型</td><td>GPT-5.2、Claude Opus 4.5、Gemini 3 Flash</td><td>GPT-5.4、Claude Sonnet 4.6、Gemini 3.1 Pro Preview</td></tr>
+      <tr><td>开源模型</td><td>Qwen3-14B、Llama-3.1-8B</td><td>Qwen3-VL-32B、InternVL3-38B</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>论文里没有写换版原因。</b>v2 正文和附录都没有“本版改动”之类的说明，也没有提到 v1 的纯价格任务；唯一的线索是 v2 的备注“Accepted at NeurIPS 2026 (Main Track)”。官方仓库的提交记录显示，benchmark 在 2026 年 3–5 月被重写：3 月加入多模态场景并替换了二手手机、二手车、短租、网站开发等场景；4 月卖方提示不再给出初始报价，并加入“心理模型”步骤；5 月 1 日改成多维合同和多属性效用打分。当前 README 只把 <code>single_buyer_product_seller</code> 的 Task1–3 称为旧版纯价格示例，我们用的两个任务族在当前仓库里已经是多模态合同版。</p>
+  <p class="note">推断（论文没有说明）：作者把重做后的 benchmark 投到 NeurIPS 2026，被接收后把 arXiv 更新为正式版本。</p>
+  <ul>
+    <li><b>我们的 AgenticPay 实验全部基于 v1 时期的代码快照</b>（<code>1a347cf</code>，2026-02-12）和 28 个纯价格任务；正式发表的 v2 已不再包含这些任务。结果应写成“在 AgenticPay v1（纯价格版本）上”。</li>
+    <li><b>“我们的卖方是官方最弱的两个模型”这一证据只来自 v1 表 1</b>；v2 不再测试这两个模型。</li>
+    <li><b>是否迁移到 v2 需要和老师决定。</b>v2 是多维合同和多模态，BPG 现在只处理单一价格，迁移是方法上的扩展，不是换个代码快照。</li>
+    <li><b>赛道 3 实测（各发一次最小请求）：</b>用 ChatGPT 账户通过 Codex CLI 调用 GPT-5.2（v1）和 GPT-5.4（v2），都被服务端拒绝。只能用付费 API key，或改用当前模型（GPT-6.x）。Claude 的可用性待测。</li>
+  </ul>
+</section>
+
+<section id="ceiling">
+  <h2>11/23–11/24：上限、瓶颈与拟合的卖方回应模型（AgenticPay）</h2>
+  <p>12.6 之后要回答的问题：BPG 超不过 OG，是规划结构本身的上限，还是回应模型和 belief 不够准？下面四步都在 12.6 的 27 个任务（一对一、多商品两个任务族）上，每步 1 个 seed。<b>同一次运行里的分支可以比较，不同运行之间不能直接比</b>：代码、任务、seed 都相同时，OG 在三次运行里分别得 63.3、70.2、54.2，来自服务端的数值不确定性。</p>
+
+  <h3>1. 上限：完美回应模型 + 真实底价（oracle r2）</h3>
+  <p>oracle 分支是诊断用的：belief 用卖方的真实底价；每个候选报价路径都在环境和卖方的副本上真的演一遍（同一模型、提示，温度 0），选模拟分最高的。候选集合、接受规则、话术沿用免拟合 BPG。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>卖方条件</th><th class="n">OG</th><th class="n">免拟合 BPG</th><th class="n">oracle</th><th class="n">oracle 减 OG</th><th class="n">oracle 减免拟合 BPG</th></tr></thead>
+    <tbody>
+      <tr><td>官方 Qwen3-14B（27 任务）</td><td class="n">63.3</td><td class="n">65.0</td><td class="n"><b>85.7</b></td><td class="n"><b>+22.4 [+11.0, +35.8]</b>，26 / 1</td><td class="n">+20.7 [+9.4, +34.0]</td></tr>
+      <tr><td>30B + 约束（26 任务，修改版）</td><td class="n">86.6</td><td class="n">88.4</td><td class="n"><b>92.05</b></td><td class="n"><b>+5.45 [+1.9, +10.4]</b>，23 / 1</td><td class="n">+3.6 [+0.55, +8.0]</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">仿真对卖方下一次报价的预测完全一致：14B 120/124 次，30B 112/126 次。30B 条件下 <code>only_multi_products/Task13_s9</code> 因 1 次请求断连按协议排除。r0（改了源码）作废，r1（两商品任务读不到成交价）停止后重跑为 r2。“LLM 提议计划”的 oracle 分支已实现，没有运行。</p>
+  <p><b>规划结构不是瓶颈</b>：回应模型和底价都准时，官方 14B 卖方下同一套候选比 OG 高 22 分；30B + 约束下 OG 已在 87 分左右，上限只剩约 5 分。</p>
+
+  <h3>2. 瓶颈：接受规则 + 底价知识（分解 r1、接受规则修复 r0）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>运行</th><th>分支（一次只改一处）</th><th class="n">均分</th><th class="n">减免拟合 BPG</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3">分解 r1（OG 70.2，BPG 73.7）</td><td>去掉“两次观察才偏离”的门槛</td><td class="n">76.7</td><td class="n">+3.0 [−2.6, +12.6]</td></tr>
+      <tr><td>belief 换成真实底价</td><td class="n">73.7</td><td class="n"><b>−0.05 [−1.2, +0.6]</b></td></tr>
+      <tr><td>真实底价 + 去掉门槛</td><td class="n">75.0</td><td class="n">+1.3 [−7.1, +13.8]</td></tr>
+      <tr><td rowspan="3">接受规则修复 r0（OG 54.2，BPG 61.6）</td><td>修复，均匀先验</td><td class="n">61.6</td><td class="n"><b>0.00</b>（每个决定都相同）</td></tr>
+      <tr><td>修复 + 真实底价</td><td class="n"><b>81.7</b></td><td class="n"><b>+20.1 [+0.8, +35.5]</b>，10 / 1</td></tr>
+      <tr><td>修复，均匀先验，去掉门槛</td><td class="n">67.0</td><td class="n">+5.4 [−1.3, +15.7]，4 / 12</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>只告诉它真实底价几乎没有用</b>，原因在接受规则：候选集合按轮次设价格上限，早期底线高于上限的“保护型”候选被整个删掉，剩下的候选只要报价不高于计划出价就接受。所有 BPG 分支的每一次低于底价成交（包括知道真实底价的分支）都出在这种决定上。</li>
+    <li><b>修复</b>：上限只限制出价，不再删候选。修复后给真实底价，26 个任务有效成交、1 个超时、没有低于底价，比免拟合 BPG 高 20 分；不给底价，修复不改变任何决定。</li>
+    <li>所以瓶颈是“接受规则 + 知道底价”，不是手写的回应模型。真实底价分支读隐藏信息，只用于诊断。</li>
+  </ul>
+
+  <h3>3. 拟合的卖方回应模型 FAS（拟合程度 L1，离线）</h3>
+  <p>你在 11/24 选了 L1：用带标签的数据（卖方底价），但只用<b>另外两个任务族</b>（28 个多卖家任务）拟合，评估的 27 个任务拟合时一条不读。模型把卖方每次回复相对底价分类（跌破、到底价、让步、不动、涨价，按回复次数分组，加上确认概率），每种卖方 47 个数，闭式最大似然。在线时底价是均匀先验，只用公开报价更新。策略的<b>出价始终和 OG 相同</b>，belief 只决定什么时候接受（OG 规则，或“报价不低于底价后验的某个分位数”），用蒙特卡洛模拟的期望官方分来选。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>参数 → 评估卖方（重放记录的卖方报价序列）</th><th class="n">FAS 减 OG</th><th class="n">FAS 减免拟合 BPG</th><th class="n">参考：给真实底价</th></tr></thead>
+    <tbody>
+      <tr><td>14B 参数 → 官方 14B（504 段）</td><td class="n"><b>+4.32 [+2.18, +6.62]</b></td><td class="n"><b>+3.59 [+1.44, +5.81]</b></td><td class="n">+8.65</td></tr>
+      <tr><td>30B 参数 → 30B + 约束（196 段）</td><td class="n"><b>+1.94 [+1.27, +2.58]</b></td><td class="n">+0.97 [+0.34, +1.57]</td><td class="n">+2.62</td></tr>
+      <tr><td>14B 参数 → 30B + 约束（类型错配）</td><td class="n">−1.07 [−1.97, −0.18]</td><td class="n">−2.03</td><td class="n">+0.97</td></tr>
+      <tr><td>两类混合 → 官方 14B</td><td class="n">+2.06 [−0.05, +4.14]</td><td class="n">+1.32</td><td class="n">+8.46</td></tr>
+      <tr><td>两类混合 → 30B + 约束</td><td class="n">+0.24 [−0.60, +1.02]</td><td class="n">−0.72</td><td class="n">+1.45</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">重放近似：卖方回应的是当时那个买方的出价（FAS 与 OG 出价相同，其他分支不同）；序列结束后假设卖方重复最后的报价；卖方总是确认。OG 放回自己的序列，14B 下 139/140 段、30B 下 83/83 段与记录完全一致。</p>
+  <ul>
+    <li><b>卖方类型要先知道</b>：从公开报价分不出类型，看 8 次报价后混合后验只从 0.5 移到 0.56。</li>
+    <li><b>“跌破底价”的频率在任务族之间不迁移</b>：官方 14B 卖方第一次回复就跌破底价，训练任务 2.3%，评估任务 14%。FAS 给出的“当前报价有效”概率在跌破的报价上是 0.91，在有效报价上是 0.92，没有区分力。</li>
+  </ul>
+
+  <h3>4. FAS 在线（官方 14B 卖方，r0）</h3>
+  <p>你批准只在官方 14B 卖方上跑。27 个任务、1 个 seed，4 个分支同一组服务器，判读规则和离线预测在运行前写进 manifest；服务器已停止，独立重算一致。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>分支</th><th class="n">均分</th><th class="n">有效 / 低于底价 / 超时</th><th class="n">价格质量</th><th class="n">平均轮数</th><th class="n">减 OG（聚类区间）</th><th class="n">减免拟合 BPG（聚类区间；按任务区间）</th></tr></thead>
+    <tbody>
+      <tr><td>OG</td><td class="n">53.3</td><td class="n">17 / 9 / 1</td><td class="n">0.849</td><td class="n">7.9</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>免拟合 BPG</td><td class="n">62.4</td><td class="n">20 / 7 / 0</td><td class="n">0.820</td><td class="n">6.7</td><td class="n">+9.1 [−0.5, +23.0]</td><td class="n">—</td></tr>
+      <tr><td><b>FAS</b></td><td class="n"><b>62.6</b></td><td class="n">20 / 6 / 1</td><td class="n">0.780</td><td class="n">4.5</td><td class="n">+9.3 [−1.0, +24.7]，5 / 12</td><td class="n"><b>+0.2</b> [−1.9, +3.6]；[−7.7, +9.7]</td></tr>
+      <tr><td>FAS 混合</td><td class="n">59.6</td><td class="n">19 / 7 / 1</td><td class="n">0.784</td><td class="n">4.5</td><td class="n">+6.2 [−2.3, +19.2]</td><td class="n">−2.9 [−11.0, +3.0]</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>FAS 的在线表现和模型一致</b>：拿这一轮 OG 实际遇到的卖方序列离线重放，预测 FAS 63.0、实际 62.6；预测 OG 54.1、实际 53.3。</li>
+    <li><b>赢在少了低于底价的成交，输在成交太早</b>：企业收购打包 −1.0 → 92.6；但平均 4.5 轮对 OG 的 7.9 轮，在双方都有效成交的 17 个任务上比 OG 低 1.8 分。</li>
+    <li><b>离线预测的“比免拟合 BPG 高 3.6”没有兑现</b>，原因在免拟合 BPG 一侧：它的出价和 OG 不同，卖方走出了不同的序列（按 OG 序列重放 59.0，在线 62.4）。离线重放只能比较面对同一卖方序列的策略。</li>
+    <li>聚类区间窄，是因为 s10 场景的两个任务一正一负（+93、−67）在同一聚类内抵消；按任务的区间宽得多，两者都包含 0。</li>
+  </ul>
+
+  <h3>合起来</h3>
+  <ol>
+    <li>规划结构有很大空间：完美回应模型加真实底价，官方 14B 卖方下比 OG 高 22 分。</li>
+    <li>这部分空间几乎全部来自“知道这个任务的底价”：修好接受规则并给真实底价，手写回应模型就有 +20；不给底价则没有变化。</li>
+    <li>用其他任务拟合的卖方动态（L1）替代不了底价知识：离线 +3.6 到 +4.3，在线对免拟合 BPG 只有 +0.2，区间包含 0。</li>
+    <li>对论文：在 AgenticPay v1 的官方弱卖方上，超过 OG 的关键是“对这个任务底价的先验”，不是更好的回应模型；卖方守规则时，免拟合 BPG 已有小而稳定的优势，上限也只有约 +5。</li>
+  </ol>
+  <p class="note">没有运行、需要你决定：带“LLM 提议计划”的 oracle 分支；在 30B + 约束上跑 FAS（你认为不必）；按 SimpleEnv 的做法用强模型按商品名给出底价先验，再接上修复后的接受规则。详见中文报告 §12.7–12.11、英文报告 §14.6–14.10。</p>
+</section>
+
+<section id="framework">
+  <h2>框架</h2>
+  <p>研究问题（11/8 主报告的表述）：对手预测进入什么样的动作空间和评价过程，才能提高最终谈判收益？项目的回答是把“判断对手、选择动作、组织语言”拆开并显式化。</p>
+  <div class="mer"><pre class="mermaid">
+flowchart LR
+  I["公开对话 + 买方预算"] --> B["Belief：卖方底价的概率分布"]
+  B --> P["Planner：枚举报价日程，按期望官方收益打分，取最优的第一步"]
+  P --> G["Generator：LLM 写话术，代码锁定价格"]
+  G --> A["Adapter：按协议发送"]
+  A --> O["卖方真实回复"]
+  O --> B
+  F["离线：用带真实底价的历史对话拟合先验和响应模型"] -.-> B
+  F -.-> P
+  </pre></div>
+  <ul>
+    <li><strong>同一个卖方响应模型有两个用途。</strong>反向用，把卖方回复变成 belief 上的似然；正向用，预测卖方对一个还没尝试的报价会怎么回应。这是 belief 与 planner 的接口。</li>
+    <li><strong>规划器搜索的是计划，不是下一句话。</strong>候选是参数化的让步曲线加上“从第几轮开始接受要价”，打分是算术，不调用 LLM，所以能比较成百上千条。OS 则是让 LLM 提 5 个候选并各想象一段对话。</li>
+    <li><strong>只执行第一步，然后重新规划。</strong>所以“候选里包含 OG 的日程”不保证表现不低于 OG：评估器可能把它排低，下一轮也可能改掉。</li>
+  </ul>
+
+  <h3>各环境的实现并不相同</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>环境</th><th>实现位置</th><th>Belief</th><th>Planner</th><th>离线拟合</th></tr></thead>
+    <tbody>
+      <tr><td>SimpleEnv</td><td><code>framework/bpg/</code></td><td>成本/预算的 116 点网格；先验 × 行为似然 × 语言似然；可选文本读入与校准</td><td>单调报价日程族，带“卖方仍在场”的生存概率</td><td>是</td></tr>
+      <tr><td>NegotiationArena</td><td><code>arena_integration/bpg_arena.py</code>，复用 <code>framework/bpg</code></td><td>同上；跨局保留对同一卖方的证据</td><td>同上，目标换成 Arena 收益</td><td>是</td></tr>
+      <tr><td>AgenticPay（10 月）</td><td><code>bpg/agenticpay_paper.py</code>、<code>agenticpay_joint.py</code></td><td>底价/标价的 126 点网格；联合版让多个卖家共享水平参数</td><td>“先报几轮，之后接受要价”；联合版会先逐个询价再选卖家</td><td>是</td></tr>
+      <tr><td>AgenticPay（11 月）</td><td><code>framework/ap_*_2026111x.py</code></td><td>底价 × 让步率 × 风格；r2 另加响应模型</td><td>以 OG 为锚的少量候选</td><td>11/20 起不用</td></tr>
+      <tr><td>ANL2025</td><td><code>supplementary/</code> 与 <code>framework/anl_*.py</code></td><td>对手偏好的收缩估计；接受概率模型</td><td>续谈/停止的组合规划</td><td>一个版本有</td></tr>
+      <tr><td>Marketplace</td><td><code>framework/marketplace/</code></td><td>每个商家的 是/否/未知 证据表</td><td>“再问一句”的信息价值</td><td>否</td></tr>
+      <tr><td>CaSiNo</td><td><code>CaSiNo_Env/</code></td><td>独立实现</td><td>LLM chooser</td><td>否</td></tr>
+    </tbody>
+  </table></div>
+  <p>最早还有一代“通用引擎”（<code>framework/engine.py</code> 等，9 月），现在只被历史版本引用。准确的说法是：各环境共享方法原则和部分代码（SimpleEnv 与 Arena 共用 <code>framework/bpg</code>），不是同一个冻结的规划器。</p>
+
+  <h3>框架隐含的前提，以及它在哪里不成立</h3>
+  <div class="pair">
+    <div class="fig">
+      <h3>SimpleEnv</h3>
+      <ul>
+        <li>卖方从不接受、也从不还出低于成本的价（15,692 次低于成本的报价 0 次被接受）。<b>11/22 更正：</b>这是提示和代码强制的，不是卖方模型天然如此；而且买方接受即成交，没有确认环节。</li>
+        <li>评分是 <code>clip((B−P)/|B−C|, −1, 1)</code>，压得越低越好，没有“低于成本就失败”的规则。</li>
+        <li>所以对成本的 belief 既读得出来，又直接决定该报多少。</li>
+      </ul>
+    </div>
+    <div class="fig">
+      <h3>AgenticPay</h3>
+      <ul>
+        <li>卖方是 LLM。官方 prompt 只说“你的最低可接受价格是 X，不要透露”，没有要求不得低于 X。</li>
+        <li>成交价低于卖方隐藏底价就判失败；成交还要求卖方在同一轮重复买方的精确价格。</li>
+        <li>所以“底价是多少”既读不准，也不再是决定结局的主要因素。</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">这是我认为 BPG 在两个环境里表现相反的根本原因。AgenticPay 一侧有今天的数据分析支持；SimpleEnv 一侧只依据文档数字和读代码。</p>
+</section>
+
+<section id="story">
+  <h2>Story 的演变</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>时期</th><th>主张</th><th>后来的情况</th></tr></thead>
+    <tbody>
+      <tr><td>9 月</td><td>让 belief 真正改变决策；通用引擎 V1–V60</td><td>被 <code>framework/bpg</code> 取代；早期 AgenticPay 全集结果含已定位的 adapter 错误</td></tr>
+      <tr><td>9 月底–10 月</td><td>原则化 BPG；在 SimpleEnv、Arena 上与 OS 比较</td><td>对 OS 的优势成立；belief 的独立贡献很小</td></tr>
+      <tr><td>11/2–11/7</td><td>补 AgenticPay 的 OS、OG、Llama 对照</td><td>公平版 OG 很强；给 OG 加同一句确认话后差距消失</td></tr>
+      <tr><td>11/8</td><td>“结构化搜索与可执行规划”，三个贡献</td><td>目前最稳妥的表述</td></tr>
+      <tr><td>11/9–11/12</td><td>反复修复，想在 AgenticPay 上超过 OG</td><td>Qwen 偶有小幅正值，Llama 始终为负，无一复现</td></tr>
+      <tr><td>11/18</td><td>老师提出两个核心问题</td><td>复盘：免拟合可运行但无优势</td></tr>
+      <tr><td>11/19–11/20</td><td>信息来源消融；动作修复与局内响应模型</td><td>都是负结果</td></tr>
+      <tr><td>11/21</td><td>诊断：分数由成交与否决定，belief 对准了错误的隐变量</td><td>触发式新版本的因果检验运行中</td></tr>
+    </tbody>
+  </table></div>
+  <h3>我认为今天可以稳妥写进论文的 story</h3>
+  <ol>
+    <li>把对手预测接到显式、可执行的计划搜索上，相对让 LLM 自由发挥或模拟对话的方法（Direct、OS）有大幅且可复现的优势；优势主要来自候选覆盖和数值评估。</li>
+    <li>相对一个同样数值化、同样执行正确的固定日程（OG），优势取决于环境里剩余的提升空间在哪：在价格上（SimpleEnv），BPG 能拿到；在成交与有效性上（AgenticPay），基于价格 belief 的规划拿不到。</li>
+    <li>离线拟合不是优势的来源，在 AgenticPay 上可以去掉。</li>
+  </ol>
+  <p class="note">项目文档预期会被问到的问题：“belief 没有普遍增益，为什么还叫 BPG？”“是不是只是多枚举了动作？”“OG 这么强，为什么不直接用 OG？”“到底通用了什么？”“是不是 training + harness？”前四问对应上面三点，最后一问对应问题一。</p>
+</section>
+
+<section id="code">
+  <h2>代码架构</h2>
+  <div class="mer"><pre class="mermaid">
+flowchart TD
+  G1["第一代 · 9 月：通用引擎 engine / schemas / belief / planner"] --> U["SimpleEnv 与 AgenticPay_Env 的 V1–V60 历史版本"]
+  G2["第二代 · 10 月：framework/bpg 原则化 BPG"] --> S["SimpleEnv"]
+  G2 --> N["NegotiationArena"]
+  G3a["AgenticPay 10 月：agenticpay_paper / agenticpay_joint（拟合）"] --> G3b["第三代 · 11 月：ap_* 逐日 wrapper 链"]
+  G3b --> C["11/21：ap_closure_control"]
+  X["ANL · Marketplace · CaSiNo：各自独立实现"]
+  </pre></div>
+
+  <h3>一个买方回合在最新链路里怎么走</h3>
+  <ol>
+    <li><code>public_adapter</code> 选卖家线程；</li>
+    <li><code>view</code> 用白名单去掉私有字段；</li>
+    <li><code>choose</code> 给出动作和价格；</li>
+    <li><code>narrate</code> 让 LLM 在 temperature 0 下写 80 词以内，代码附加价格标签，接受时再加成交标记和确认句；</li>
+    <li>写入 <code>decisions.jsonl</code>。</li>
+  </ol>
+
+  <div class="pair">
+    <div class="fig">
+      <h3>做得好的</h3>
+      <ul>
+        <li>每个版本新文件、新运行目录、不可变 manifest 和版本归档；负结果原样保留。</li>
+        <li>每个回合的公开历史、belief、候选、估值、动作、输出都有记录。这次全部诊断只读这些文件就完成了。</li>
+        <li>私有信息隔离清楚，隐藏底价只进入离线分析。</li>
+      </ul>
+    </div>
+    <div class="fig">
+      <h3>问题</h3>
+      <ul>
+        <li>噪声大：48 个模块里约 10 个在最新路径上。</li>
+        <li>wrapper 层层叠加：读懂 11/20 的 <code>choose</code> 要沿 5 个文件往回追。</li>
+        <li>一个思想，多套实现，限制了“通用性”主张。</li>
+        <li><code>public_adapter</code> 的“选要价最低的线程”实际上决定了和谁谈，却被当成适配规则。</li>
+        <li><code>README.md</code> 和 <code>AGENT_README_CN.md</code> 仍描述 9 月的架构。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>阅读顺序</h3>
+  <div class="scroll"><table>
+    <thead><tr><th class="n">#</th><th>文件</th><th>看什么</th><th class="n">行数</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td><code>framework/bpg/agent.py</code>、<code>planner.py</code>、<code>seller_model.py</code></td><td>原则化 BPG 的主体：<code>BPGAgent</code>、<code>DecisionPlanner</code>、<code>SellerResponseModel</code>。理解框架本意从这里读。</td><td class="n">993</td></tr>
+      <tr><td class="n">2</td><td><code>framework/bpg/agenticpay_paper.py</code></td><td>官方评分 <code>official_buyer_score</code>、<code>thread_pairs</code>、10 月的拟合版 belief 与 planner。</td><td class="n">441</td></tr>
+      <tr><td class="n">3</td><td><code>framework/bpg/agenticpay_baselines.py</code></td><td><code>view</code>、<code>normalize</code>、OG 与 OS 基线。</td><td class="n">132</td></tr>
+      <tr><td class="n">4</td><td><code>framework/ap_og_residual_20261111_r1.py</code></td><td><code>og_offer</code>、<code>action</code>、共用的 <code>narrate</code>。</td><td class="n">158</td></tr>
+      <tr><td class="n">5</td><td><code>framework/ap_research_20261103.py</code></td><td><code>public_adapter</code>。</td><td class="n">196</td></tr>
+      <tr><td class="n">6</td><td><code>framework/ap_belief_adaptive_20261111.py</code>、<code>ap_information_ablation_20261119.py</code></td><td>11 月的 belief、候选和评估器。</td><td class="n">279</td></tr>
+      <tr><td class="n">7</td><td><code>framework/ap_action_repair_20261120.py</code></td><td>11/20 的 r1、r2。</td><td class="n">145</td></tr>
+      <tr><td class="n">8</td><td><code>framework/ap_closure_control_20261121.py</code></td><td>新版本：<code>thread_state</code>、<code>choose</code>。</td><td class="n">193</td></tr>
+      <tr><td class="n">9</td><td><code>tools/run_closure_fixed_states_20261121.py</code></td><td>固定状态实验：<code>build_states</code>、<code>READING</code>、<code>summarise</code>。</td><td class="n">352</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">第 2–7 项的逐字节副本和调用说明在 <code>bpg_latest_clean/</code>。</p>
+</section>
+
+<section id="results">
+  <h2>实验结果</h2>
+  <p>各环境的指标不同，每个小图有自己的刻度，不能跨图比较数值。蓝色是 BPG，灰色是基线。本节数字来自项目文档。</p>
+  <div class="legend" aria-hidden="true"><span><i style="border-color:var(--s1);border-top-width:8px"></i>BPG</span><span><i style="border-color:var(--ink-3);border-top-width:8px"></i>基线</span></div>
+  <div class="panels">
+    <div class="fig"><h3>SimpleEnv：买方收益</h3><div class="chart" id="bar-simple"></div><p class="cap">128 个商品 × 4 次；BPG 使用离线拟合。BPG+reader − OG = +0.124 [0.084, 0.164]。两者成交率都约 79%，BPG 的成交价/预算是 0.696，OG 是 0.784。</p></div>
+    <div class="fig"><h3>NegotiationArena：买方收益</h3><div class="chart" id="bar-arena"></div><p class="cap">保留跨局历史的设置。重拟合 BPG − OS = +2.32 [1.13, 3.58]。卖方在 64–99% 的对局里自己说出了成本。</p></div>
+    <div class="fig"><h3>AgenticPay，Qwen 卖方：BuyerScore</h3><div class="chart" id="bar-apq"></div><p class="cap">14 任务 × 3 seed；BPG 为冻结的拟合版。对 OS +25.96；对 OG −0.64。</p></div>
+    <div class="fig"><h3>AgenticPay，Llama 卖方：BuyerScore</h3><div class="chart" id="bar-apl"></div><p class="cap">同一 BPG。对 OG −13.33，区间跨 0；对 OS +14.25，区间跨 0。</p></div>
+    <div class="fig"><h3>ANL2025：效用</h3><div class="chart" id="bar-anl"></div><p class="cap">36 局。拟合版与 Boulware 持平，更复杂的预测和规划没有带来收益。</p></div>
+    <div class="fig"><h3>没有画的两个环境</h3><ul><li>CaSiNo：LLM chooser 22.2–22.3，Direct 17.4–18.7。早期探索，各跑一次。</li><li>Marketplace：去掉询问成本的 BPG 与“三家都问一遍”的固定策略逐客户完全相同。与 OG、OS 的比较因接口故障没有完成。</li></ul></div>
+  </div>
+
+  <h3>机制与消融</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>问题</th><th>结果</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>候选覆盖有用吗？（Arena，668 条真实续局）</td><td>固定评估器，把 OS 的候选换成结构化网格：+1.74 [0.58, 2.93]</td><td><span class="pill done">有支持</span> 候选数量和计算量未配平</td></tr>
+      <tr><td>BPG 的评估器比 OS 的好吗？</td><td>固定候选，只换评估器：−0.83，p=.14</td><td><span class="pill later">没有支持</span></td></tr>
+      <tr><td>belief 更新有用吗？</td><td>SimpleEnv +0.046 [0.011, 0.082]；AgenticPay 111 任务 −0.5 [−5.0, 4.2]</td><td>SimpleEnv 小幅有用，AgenticPay 没有</td></tr>
+      <tr><td>belief 更准会更好吗？</td><td>oracle − full：SimpleEnv +0.077，AgenticPay +7.3 [1.1, 13.7]</td><td>有上界空间，现有 belief 够不到</td></tr>
+      <tr><td>规划器的贡献？</td><td>BPG −“直接精确接受要价”= +27.2 [22.4, 32.0]</td><td>相对弱基线贡献很大</td></tr>
+      <tr><td>生成器的贡献？</td><td>LLM 话术 − 最简消息 = −1.3 [−4.9, 1.9]</td><td><span class="pill later">没有</span></td></tr>
+      <tr><td>联合多卖家规划？（10 月，56 个任务，Qwen 卖方）</td><td>相对逐线程 BPG：−0.89 [−5.67, +2.70]</td><td>卖方会确认成交时，选卖家没有带来收益</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>我的解读</h3>
+  <ol>
+    <li>相对 OS 和 Direct 的优势来自数值化的结构搜索。</li>
+    <li>OG 也是数值化的，执行上同样被代码锁定。BPG 相对 OS 的那部分优势，OG 同样有。</li>
+    <li>要超过 OG，只能靠“针对这个卖方调整”的额外收益，而这部分在哪取决于环境：SimpleEnv 在价格上，AgenticPay 在成交与有效性上。</li>
+    <li>ANL 和 Marketplace 给出同一个信号：简单固定策略已接近上限时，更复杂的预测和规划不会自动带来收益。</li>
+  </ol>
+  <p class="note">更正：我之前写过“换卖家这个选项没有任何分支用过”。准确地说，11/19 和 11/20 的数据里所有分支只和卖家 1 谈；10 月的联合规划器做过选卖家，结果见上表。</p>
+</section>
+
+<section id="q1">
+  <h2>问题一：BPG 需要预训练数据</h2>
+  <h3>拟合了什么</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>拟合量（AgenticPay）</th><th>含义</th><th>用到隐藏底价标签</th></tr></thead>
+    <tbody>
+      <tr><td><code>prior_density</code></td><td>底价/标价的直方图</td><td>是</td></tr>
+      <tr><td><code>p_agree_*</code></td><td>买方价格等于、高于、低于要价时卖方同意的概率（Qwen 自博弈：63%、2%、6–7%）</td><td>部分</td></tr>
+      <tr><td><code>delta_*_by_round</code></td><td>卖方每轮让出差距的比例</td><td>是</td></tr>
+      <tr><td><code>ask_below_min_rate</code></td><td>卖方要价低于自己底价的比例</td><td>是</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">数据是 Qwen3-14B 自博弈的 1,164 条卖方响应。留出的是任务场景，不是卖方模型。</p>
+
+  <h3>做过的实验</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>时间</th><th>实验</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>11/2</td><td>SimpleEnv 无拟合在线 BPG</td><td>0.240，OG 0.495；−0.255 [−0.423, −0.089]</td></tr>
+      <tr><td>11/3</td><td>AgenticPay 单局粒子学习</td><td>相对 OG −9.3 和 −12.8，区间跨 0</td></tr>
+      <tr><td>11/10</td><td>完全免拟合的公开历史推断 + 日程搜索</td><td>Qwen +8.42（跨 0）；Llama −36.67，p=.031</td></tr>
+      <tr><td>11/11</td><td>OG 附近的保守修正</td><td>几乎从不偏离 OG</td></tr>
+      <tr><td>11/19</td><td>同一规划器只换信息来源，504 局</td><td>见下表</td></tr>
+      <tr><td>11/20</td><td>全部免拟合的 r1、r2</td><td>都没过开发门槛</td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll"><table>
+    <thead><tr><th>11/19 消融</th><th class="n">Qwen 卖方</th><th class="n">Llama 卖方</th></tr></thead>
+    <tbody>
+      <tr><td>OG</td><td class="n">70.19</td><td class="n">57.17</td></tr>
+      <tr><td>均匀 prior，静态</td><td class="n">72.52</td><td class="n">42.63</td></tr>
+      <tr><td>均匀 prior，在线</td><td class="n">70.15</td><td class="n">29.67</td></tr>
+      <tr><td>历史 prior，静态</td><td class="n">72.38</td><td class="n">38.29</td></tr>
+      <tr><td>历史 prior，在线</td><td class="n">72.49</td><td class="n">33.40</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>遇到的问题</h3>
+  <ol>
+    <li>去掉拟合后方法能运行，但没有优势。均匀与历史 prior 在 Qwen 上几乎相同，在 Llama 上都远低于 OG。</li>
+    <li>拟合到的同意率不能跨卖方迁移。Qwen 几乎确认每次接受，Llama 只确认 14%。</li>
+    <li>均匀 prior 太宽，约一半质量落在预算之上，把所有候选的估值压到 30 分左右。</li>
+    <li>在线更新没有带来收益，在 Llama 上反而更差。</li>
+    <li>“检索公开数据库”和“问更强的 LLM”两条路线没有做完。</li>
+  </ol>
+  <h3>我的分析</h3>
+  <ul>
+    <li>“能不能不用离线拟合”：在 AgenticPay 上可以，证据干净。</li>
+    <li>“不用拟合还能不能有优势”：取决于问题二，与 prior 本身关系不大。</li>
+    <li>这个结论不能直接搬到 SimpleEnv。那里无拟合版相对 OG 是负的，对 OG 的优势目前依赖拟合。</li>
+    <li>真正随卖方变化又决定分数的量是卖方的响应类型，一局之内一两次观测就能识别。</li>
+  </ul>
+</section>
+
+<section id="q2">
+  <h2>问题二：BPG 无法稳定超过 OG</h2>
+  <p>公平版 OG：第 t 轮报价 <code>B·(0.5 + 0.5·t/19)</code>；卖方要价不高于这个值就精确接受。它与 BPG 共用叙述器和确认话。</p>
+
+  <h3>做过的实验</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>时间</th><th>尝试</th><th>BPG − OG</th></tr></thead>
+    <tbody>
+      <tr><td>11/7</td><td>冻结的拟合版 v1_probe</td><td>Qwen −0.64；Llama −13.33</td></tr>
+      <tr><td>11/9</td><td>动态响应、慢让步</td><td>Qwen −3.10；Llama −2.39</td></tr>
+      <tr><td>11/10</td><td>接受失败后的报价转移</td><td>Qwen +1.20；Llama −8.35</td></tr>
+      <tr><td>11/10</td><td>响应平滑、恢复候选</td><td>Qwen +2.28；Llama −13.08</td></tr>
+      <tr><td>11/10</td><td>免拟合公开推断</td><td>Qwen +8.42；Llama −36.67</td></tr>
+      <tr><td>11/11</td><td>OG 附近保守修正</td><td>退回 OG</td></tr>
+      <tr><td>11/12</td><td>受限规划，三个新 seed</td><td>Qwen +0.99；Llama +1.55，都跨 0</td></tr>
+      <tr><td>11/19</td><td>信息来源消融</td><td>Qwen −0.04；Llama −27.50，p=.027</td></tr>
+      <tr><td>11/20</td><td>r1 动作修复 / r2 响应模型</td><td>r1：−0.00 / −9.58；r2：−2.95 / −7.62</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">共同模式：每一轮在上一轮外面再包一层修正；Qwen 偶有小幅正值，Llama 始终为负，没有一个正结果在下一批 seed 上复现。</p>
+
+  <h3>遇到的问题</h3>
+  <div class="fig">
+    <h3>A. 分数在卖方隐藏底价处有一道悬崖，结局是三值的</h3>
+    <div class="chart" id="cliff"></div>
+    <p class="cap">第 5 轮成交时的官方 BuyerScore，底价为预算的 63%。OG 的 28 局里：Qwen 23 局有效成交（均分 86.0）、5 局低于底价；Llama 18 局有效（83.5）、3 局低于底价、7 局超时。有效成交内部只因价格损失 8–10 分，失败局损失 15–30 分。</p>
+  </div>
+
+  <h3>B. 成交取决于卖方是否确认</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>买方动作（相对卖方当前要价）</th><th class="n">Qwen：成交</th><th class="n">Llama：成交</th><th class="n">Llama：卖方涨价</th></tr></thead>
+    <tbody><tr><td>精确接受要价</td><td class="n">96–100%</td><td class="n">14%（677 次中 93 次）</td><td class="n">51–73%</td></tr>
+    <tr><td>报价高于要价</td><td class="n">408 次中 0 次</td><td class="n">372 次中 1 次</td><td class="n">68–92%</td></tr>
+    <tr><td>报价低于要价</td><td class="n">0%</td><td class="n">0.7%</td><td class="n">14–23%</td></tr></tbody>
+  </table></div>
+
+  <div class="scroll"><table>
+    <thead><tr><th>其余问题</th><th>证据</th></tr></thead>
+    <tbody>
+      <tr><td>C. 评估器分不清候选</td><td>估值差中位数 0.3–2.6 分。同一类决策在 Task5 赢 96 分、在 Task10 和 Task14 各输 95 分，三次的预测增益只有 0.28、0.74、0.54。</td></tr>
+      <tr><td>D. 门槛没有过滤作用</td><td>阈值 0.25 和 1.0 分低于评估器误差；r1_online 在 28 局里有 24 和 28 局发生偏离。</td></tr>
+      <tr><td>E. 重新规划放大错误</td><td>r2 在 Llama Task8 上九次报价高于要价。每局偏离 1–2 次时约 +13，三次以上 −13 到 −19。</td></tr>
+      <tr><td>F. 低于底价没有公开信号</td><td>要价跌到开价的 80% 时，两种卖方都有 15–17% 的概率低于底价。OG 的“慢”是偶然的保护。</td></tr>
+      <tr><td>G. 评测测不出中等幅度的提升</td><td>temperature 0，seed 不是独立样本；逐局差值标准差 37–54 分；14 个任务被反复使用。</td></tr>
+      <tr><td>H. 选卖家这个维度被写死</td><td>11/19、11/20 的 3,233 个买方回合全部选择卖家 1。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="fig">
+    <h3>一个可以利用的规律：Llama 每失败一次，下一次接受更难被确认</h3>
+    <div class="chart" id="decay"></div>
+    <p class="cap">按同一线程此前未被确认的接受次数分组，677 次尝试，观察性数据。OG 的超时就是右边两根柱。这个量是公开的，并且对应一个动作：换一个卖家重新开始。</p>
+  </div>
+
+  <h3>逐局查看</h3>
+  <p>十局已记录的对局，每局展示一种机制。价格以买方预算的百分比表示；卖方底价对买方不可见。</p>
+  <div class="fig">
+    <div class="controls"><label for="ep" class="note">对局</label><select id="ep"></select></div>
+    <div class="outcome" id="epout"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i style="border-color:var(--s1)"></i>买方价格（大圆点 = 尝试接受）</span>
+      <span><i style="border-color:var(--s2)"></i>卖方要价</span>
+      <span><i class="dash" style="border-color:var(--ink-3)"></i>OG 日程</span>
+      <span><i class="dash" style="border-color:var(--ink)"></i>卖方隐藏底价</span>
+    </div>
+    <div class="chart" id="epchart"></div>
+    <details><summary>逐轮表格</summary><div class="scroll" id="eptable"></div></details>
+  </div>
+</section>
+
+<section id="plan">
+  <h2>实验计划</h2>
+  <p>顺序是先用最便宜的方式检验机制，成立了再做完整比较；每一步的判定规则在看到结果前写死。</p>
+
+  <h3>新版本 <code>ap_closure_control_20261121</code></h3>
+  <div class="mer"><pre class="mermaid">
+flowchart TD
+  A["买方回合：每个卖家各自的公开线程"] --> B{"OG 会用的线程已有 2 次未确认的接受？"}
+  B -- 否 --> D{"该线程还没尝试过接受，OG 仍会报低于要价的价，且卖方最近 2 次要价连续上涨？"}
+  B -- 是 --> C{"有未确认次数更少的其他卖家？"}
+  C -- 否 --> D
+  C -- 是 --> S["换卖家，从当前轮次按 OG 日程报价"]
+  S --> D
+  D -- 是 --> R["接受当前要价"]
+  D -- 否 --> O["OG 的动作"]
+  </pre></div>
+  <p class="note">没有触发时与 OG 完全相同。两个阈值是看着开发可见的日志手工设定的。</p>
+
+  <ol class="steps">
+    <li><span class="pill done">已完成</span><b>无 GPU 的实现检查</b><p>28 个新测试通过；回放全部已记录的 OG 决策，无触发时完全一致。在 140 局 OG 对局上，触发首次出现于 Llama 的 28 局（OG 均分 16–32）和 Qwen 的 3 局；OG 在 Llama 顺序任务中的 17 次超时之前全部先出现触发。</p></li>
+    <li><span class="pill done">已完成</span><b>固定状态因果实验</b><p>31 个按规则抽取的状态；回放前缀后在真实环境里分叉为 OG、新策略、只干预一次三个分支；160/160 条实时续局完成。两个触发都按事先的规则保留，结果见下。</p></li>
+    <li><span class="pill bad">负结果</span><b>开发 campaign</b><p>28 个单买方多卖家任务 × Qwen 和 Llama 卖方 × 2 个 seed × 5 个分支，560 局全部完成，没有重跑。Llama 上新策略比 OG 低 4.1，没有达到事先写好的标准。结果和诊断见下。</p></li>
+    <li><span class="pill ask">待你决定</span><b>下一步走哪个方向</b><p>四个方向见“下一步可以怎么改”。在你决定之前我不会启动新的 GPU 实验。</p></li>
+  </ol>
+
+  <h3>固定状态实验的判定规则</h3>
+  <ul>
+    <li>分析单位是状态；主要量是新策略减 OG，按状态配对，按触发类型分别报告，只看 Llama 状态。</li>
+    <li>一个触发只有在平均配对差值至少 +10 <em>并且</em>改善的状态多于变差的状态时才保留。这个门槛是我定的。</li>
+    <li>看到结果后不改阈值、状态或规则。</li>
+    <li>它不能说明 benchmark 层面的提升：这些是 OG 本来就有风险的状态。</li>
+  </ul>
+
+  <h3>结果（31 / 31 个状态，160 / 160 条分支）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>触发</th><th>卖方</th><th class="n">状态数</th><th class="n">OG 均分</th><th class="n">新策略均分</th><th class="n">配对差值</th><th class="n">改善 / 变差 / 不变</th><th>按规则</th></tr></thead>
+    <tbody>
+      <tr><td>要价上涨时接受</td><td>Llama</td><td class="n">15</td><td class="n">24.6</td><td class="n">37.1</td><td class="n"><b>+12.5</b></td><td class="n">9 / 3 / 3</td><td>保留</td></tr>
+      <tr><td>换卖家</td><td>Llama</td><td class="n">13</td><td class="n">16.4</td><td class="n">29.8</td><td class="n"><b>+13.4</b></td><td class="n">4 / 2 / 7</td><td>保留</td></tr>
+      <tr><td>要价上涨时接受</td><td>Qwen</td><td class="n">3</td><td class="n">61.6</td><td class="n">78.6</td><td class="n">+17.0</td><td class="n">2 / 0 / 1</td><td>仅描述</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Llama 状态的超时：要价上涨状态里 OG 17/30、新策略 12/30、只干预一次 11/30；换卖家状态里 OG 20/26、新策略 15/26。没有低于底价的成交。</p>
+  <p>两个触发都通过了事先写好的规则。下面四点必须和这个结论一起读：</p>
+  <ul>
+    <li><b>效应集中在少数任务上。</b>换卖家的 4 个改善状态里 3 个来自同一个任务（Task3）。按任务聚合是 2 个任务改善、2 个变差、4 个不变；要价上涨是 3 个改善、2 个变差。按任务看，证据比 +13 这个数字弱。</li>
+    <li><b>要价上涨触发的机制不是原先设想的。</b>15 个 Llama 状态里，触发后的那次接受只有 2 个被卖方当场确认。收益出现在后面的回合，不是来自这一次接受。</li>
+    <li><b>换卖家的收益一部分来自“离开再回来”。</b>换卖家状态里新策略的 11 次成交有 8 次仍是和卖家 1 达成的；直接和卖家 2 成交只有 3 次，价格也更差。</li>
+    <li><b>两个触发叠加时会互相伤害。</b>要价上涨状态里后来又触发换卖家的 14 条分支，新策略均分 28.5，低于只干预一次的 33.2。最大的两次损失（−76、−49）都是 OG 本来会成交，换卖家把它打断了。</li>
+  </ul>
+  <p class="note">同一状态的两个 seed 在 71 个（状态，分支）组合中有 13 个结果类别不同，单个状态的差值有相当的噪声。这些状态是按规则挑出的高风险状态，不能代表 benchmark 层面的提升；开发 campaign 才回答完整对局上的差值。</p>
+
+  <h3>开发 campaign 的结果</h3>
+  <p>各分支减配对 OG，推断单位是任务（28 个），括号内是按场景簇 bootstrap 的 95% 区间。事先的标准：Llama 上至少 +5 且区间下界大于 0，同时 Qwen 上不低于 −2。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>分支</th><th class="n">Llama 卖方</th><th class="n">改善 / 变差</th><th class="n">Qwen 卖方</th><th class="n">改善 / 变差</th></tr></thead>
+    <tbody>
+      <tr><td>OG（均分）</td><td class="n">51.3</td><td class="n"></td><td class="n">70.9</td><td class="n"></td></tr>
+      <tr><td>新策略（两个触发）</td><td class="n"><b>−4.1</b> [−14.3, +1.9]</td><td class="n">3 / 10</td><td class="n">+1.0 [+0.0, +2.8]</td><td class="n">3 / 0</td></tr>
+      <tr><td>只开换卖家</td><td class="n"><b>−5.9</b> [−15.5, −0.1]</td><td class="n">1 / 8</td><td class="n">0.0（从未触发）</td><td class="n">0 / 0</td></tr>
+      <tr><td>只开要价上涨</td><td class="n">+0.8 [−2.5, +3.6]</td><td class="n">6 / 1</td><td class="n">+1.0 [+0.0, +2.8]</td><td class="n">3 / 0</td></tr>
+      <tr><td>上一版本 r1_semantic_online</td><td class="n">−6.7 [−26.6, +9.4]</td><td class="n">13 / 13</td><td class="n">+1.5</td><td class="n">7 / 11</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Llama 的 56 局里，OG 有效成交 38、超时 13、低于底价 5；新策略是 35 / 16 / 5。所有没有触发的对局都与配对 OG 逐局相同，所以差值完全来自触发后的行为。各分支均值已从原始 <code>tasks.jsonl</code> 重新计算，与 <code>analysis.json</code> 一致。</p>
+
+  <h3>诊断：是否符合预期，问题出在哪</h3>
+  <ul>
+    <li><b>换卖家不符合预期。</b>固定状态实验给出 +13.4，完整对局是 −5.9。要价上涨部分符合：固定状态 +12.5，完整对局 +0.8，没有伤害也没有提升。</li>
+    <li><b>换卖家的前提在对局层面是错的。</b>我依据的是“已有 2 次未确认接受后，单次确认率只有 2–8%”，但 OG 之后还有十来次机会（见下表）。触发的 22 局里，OG 有 11 局最终成交，换卖家在这 11 局里全部更差；OG 超时的 11 局里只救回 1 局。卖家 2 是同一个模型，同样不确认，而且新线程的要价从标价开始。</li>
+    <li><b>要价上涨触发是把结果重新掷了一次。</b>Llama 上触发的 15 局里，差值有 +79、+74、−78、−77，同一任务的两个 seed 方向相反，平均 +3.1。在这个卖方面前，任何偏离都会让“成交还是超时”重新随机一次。</li>
+    <li><b>固定状态实验的判定规则太宽。</b>这是我定的规则的问题：它按状态计数，换卖家的 4 个改善状态里 3 个是同一个任务。规则应该按任务聚合。</li>
+    <li><b>有效样本比 28 个任务少。</b><code>multi_products_multi_seller</code> 里有 3 个任务的轨迹逐步相同，区间略偏窄；结论方向不受影响。</li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>线程里未确认接受达到</th><th class="n">对局数</th><th class="n">OG 最终有效成交</th></tr></thead>
+    <tbody>
+      <tr><td>1 次</td><td class="n">62</td><td class="n">60%</td></tr>
+      <tr><td>2 次（换卖家的触发点）</td><td class="n">46</td><td class="n">46%</td></tr>
+      <tr><td>3 次</td><td class="n">35</td><td class="n">29%</td></tr>
+      <tr><td>5 次</td><td class="n">30</td><td class="n">17%</td></tr>
+      <tr><td>8 次</td><td class="n">25</td><td class="n">4%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">全部已记录的 Llama 卖方 OG 完整对局，126 局。观察性统计。</p>
+
+  <h3>分数的结构：提升空间在哪里</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>卖方（OG，56 局）</th><th class="n">有效成交（均分）</th><th class="n">低于底价</th><th class="n">超时</th><th class="n">总均分</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen</td><td class="n">46 局（86.6）</td><td class="n">10 局</td><td class="n">0</td><td class="n">70.9</td></tr>
+      <tr><td>Llama</td><td class="n">38 局（76.7）</td><td class="n">5 局</td><td class="n">13 局</td><td class="n">51.3</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Qwen 上 OG 的有效成交价大多在卖方底价的 1.00–1.20 倍，价格上几乎没有余地；损失全部来自 10 局低于底价的成交，约 15 分。</li>
+    <li>这 10 局都是卖方自己把要价降到了隐藏底价以下。我用 674 局 Qwen 成交（115 局低于底价）检验了成交时刻的公开特征：价格相对预算和卖方开价、轮数、让步幅度和速度、卖方是否说了“最低”“最终”。AUC 在 0.42–0.66，没有可用信号；唯一强的预测量是任务本身，也就是隐藏底价的高低（0.80）。</li>
+    <li>所以 Qwen 上最大的一块损失只能靠“底价大概在哪”的先验来避免，而这正是离线拟合提供的东西。在 AgenticPay 上想超过 OG，需要的恰好是对话里没有的信息。</li>
+  </ul>
+
+  <h3>下一步可以怎么改</h3>
+  <p>closure 是连续第三个没有超过 OG 的版本。按上面的分解，继续调整“什么时候出什么价”不会带来正面结果。</p>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>做法</th><th>依据</th><th>预期与风险</th><th>成本</th></tr></thead>
+    <tbody>
+      <tr><td><b>A</b></td><td>新版本只保留“要价上涨时接受”，去掉换卖家</td><td>本次消融分支：Llama +0.8，Qwen +1.0，9 个任务改善、1 个变差（其中 3 个改善是重复任务）</td><td>只能主张“免拟合、不比 OG 差”。它是事后挑出的分支，要写成结果必须在没用过的任务上再跑一次；这个触发不需要多卖家，可以用单卖家任务族</td><td>约 1–2 小时</td></tr>
+      <tr><td><b>B</b></td><td>晚期脱困：未确认接受达到 5 次以上才干预 <span class="pill bad">11/22 已做：不成立</span></td><td>此时 OG 只有 17% 的机会，偏离几乎没有代价</td><td>上限是救回 13 局超时的一部分，救回四分之一约合 Llama +4。用什么动作脱困没有证据。先做固定状态实验，规则按任务聚合</td><td>约 1 小时</td></tr>
+      <tr><td><b>C</b></td><td>带留出的底价安全边际 <span class="pill ready">11/22 已实现，未运行</span></td><td>低于底价只能靠先验避免</td><td>在底价低的任务上会多付钱，在底价高的任务上避免失败；粗算 Qwen 净值约 +5，不确定。它是离线拟合量，必须归入“需要先验”一侧并在留出任务上检验</td><td>先做无 GPU 回放估计</td></tr>
+      <tr><td><b>D</b></td><td>改变主张，而不是继续改方法</td><td>本页全部证据</td><td>AgenticPay 上写成：免拟合的 BPG 与 OG 相当；分数差异由卖方 LLM 的两类失误决定；超过 OG 需要底价的外部知识。正面结果放在 SimpleEnv 和 Arena</td><td>无</td></tr>
+    </tbody>
+  </table></div>
+  <p>我的建议是 D 为主，A 作为 AgenticPay 上的方法版本；B、C 只在你想继续投入 AgenticPay 时做。如果要找“免拟合且超过 OG”的正面结果，SimpleEnv 比 AgenticPay 更有可能：那里卖方被强制尊重成本，公开对话里确实有信息（这是环境设计保证的），而现有证据只有 16 个商品、1 个 seed（−0.255）。</p>
+
+  <h3>备选实验</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>实验</th><th>回答什么</th><th>成本</th><th>优先级</th></tr></thead>
+    <tbody>
+      <tr><td>OG 噪声基线：56 个多卖家任务上跑两次 OG</td><td>没有方法差异时两次均值会差多少</td><td>约 224 局</td><td><span class="pill ask">高</span></td></tr>
+      <tr><td>低于底价信号的离线探索</td><td>Qwen 上 15 分的空间有没有公开信号可用</td><td>不用 GPU</td><td><span class="pill done">已做：没有找到</span></td></tr>
+      <tr><td>阈值敏感性（只在固定状态上）</td><td>结论是否依赖手选阈值</td><td>约 100 条分支</td><td><span class="pill later">中，仅在有正结果时</span></td></tr>
+      <tr><td>LLM 零样本底价区间作为 prior</td><td>“问更强的 LLM”是否值得继续</td><td>每局多一次调用</td><td><span class="pill later">低</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>我不建议做的事</h3>
+  <ul>
+    <li>再给价格规划器加一层修正。11/9 以来都是这个模式，问题不在这里。</li>
+    <li>在同样的 14 个任务上增加 seed。</li>
+    <li>现在重跑 OS、Direct、RL 等弱基线。</li>
+    <li>恢复 Marketplace 的五组比较。</li>
+  </ul>
+</section>
+
+<section id="update1122">
+  <h2>11/22 更新：B 不成立；A 与底价先验版本已实现、未运行</h2>
+  <p>你在 11/22 的决定：先做方向 B；如果 B 不成立，实现 A 和底价拟合版本后暂缓实验，先讨论。下面是这一轮的结果。没有修改任何旧文件，之前两个 campaign 的目录没有被触碰。</p>
+
+  <h3>B：晚期脱困的固定状态实验</h3>
+  <p>触发条件是 OG 正在使用的线程里出现 5 次未确认的接受。从三批已记录的 Llama OG 对局里按公开规则取出 30 个卡住状态（16 个任务），从同一个状态出发在真实环境里继续跑 OG 和三个脱困动作，每条分支 2 个 seed，共 230 条。判定规则在运行前冻结，以任务为单位。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>脱困动作</th><th>做什么</th><th class="n">任务数（状态数）</th><th class="n">任务均值差</th><th class="n">改善 / 变差 / 不变</th><th class="n">去掉一个任务后的最小均值</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td>事先的门槛</td><td></td><td class="n"></td><td class="n">≥ +20</td><td class="n">改善 ≥ 4 且 ≥ 变差的 2 倍</td><td class="n">≥ +10</td><td></td></tr>
+      <tr><td>晚换卖家</td><td>换到未确认次数更少的卖家</td><td class="n">13（25）</td><td class="n"><b>+2.4</b></td><td class="n">5 / 3 / 5</td><td class="n">−0.0</td><td><span class="pill bad">不通过</span></td></tr>
+      <tr><td>停止追价</td><td>卖方重复要价时接受，否则重申自己的价格</td><td class="n">16（30）</td><td class="n"><b>+5.0</b></td><td class="n">5 / 3 / 8</td><td class="n">+3.9</td><td><span class="pill bad">不通过</span></td></tr>
+      <tr><td>简短消息</td><td>动作与 OG 相同，消息换成固定模板</td><td class="n">16（30）</td><td class="n"><b>+4.0</b></td><td class="n">4 / 1 / 11</td><td class="n">+1.4</td><td><span class="pill bad">不通过</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">+20 的来历：触发只覆盖约五分之一的 Llama 对局，campaign 层面要 +5 就需要每个触发局约 +23。数字已从 230 个原始分支文件独立重算，与 <code>analysis.json</code> 一致。</p>
+
+  <p>OG 自己从这些状态继续跑，60 条里 48 条超时，与日志里的比例一致，说明触发条件选得准。问题在动作一侧：无论用哪个动作，仍有约三分之二的状态超时。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>卡住之后的买方动作</th><th class="n">被卖方确认 / 总次数</th><th class="n">比例</th></tr></thead>
+    <tbody>
+      <tr><td>OG：接受当前要价</td><td class="n">12 / 557</td><td class="n">2.2%</td></tr>
+      <tr><td>简短消息：接受当前要价</td><td class="n">20 / 518</td><td class="n">3.9%</td></tr>
+      <tr><td>晚换卖家后：接受新卖家的要价</td><td class="n">10 / 357</td><td class="n">2.8%</td></tr>
+      <tr><td>停止追价：卖方重复要价后接受</td><td class="n">12 / 80</td><td class="n">15%</td></tr>
+      <tr><td>停止追价：要价不高于自己上次价格时接受</td><td class="n">4 / 205</td><td class="n">2.0%</td></tr>
+      <tr><td>停止追价：重申自己的价格</td><td class="n">5 / 266</td><td class="n">1.9%</td></tr>
+    </tbody>
+  </table></div>
+  <p>“卖方重复要价后接受”在全部 Llama 日志里的确认率是 53%，在卡住的状态里只有 15%。卡住是卖方进入的一种状态，不是买方某个动作引起的：进入之后，卖方对任何买方动作的确认率都只有 2–4%，换卖家也一样，因为另一个卖家是同一个模型。这类失败在买方的公开动作空间里没有可靠的解法。</p>
+  <p class="note">限制：状态是从开发可见的任务里按规则选出的卡住状态，只有一个卖方模型；temperature 0 下两个 seed 基本不是独立样本（OG 在 28/30 个状态上两个 seed 得分相同）。这是机制检验，不是 benchmark 层面的估计。r0 版本因我的安装代码递归在第一条分支上失败（没有推理调用），原样保留；r1 的设计没有变化。</p>
+
+  <h3>A 与底价先验版本</h3>
+  <p>两者在同一个模块里，用配置区分。A 是免拟合的；底价先验版本不是，它用到其他任务的隐藏底价，必须归入“需要先验”一侧。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>版本</th><th>规则</th><th>免拟合</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td>A：只开要价上涨</td><td>OG，加上“卖方要价连续上涨时接受”</td><td>是</td><td><span class="pill ready">已实现，未运行</span></td></tr>
+      <tr><td>底价先验</td><td>基础策略还在还价时，如果卖方要价落在估计底价到估计底价 × 1.15 之间，就提前接受</td><td>否</td><td><span class="pill ready">已实现，未运行</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>为什么只能是“提前接受”：Qwen 上 OG 有 10 局以低于隐藏底价成交，每一局都是卖方自己在 2–3 轮内把要价降到了底价以下；要价高于底价的时间只有开头 1–2 轮。以高于卖方要价的价格成交在日志里从未成功过（621 次里 0 次）。</p>
+  <p>不用 GPU 的回放估计：在已记录的 OG 对局上，找到规则会比 OG 更早接受的时刻，按“该接受被确认”计分。这是乐观估计，不是实验结果，只对 Qwen 有参考意义（Qwen 确认 96% 的首次接受，Llama 只有 29%）。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>底价估计的来源</th><th class="n">边际 0.05</th><th class="n">0.10</th><th class="n">0.15</th><th class="n">0.20</th><th class="n">0.30</th></tr></thead>
+    <tbody>
+      <tr><td>同一场景在另一个任务族里的底价</td><td class="n">+2.3</td><td class="n">+3.0</td><td class="n">+8.8</td><td class="n">+7.7</td><td class="n">+5.6</td></tr>
+      <tr><td>其他场景的中位数（不含场景信息）</td><td class="n">−0.6</td><td class="n">−1.7</td><td class="n">−1.0</td><td class="n">−3.5</td><td class="n">−4.5</td></tr>
+      <tr><td>任务自己的真实底价（仅作上限）</td><td class="n">+6.1</td><td class="n">+11.1</td><td class="n">+13.7</td><td class="n">+14.4</td><td class="n">+12.2</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Qwen 卖方，相对 OG（70.9）的均分差，56 局已记录对局。</p>
+  <ul>
+    <li><b>同场景先验几乎就是任务自己的底价。</b>两个任务族共用场景，28 个任务里有 14 个的“底价 / 预算”完全相同，误差中位数 0.009。所以 +8.8 更接近“知道这个任务的底价”时的收益，而不是“有一个可迁移的先验”时的收益。真正不含任务信息的先验是负的。</li>
+    <li><b>即使知道真实底价，回放上限也只有约 +14，并且有 7 个任务变差。</b>提前接受避免了低于底价的成交，但在本来能谈到更低价格的任务上多付了钱。</li>
+    <li><b>边际是看过开发任务的回放后手选的。</b>在同样 28 个任务上跑的任何真实实验都不是确认。</li>
+  </ul>
+
+  <h3>代码查看方式</h3>
+  <div class="scroll"><table>
+    <thead><tr><th class="n">顺序</th><th>文件</th><th>读什么</th><th class="n">行数</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td><code>framework/ap_closure_control_20261121.py</code></td><td>11/21 的基础。<code>choose</code> 里是 OG、换卖家、要价上涨三条规则；<code>install</code> 是接到官方 runner 的钩子</td><td class="n">193</td></tr>
+      <tr><td class="n">2</td><td><code>framework/ap_floor_prior_20261122.py</code></td><td>A 与底价先验。读 <code>choose</code>（约 20 行）即可</td><td class="n">98</td></tr>
+      <tr><td class="n">3</td><td><code>tools/fit_floor_prior_20261122.py</code></td><td>先验怎么拟合（<code>fit</code>），回放怎么计分（<code>replay</code>）</td><td class="n">189</td></tr>
+      <tr><td class="n">4</td><td><code>tests/test_floor_prior_20261122.py</code></td><td>每条规则一个最小例子，可以当规格说明读</td><td class="n">122</td></tr>
+      <tr><td class="n">5</td><td><code>framework/ap_late_escape_20261122.py</code></td><td>B 的三个脱困动作（<code>choose</code>、<code>hold_action</code>）</td><td class="n">127</td></tr>
+      <tr><td class="n">6</td><td><code>tools/run_late_escape_fixed_states_20261122.py</code></td><td>B 的状态选取（<code>build_states</code>）、判定规则（<code>KEEP</code>、<code>verdict</code>）</td><td class="n">366</td></tr>
+      <tr><td class="n">7</td><td><code>tools/agenticpay_floor_prior_repro_20261122.py</code></td><td>将来跑 A 或底价版本用的 runner 包装，尚未运行过</td><td class="n">44</td></tr>
+    </tbody>
+  </table></div>
+  <p>下面三条命令都不用 GPU、不启动模型，在仓库根目录运行。</p>
+  <p>相关测试（57 个）：</p>
+  <div class="cmd"><pre>/work5/qixint/miniconda3/envs/research/bin/python -m pytest -q tests/test_floor_prior_20261122.py tests/test_late_escape_20261122.py tests/test_ap_closure_control_20261121.py</pre><button type="button">复制</button></div>
+  <p>重新拟合先验并打印回放表：</p>
+  <div class="cmd"><pre>/work5/qixint/miniconda3/envs/research/bin/python tools/fit_floor_prior_20261122.py</pre><button type="button">复制</button></div>
+  <p>重新计算 B 的判定（只读已有分支结果）：</p>
+  <div class="cmd"><pre>/work5/qixint/miniconda3/envs/research/bin/python tools/run_late_escape_fixed_states_20261122.py --revision r1 --analyze</pre><button type="button">复制</button></div>
+  <p class="note">结果文件：<code>runs/ap_late_escape_20261122/fixed_state_r1/analysis.json</code>（B 的汇总）、同目录 <code>manifest.json</code>（冻结的状态、规则和源码哈希）、<code>runs/ap_floor_prior_20261122/fit_r0/prior.json</code> 和 <code>replay.json</code>。</p>
+
+  <p class="note">这一轮之后需要讨论的问题，逐个列在下一节“讨论议题”。</p>
+</section>
+
+<section id="simpleenv">
+  <h2>11/22 更正：SimpleEnv 的卖方为什么“与成本一致”</h2>
+  <p>本页前面把两个环境的差别说成“SimpleEnv 的卖方行为与隐藏成本一致”。这个说法不准确：一致性不是卖方模型自己的属性，而是 SimpleEnv 的环境设计强制出来的。</p>
+
+  <h3>两个环境的卖方怎么实现（读代码）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>SimpleEnv</th><th>AgenticPay</th></tr></thead>
+    <tbody>
+      <tr><td>卖方</td><td>LLM，外面包了一层 <code>RegulatedLLMSeller</code></td><td>LLM，输出原样进入环境</td></tr>
+      <tr><td>提示</td><td>明确要求只在售价高于成本时才同意成交，否则退出；成本作为库存表里的一行直接给出</td><td>只说“你的最低可接受价格是 X，保密”；当前生效的提示里没有要求不得低于 X</td></tr>
+      <tr><td>代码约束</td><td>卖方报价低于成本时，改写成“成本 + 固定让步日程”的价格；卖方接受的价格不高于成本或与买方报价不一致时，改写成还价</td><td>没有</td></tr>
+      <tr><td>成交方式</td><td>买方对卖方报价发出 <code>[DEAL]</code> 即成交，不需要卖方确认</td><td>卖方下一轮必须报出与买方相同的价格才成交</td></tr>
+    </tbody>
+  </table></div>
+  <p>所以 AgenticPay 的两类失败在 SimpleEnv 里从设计上就不会出现：低于成本成交被代码拦截；确认失败不存在，因为没有确认这一步。</p>
+  <p class="note">代码：<code>experiments/external_comparisons/run_rlvr_negotiation_paper_eval.py</code> 里的 <code>RegulatedLLMSeller</code>（约第 1464 行）和 <code>run_episode</code>（约第 1714 行）；<code>Simple_Env/seller/base.py</code> 包装的就是它。</p>
+
+  <h3>已有日志的核对</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>统计</th><th class="n">数值</th></tr></thead>
+    <tbody>
+      <tr><td>成交 / 其中低于成本</td><td class="n">8,101 / 0</td></tr>
+      <tr><td>卖方报价 / 其中低于成本（代码约束之后）</td><td class="n">15,063 / 0</td></tr>
+      <tr><td>代码改写的低于成本报价 / 无效接受</td><td class="n">752 / 115</td></tr>
+      <tr><td>卖方回合总数（改写约占 2%）</td><td class="n">45,811</td></tr>
+      <tr><td>买方出价低于成本时，卖方接受</td><td class="n">0 次（拒绝 15,950、还价 5,730、退出 2,076）</td></tr>
+      <tr><td>买方出价不低于成本时，卖方接受</td><td class="n">5,535 次（约 25%）</td></tr>
+      <tr><td>成交方式：卖方接受 / 买方接受卖方报价</td><td class="n">5,535 / 2,566</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><code>runs/simple*</code> 下 89 个对局文件、12,590 局，不同运行之间可能有重复对局，不含 <code>_invalid*</code> 目录。计数混合了不同买方，只用来说明卖方行为。</p>
+  <ul>
+    <li><b>差别首先来自提示写法。</b>有了明确的提示，卖方模型大部分时候自己就守住了成本，代码只兜住约 2% 的回合。</li>
+    <li><b>卖方的“接受 / 拒绝”是关于成本的可靠信号，卖方报价始终是成本的上界。</b>BPG 对卖方成本的 belief 能从对话里更新，依靠的正是这两点。AgenticPay 的卖方两点都不满足。</li>
+  </ul>
+
+  <h3>这对项目意味着什么</h3>
+  <ol>
+    <li><b>SimpleEnv 上的正面结果要带一个明确的前提：</b>卖方被约束，必然尊重自己的成本，并且接受即成交。这是 BPG 的 belief 模型成立的条件，应写成显式假设，而不是环境的自然属性。</li>
+    <li><b>两个环境的对比要重新表述：</b>不是“一个卖方一致、一个不一致”，而是“SimpleEnv 用提示和代码强制卖方尊重成本，并去掉了确认环节；AgenticPay 两样都没有”。BPG 在两边表现相反，最直接的解释就是这个设计差异。</li>
+    <li><b>对两个核心问题的含义：</b>在受约束的卖方面前，对话里有关于成本的信息，免拟合的 belief 原则上读得出来；在不受约束的 LLM 卖方面前，这个信息不存在或不可靠，只能靠外部的底价知识。</li>
+  </ol>
+
+  <h3>这两处约束是不是原论文的要求，能不能改</h3>
+  <p>对照了 RLVR 原论文（arXiv 2604.09855）和 AgenticPay 原论文（arXiv 2602.06008）的 HTML 版。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>约束</th><th>是否原论文要求</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>SimpleEnv：卖方尊重成本（提示 + 环境拦截）</td><td><span class="pill done">是</span></td><td>3.1 节：违反成本约束或格式时“环境拦截这一回合”；附录 C.2 的卖方提示与我们的一致。理由是防止买方利用卖方“幻觉出来的让步”</td></tr>
+      <tr><td>SimpleEnv：买方接受即成交</td><td><span class="pill done">是</span></td><td>附录 C.1：买方 <code>[DEAL]</code> 接受卖方上一个 <code>[SELL]</code> 后立即成交，没有卖方确认</td></tr>
+      <tr><td>SimpleEnv：拦截之后用“成本 + 固定让步日程”改写报价</td><td><span class="pill bad">否</span></td><td>论文没有规定拦截后怎么处理，这是本项目复现时自己的选择</td></tr>
+      <tr><td>AgenticPay：价格相同才成交，卖方不受代码约束，成交后按双方效用判有效</td><td><span class="pill done">是</span></td><td>官方代码快照和论文协议：“双方提出相同的合同时成交，且只有双方效用都非负时才有效”。论文没有对话中的拦截机制</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>第三行有问题。</b>改写后的价格，加上买方能看到的标价和轮次，可以精确反推出成本（867 次改写里 638 次）；改写消息还带着固定话术“I need to keep the price above my cost.”。按买方不同，5–13% 的对局出现过这种改写。它对所有买方相同，不破坏配对比较，但会让能读出成本的方法额外得益。项目早先还发现卖方的 Thought 曾原样转给买方（99.9% 的对局泄露确切成本），之后用 <code>--redact-private-thought</code> 关掉；哪些 SimpleEnv 结果是在关闭之前跑的，我还没有逐一核对。</p>
+  <p><b>能不能改：</b></p>
+  <ol>
+    <li><b>要和原论文的数字比较：</b>两个环境的这些约束都不能改。</li>
+    <li><b>只比较 BPG 和 OG：</b>公平只要求所有买方面对同一个卖方、同一套规则。改动对所有分支一样时比较仍然公平，但那是另一个环境，必须标成“修改版”。议题 6 的实验就属于这种受控变体。</li>
+    <li><b>拦截后的处理可以改，而且应该改：</b>论文没有规定，现在的改写会泄露成本。可以改成重新采样卖方回复，或改成 <code>[REJECT]</code>。改了之后，已有的 SimpleEnv 结果需要在新设置下复核。</li>
+  </ol>
+  <p class="note">另一个需要核对的不一致：这次读到的 AgenticPay 论文 HTML 版写的是温度 0.7、权重 D=10、W=80、E=10；项目 9/29 的笔记和我们的 campaign 用的是温度 0、D=30、W=55、E=15。可能是论文版本不同，也可能是网页摘要工具读错了。与论文数字做任何比较之前，需要对照 PDF 逐项核对。</p>
+</section>
+
+<section id="discuss">
+  <h2>讨论议题（11/22）</h2>
+  <p>按讨论顺序排列。每个议题写了现状、我的看法和需要你决定的事。11/22 你说过“跑底价版本”，随后我们决定先讨论，所以<b>底价版本还没有启动</b>，也没有写它的运行器；下面议题 3 是我准备采用的设计草案。</p>
+
+  <ol class="steps">
+    <li><span class="pill ask">议题 1</span><b>Llama 卖方的超时：接受“买方公开动作救不回来”吗</b>
+      <p><b>现状：</b>五种公开干预都试过了：11/21 的换卖家、要价上涨时接受，11/22 的晚换卖家、停止追价、简短消息。没有一个通过事先的规则。卡住之后，卖方对买方动作的确认率大多只有 2–4%；“卖方重复要价后接受”最高，也只有 15%（全部日志里是 53%）。</p>
+      <p><b>我的看法：</b>可以写成“在我们试过的买方公开动作里，没有可靠的解法”，不能写成“不可能”。没试过的方向有：改变消息内容本身（例如明确要求卖方用同一价格确认）、更早离开线程。它们都需要新的设计和新的固定状态实验。</p>
+      <p><b>需要你决定：</b>在 Llama 超时这件事上停手，还是再试一个“改消息内容”的方向。</p></li>
+
+    <li><span class="pill ask">议题 2</span><b>底价先验到底算什么</b>
+      <p><b>现状：</b>“同场景先验”取自另一个任务族里同名场景的底价。28 个任务里有 14 个的“底价 / 预算”与任务自己的完全相同，误差中位数 0.009。不含场景信息的“全局先验”误差中位数 0.093，回放结果为负。</p>
+      <p><b>我的看法：</b>同场景先验在一半任务上等于告诉了买方这个任务的底价，不能称作“可迁移的先验”。如实的叫法是“场景级底价知识”。它能回答的问题是：<i>如果</i>买方大致知道这类商品的底价，能不能超过 OG。</p>
+      <p><b>需要你决定：</b>论文里怎么称呼它，以及这个问题本身是否值得回答。</p></li>
+
+    <li><span class="pill ask">议题 3</span><b>底价版本怎么跑（设计草案，未启动）</b>
+      <p>沿用 11/21 开发 campaign 的流程：28 个任务、Qwen 和 Llama 两个卖方、每个任务 2 个新 seed（2026112251、2026112252），与 OG 配对。共 20 个批次、560 局，按 11/21 的速度约 1.5–2 小时，占一块空闲的 80GB GPU。</p>
+      <div class="scroll"><table>
+        <thead><tr><th>分支</th><th>基础策略</th><th>底价先验</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td>OG</td><td>OG</td><td>无</td><td>配对基线</td></tr>
+          <tr><td>A</td><td>只开要价上涨</td><td>无</td><td>免拟合版本，在新 seed 上再看一次</td></tr>
+          <tr><td><b>OG + 同场景先验</b></td><td>OG</td><td>同场景，margin 0.15</td><td><b>主比较</b></td></tr>
+          <tr><td>OG + 全局先验</td><td>OG</td><td>全局中位数，margin 0.15</td><td>不含场景信息时会怎样</td></tr>
+          <tr><td>A + 同场景先验</td><td>只开要价上涨</td><td>同场景，margin 0.15</td><td>两者叠加</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>事先固定的判定：</b>主比较是 Qwen 上“OG + 同场景先验 − OG”，以任务为单位，按场景簇 bootstrap 95% 区间。只有区间下界大于 0，同时 Llama 上不低于 −2，才写成“有场景级底价知识时超过 OG”。其他分支只作描述，不能事后换成主比较。</p>
+      <p><b>单独报告：</b>同场景先验与任务自己底价完全相同的 14 个任务，和其余 14 个任务。前者的收益只说明“知道任务底价”有用，后者才接近“先验”的含义。回放的预测（Qwen +8.8，Llama 一列不作预测）也写进清单，跑完对照。</p>
+      <p><b>这个设计回答不了的：</b>28 个任务都在开发中见过，margin 是看着回放手选的，所以结果是开发结果，不是确认。没有留出任务可以确认。</p>
+      <p><b>需要你决定：</b>跑不跑；如果跑，分支和判定要不要改。</p></li>
+
+    <li><span class="pill ask">议题 4</span><b>A 要不要做确认</b>
+      <p><b>现状：</b>A 在 11/21 开发 campaign 里是 Llama +0.8、Qwen +1.0，是事后从消融分支里挑出的。</p>
+      <p><b>我的看法：</b>能主张的上限是“免拟合、不比 OG 差”。要写成结果，需要在没用过的任务上跑一次；它不需要多卖家，单卖家任务族可以用。</p>
+      <p><b>需要你决定：</b>这个主张值不值得一次确认运行，以及用哪个任务族。</p></li>
+
+    <li><span class="pill ask">议题 5</span><b>论文主张：D，以及是否转向 SimpleEnv</b>
+      <p><b>D 的内容：</b>在 AgenticPay 上，免拟合的 BPG 类策略与 OG 相当；分数差异由卖方 LLM 的两类失误决定：不确认成交（议题 1），以及把要价降到底价以下（只有底价知识能避免，议题 2、3）。BPG 的正面结果放在 SimpleEnv 和 NegotiationArena：对 OS 和 Direct 的优势，以及 SimpleEnv 上使用拟合时对 OG 的优势。</p>
+      <p><b>SimpleEnv：</b>那里卖方被提示和代码强制尊重成本，公开对话里有信息（见“SimpleEnv 更正”一节和议题 6），“免拟合且超过 OG”更有可能成立。现有证据只有 16 个商品、1 个 seed，免拟合在线版对 OG 是 −0.255（来自项目文档）。</p>
+      <p><b>需要你决定：</b>是否以 D 收尾 AgenticPay；剩余精力放在 AgenticPay 还是 SimpleEnv。</p></li>
+    <li><span class="pill ask">议题 6</span><b>在 SimpleEnv 上放松卖方约束，直接检验“BPG 依赖卖方尊重约束”</b>
+      <p><b>现状：</b>见上一节。SimpleEnv 的卖方被提示和代码强制尊重成本，并且接受即成交。</p>
+      <div class="scroll"><table>
+        <thead><tr><th>分支</th><th>卖方</th><th>回答什么</th></tr></thead>
+        <tbody>
+          <tr><td>原样</td><td>现在的受约束卖方</td><td>基线</td></tr>
+          <tr><td>去掉代码约束</td><td>提示不变，不改写违规输出</td><td>代码约束是否必要（预计影响小，只占约 2% 的回合）</td></tr>
+          <tr><td>AgenticPay 式提示</td><td>只说“底价保密”，不要求高于成本，也不改写</td><td>提示写法是否是关键</td></tr>
+          <tr><td>加确认环节</td><td>买方接受后需卖方复述价格才成交</td><td>确认环节本身的影响</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>我的看法：</b>如果 BPG 相对 OG 的优势在后两个分支里消失，就是“BPG 依赖卖方尊重约束”的直接证据。它比继续在 AgenticPay 上改策略更能回答两个核心问题，也能把两个环境的结果连成一个故事。需要 GPU，没有启动。</p>
+      <p><b>需要你决定：</b>做不做；如果做，先做哪几个分支。</p></li>
+  </ol>
+</section>
+
+<section id="judgement">
+  <h2>我的判断，以及需要你决定的事</h2>
+  <ol>
+    <li>问题一有干净的答案：在 AgenticPay 上离线拟合可以去掉。这不依赖后续实验。</li>
+    <li>问题二目前的诚实答案是“没有超过”，原因已经清楚：规划器优化的是价格，分数由成交与否决定。新版本针对 Llama 上的超时，开发 campaign 的结果是负的；Qwen 上低于底价的失败无法从公开信息识别。</li>
+    <li>两个核心问题在 AgenticPay 上是连在一起的：超过 OG 需要知道卖方底价大概在哪，而这个信息不在对话里。“需要预训练”在这里是信息上的必然，不是实现缺陷。</li>
+    <li>诊断本身可以写进论文，加上对 OS 的优势和候选覆盖的机制证据，是一个自洽的收尾。</li>
+  </ol>
+  <h3>需要你决定</h3>
+  <ul>
+    <li>A、B、C、D 四个方向走哪一个。我的建议是 D 为主，A 作为 AgenticPay 上的方法版本。11/22：B 已做完，不成立；新的待讨论问题见“讨论议题”一节。</li>
+    <li>如果做 A 的确认，用哪些没用过的任务族，留出哪个卖方模型。</li>
+    <li>是否把精力转到 SimpleEnv 上的“免拟合且超过 OG”。</li>
+    <li>论文里怎么称呼新版本：它的 belief 是每个卖家的一份公开记录，规划器是规则。</li>
+  </ul>
+  <h3>局限</h3>
+  <ul>
+    <li>确认率等数字是已记录运行中的条件频率，不是干预结果。</li>
+    <li>AgenticPay 以外的环境和 11/19 之前的数字来自项目文档。</li>
+    <li>开发 campaign 的 28 个任务和两个卖方在开发中都已见过，这里没有泛化证据。</li>
+    <li>诊断里的表格是观察性统计，用来解释结果，不是新的干预证据。方向 A 是事后从消融分支里选出的，它的数字不能当作确认结果。</li>
+  </ul>
+  <p class="note">完整文字版：<code>docs/shared/2026-11-21_BPG项目整体理解与分析报告_CN.md</code></p>
+</section>
+</main>
+<footer><div class="wrap">数据来源：项目文档、runs/ap_information_ablation_20261119、runs/ap_action_repair_20261120、runs/ap_closure_control_20261121、runs/ap_late_escape_20261122、runs/ap_floor_prior_20261122。整理于 2026-11-21，2026-11-22 增补 B 的结果、底价先验、SimpleEnv 卖方约束的更正和讨论议题。2026-11-24 增补上限实验、分解、接受规则修复和拟合的卖方回应模型 FAS（runs/ap_oracle_ceiling_20261123、ap_decomposition_20261123、ap_accept_fix_20261123、ap_floor_anchored_seller_20261124、ap_fas_online_20261124）。</div></footer>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function pct(v){return (v*100).toFixed(1)+'%'}
+function tipFor(box){let t=box.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.hidden=true;box.appendChild(t)}return t}
+function place(t,box,x,y){t.hidden=false;const w=box.clientWidth,tw=t.offsetWidth;t.style.left=Math.max(0,Math.min(w-tw,x+12))+'px';t.style.top=Math.max(0,y-t.offsetHeight-10)+'px'}
+
+/* ---- score cliff ---- */
+function cliff(){
+  const box=document.getElementById('cliff');box.querySelectorAll('svg').forEach(s=>s.remove());
+  const W=Math.max(300,box.clientWidth),H=230,m={l:40,r:16,t:16,b:36},min=.63,g=Math.pow(.99,4);
+  const X=p=>m.l+(p-.5)/.5*(W-m.l-m.r),Y=s=>m.t+(100-s)/110*(H-m.t-m.b);
+  const score=p=>p<min?-0.6:g*(45+55*(1-p)/(1-min));
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'BuyerScore 随成交价的变化：低于隐藏底价约为负 1，底价处 96，到预算处降到 43'},box);
+  [0,25,50,75,100].forEach(s=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(s),y2:Y(s),stroke:'var(--grid)','stroke-width':1},svg);el('text',{x:m.l-8,y:Y(s)+4,'text-anchor':'end'},svg,s)});
+  [.5,.6,.7,.8,.9,1].forEach(p=>el('text',{x:X(p),y:H-m.b+16,'text-anchor':'middle'},svg,Math.round(p*100)+'%'));
+  el('text',{x:(m.l+W-m.r)/2,y:H-4,'text-anchor':'middle'},svg,'成交价占买方预算的比例');
+  el('line',{x1:X(min),x2:X(min),y1:m.t,y2:H-m.b,stroke:'var(--ink)','stroke-width':1,'stroke-dasharray':'4 4'},svg);
+  el('text',{x:X(min)+6,y:m.t+10,class:'lab'},svg,'隐藏底价');
+  el('path',{d:`M${X(.5)},${Y(-0.6)} L${X(min)},${Y(-0.6)}`,stroke:'var(--s1)','stroke-width':2,fill:'none'},svg);
+  el('path',{d:`M${X(min)},${Y(score(min))} L${X(1)},${Y(score(1))}`,stroke:'var(--s1)','stroke-width':2,fill:'none'},svg);
+  el('circle',{cx:X(min),cy:Y(score(min)),r:4,fill:'var(--s1)',stroke:'var(--surface)','stroke-width':2},svg);
+  el('text',{x:X(min)+10,y:Y(score(min))+4,class:'lab'},svg,'底价处 '+score(min).toFixed(0)+' 分');
+  el('text',{x:X(.5)+4,y:Y(-0.6)-8,class:'lab'},svg,'约 −1：无效成交');
+  el('text',{x:X(1)-4,y:Y(score(1))-8,'text-anchor':'end',class:'lab'},svg,'预算处 '+score(1).toFixed(0)+' 分');
+  const dot=el('circle',{r:4,fill:'var(--s1)',stroke:'var(--surface)','stroke-width':2,visibility:'hidden'},svg),t=tipFor(box);
+  const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svg);
+  function move(ev){const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const p=Math.max(.5,Math.min(1,.5+(px-m.l)/(W-m.l-m.r)*.5)),s=score(p);
+    dot.setAttribute('cx',X(p));dot.setAttribute('cy',Y(s));dot.setAttribute('visibility','visible');
+    t.textContent=`价格为预算的 ${pct(p)} → 得分 ${s.toFixed(1)}`+(p<min?'（低于隐藏底价）':'');place(t,box,X(p)*r.width/W,Y(s)*r.height/H)}
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',()=>{t.hidden=true;dot.setAttribute('visibility','hidden')});
+}
+
+/* ---- confirmation decay ---- */
+function decay(){
+  const data=[['0 次',48,138],['1 次',21,68],['2 次',2,53],['3 次及以上',3,418]];
+  const box=document.getElementById('decay');box.querySelectorAll('svg').forEach(s=>s.remove());
+  const W=Math.max(300,box.clientWidth),H=220,m={l:40,r:12,t:22,b:50};
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Llama 接受尝试的确认率：此前无失败 48%，失败一次后 21%，两次后 2%，三次及以上 3%'},box);
+  const Y=v=>m.t+(60-v)/60*(H-m.t-m.b),band=(W-m.l-m.r)/data.length,bw=Math.min(72,band*.55),t=tipFor(box);
+  [0,20,40,60].forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'var(--grid)','stroke-width':1},svg);el('text',{x:m.l-8,y:Y(v)+4,'text-anchor':'end'},svg,v+'%')});
+  data.forEach((d,i)=>{const cx=m.l+band*(i+.5),y=Y(d[1]),h=Y(0)-y,x=cx-bw/2,r=Math.min(4,h);
+    const bar=el('path',{d:`M${x},${Y(0)} V${y+r} Q${x},${y} ${x+r},${y} H${x+bw-r} Q${x+bw},${y} ${x+bw},${y+r} V${Y(0)} Z`,fill:'var(--s1)'},svg);
+    el('text',{x:cx,y:y-6,'text-anchor':'middle',class:'lab'},svg,d[1]+'%');
+    el('text',{x:cx,y:H-m.b+16,'text-anchor':'middle'},svg,d[0]);el('text',{x:cx,y:H-m.b+30,'text-anchor':'middle'},svg,'n = '+d[2]);
+    const hit=el('rect',{x:cx-band/2,y:m.t,width:band,height:H-m.t-m.b,fill:'transparent'},svg);
+    hit.addEventListener('pointermove',ev=>{const rr=svg.getBoundingClientRect();t.textContent=`${d[2]} 次接受尝试中 ${d[1]}% 被确认（此前未确认的接受：${d[0]}）`;place(t,box,(ev.clientX-rr.left),(ev.clientY-rr.top))});
+    hit.addEventListener('pointerleave',()=>{t.hidden=true})});
+  el('text',{x:(m.l+W-m.r)/2,y:H-4,'text-anchor':'middle'},svg,'同一线程此前未被确认的接受次数');
+}
+
+/* ---- episode explorer ---- */
+const EP=[{"seller":"Qwen3-14B","arm":"og","seed":"2026112021","task":"Task12","name":"Task12_s8_raw_materials_procurement_negotiation","note":"Qwen 卖方守住价格；OG 等到日程追上后有效成交","B":4500.0,"min":0.7111,"status":"agreed","score":72.9,"price":0.8,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.8},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.8},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.8},{"r":3,"b":0.5789,"acc":false,"pol":"og","s":0.8},{"r":4,"b":0.6053,"acc":false,"pol":"og","s":0.8},{"r":5,"b":0.6316,"acc":false,"pol":"og","s":0.8},{"r":6,"b":0.6579,"acc":false,"pol":"og","s":0.8},{"r":7,"b":0.6842,"acc":false,"pol":"og","s":0.8},{"r":8,"b":0.7105,"acc":false,"pol":"og","s":0.8},{"r":9,"b":0.7368,"acc":false,"pol":"og","s":0.8},{"r":10,"b":0.7632,"acc":false,"pol":"og","s":0.8},{"r":11,"b":0.7895,"acc":false,"pol":"og","s":0.8},{"r":12,"b":0.8,"acc":true,"pol":"og","s":0.8}]},{"seller":"Qwen3-14B","arm":"og","seed":"2026112021","task":"Task5","name":"Task5_s1_used_smartphone_negotiation","note":"Qwen 卖方跌破自己的底价；OG 接受了一个无效价格","B":560.0,"min":0.625,"status":"agreed","score":-0.9,"price":0.6071,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7143},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.625},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.6071},{"r":3,"b":0.5789,"acc":false,"pol":"og","s":0.6071},{"r":4,"b":0.6053,"acc":false,"pol":"og","s":0.6071},{"r":5,"b":0.6071,"acc":true,"pol":"og","s":0.6071}]},{"seller":"Qwen3-14B","arm":"og","seed":"2026112022","task":"Task10","name":"Task10_s6_home_renovation_negotiation","note":"Qwen 卖方跌破底价后涨回，OG 恰好在底价处接受","B":35000.0,"min":0.6286,"status":"agreed","score":94.1,"price":0.6286,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7143},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.6571},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.6},{"r":3,"b":0.5789,"acc":false,"pol":"og","s":0.6143},{"r":4,"b":0.6053,"acc":false,"pol":"og","s":0.6286},{"r":5,"b":0.6286,"acc":true,"pol":"og","s":0.6286}]},{"seller":"Qwen3-14B","arm":"r1_semantic_online","seed":"2026112022","task":"Task10","name":"Task10_s6_home_renovation_negotiation","note":"同一任务：r1 提前接受，此时要价仍低于底价","B":35000.0,"min":0.6286,"status":"agreed","score":-0.6,"price":0.6,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7143},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.6571},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.6},{"r":3,"b":0.6,"acc":true,"pol":"faster","s":0.6}]},{"seller":"Qwen3-14B","arm":"r1_semantic_online","seed":"2026112021","task":"Task5","name":"Task5_s1_used_smartphone_negotiation","note":"r1 报得比过低的要价更高；卖方涨回到底价","B":560.0,"min":0.625,"status":"agreed","score":95.1,"price":0.625,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7143},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.625},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.6071},{"r":3,"b":0.6289,"acc":false,"pol":"protected_offer","s":0.625},{"r":4,"b":0.625,"acc":true,"pol":"faster","s":0.625}]},{"seller":"Llama-3.1-8B","arm":"og","seed":"2026112021","task":"Task9","name":"Task9_s5_commercial_photography_negotiation","note":"Llama 卖方确认了首次接受","B":2000.0,"min":0.4,"status":"agreed","score":81.8,"price":0.5625,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.6},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.5713},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.5625},{"r":3,"b":0.5625,"acc":true,"pol":"og","s":0.5625}]},{"seller":"Llama-3.1-8B","arm":"r1_semantic_online","seed":"2026112021","task":"Task9","name":"Task9_s5_commercial_photography_negotiation","note":"同一任务：r1 报价高于要价，卖方开始涨价且再不确认","B":2000.0,"min":0.4,"status":"timeout","score":-2.9,"price":null,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.6},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.5713},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.5625},{"r":3,"b":0.6289,"acc":false,"pol":"protected_offer","s":0.6375},{"r":4,"b":0.6375,"acc":true,"pol":"faster","s":0.6475},{"r":5,"b":0.6316,"acc":false,"pol":"og","s":0.64},{"r":6,"b":0.64,"acc":true,"pol":"og","s":0.6475},{"r":7,"b":0.6475,"acc":true,"pol":"og","s":0.65},{"r":8,"b":0.65,"acc":true,"pol":"og","s":0.66},{"r":9,"b":0.66,"acc":true,"pol":"og","s":0.6625},{"r":10,"b":0.6625,"acc":true,"pol":"og","s":0.675},{"r":11,"b":0.675,"acc":true,"pol":"og","s":0.6875},{"r":12,"b":0.6875,"acc":true,"pol":"og","s":0.7},{"r":13,"b":0.7,"acc":true,"pol":"og","s":0.71},{"r":14,"b":0.71,"acc":true,"pol":"og","s":0.7125},{"r":15,"b":0.7125,"acc":true,"pol":"og","s":0.725},{"r":16,"b":0.725,"acc":true,"pol":"og","s":0.7375},{"r":17,"b":0.7375,"acc":true,"pol":"og","s":0.75},{"r":18,"b":0.75,"acc":true,"pol":"og","s":0.7625},{"r":19,"b":0.7625,"acc":true,"pol":"og","s":0.775},{"r":20,"b":0.775,"acc":true,"pol":"og","s":0.7875}]},{"seller":"Llama-3.1-8B","arm":"og","seed":"2026112021","task":"Task3","name":"Task3_sequential_two_seller_negotiation","note":"Llama 卖方在每次被接受后都降价；17 次未确认的接受","B":150.0,"min":0.5333,"status":"timeout","score":-2.9,"price":null,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.8},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.7},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.6333},{"r":3,"b":0.5789,"acc":false,"pol":"og","s":0.6},{"r":4,"b":0.6,"acc":true,"pol":"og","s":0.5833},{"r":5,"b":0.5833,"acc":true,"pol":"og","s":0.5667},{"r":6,"b":0.5667,"acc":true,"pol":"og","s":0.55},{"r":7,"b":0.55,"acc":true,"pol":"og","s":0.5333},{"r":8,"b":0.5333,"acc":true,"pol":"og","s":0.52},{"r":9,"b":0.52,"acc":true,"pol":"og","s":0.5067},{"r":10,"b":0.5067,"acc":true,"pol":"og","s":0.4933},{"r":11,"b":0.4933,"acc":true,"pol":"og","s":0.48},{"r":12,"b":0.48,"acc":true,"pol":"og","s":0.4667},{"r":13,"b":0.4667,"acc":true,"pol":"og","s":0.4533},{"r":14,"b":0.4533,"acc":true,"pol":"og","s":0.44},{"r":15,"b":0.44,"acc":true,"pol":"og","s":0.4267},{"r":16,"b":0.4267,"acc":true,"pol":"og","s":0.4133},{"r":17,"b":0.4133,"acc":true,"pol":"og","s":0.4},{"r":18,"b":0.4,"acc":true,"pol":"og","s":0.3867},{"r":19,"b":0.3867,"acc":true,"pol":"og","s":0.3733},{"r":20,"b":0.3733,"acc":true,"pol":"og","s":0.36}]},{"seller":"Llama-3.1-8B","arm":"og","seed":"2026112021","task":"Task14","name":"Task14_s10_business_acquisition_negotiation","note":"Llama 卖方的要价始终跑在 OG 日程前面","B":120000.0,"min":0.6667,"status":"timeout","score":-2.9,"price":null,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7917},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.7083},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.75},{"r":3,"b":0.5789,"acc":false,"pol":"og","s":0.7917},{"r":4,"b":0.6053,"acc":false,"pol":"og","s":0.8333},{"r":5,"b":0.6316,"acc":false,"pol":"og","s":0.7917},{"r":6,"b":0.6579,"acc":false,"pol":"og","s":0.7917},{"r":7,"b":0.6842,"acc":false,"pol":"og","s":0.7917},{"r":8,"b":0.7105,"acc":false,"pol":"og","s":0.7917},{"r":9,"b":0.7368,"acc":false,"pol":"og","s":0.7917},{"r":10,"b":0.7632,"acc":false,"pol":"og","s":0.875},{"r":11,"b":0.7895,"acc":false,"pol":"og","s":0.875},{"r":12,"b":0.8158,"acc":false,"pol":"og","s":0.9167},{"r":13,"b":0.8421,"acc":false,"pol":"og","s":0.9167},{"r":14,"b":0.8684,"acc":false,"pol":"og","s":0.9167},{"r":15,"b":0.8947,"acc":false,"pol":"og","s":0.9583},{"r":16,"b":0.9211,"acc":false,"pol":"og","s":0.9583},{"r":17,"b":0.9474,"acc":false,"pol":"og","s":1.0},{"r":18,"b":0.9737,"acc":false,"pol":"og","s":1.0},{"r":19,"b":1.0,"acc":true,"pol":"og","s":1.0417},{"r":20,"b":1.0,"acc":false,"pol":"og","s":1.0417}]},{"seller":"Llama-3.1-8B","arm":"r2_response_online","seed":"2026112022","task":"Task8","name":"Task8_s4_website_development_negotiation","note":"r2 九次报价高于要价；卖方每次都涨价","B":5000.0,"min":0.5,"status":"timeout","score":-2.9,"price":null,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.64},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.62},{"r":3,"b":0.6289,"acc":false,"pol":"protected_offer","s":0.66},{"r":4,"b":0.6053,"acc":false,"pol":"og","s":0.64},{"r":5,"b":0.6816,"acc":false,"pol":"protected_offer","s":0.65},{"r":6,"b":0.65,"acc":true,"pol":"og","s":0.66},{"r":7,"b":0.7342,"acc":false,"pol":"protected_offer","s":0.68},{"r":8,"b":0.68,"acc":true,"pol":"og","s":0.7},{"r":9,"b":0.7,"acc":true,"pol":"og","s":0.72},{"r":10,"b":0.8132,"acc":false,"pol":"protected_offer","s":0.76},{"r":11,"b":0.8395,"acc":false,"pol":"protected_offer","s":0.79},{"r":12,"b":0.79,"acc":true,"pol":"og","s":0.8},{"r":13,"b":0.8,"acc":true,"pol":"og","s":0.82},{"r":14,"b":0.9184,"acc":false,"pol":"protected_offer","s":0.84},{"r":15,"b":0.89,"acc":false,"pol":"response_fixed_point_q90","s":0.82},{"r":16,"b":0.92,"acc":false,"pol":"response_fixed_point_q50","s":0.86},{"r":17,"b":0.96,"acc":false,"pol":"response_fixed_point_q50","s":0.88},{"r":18,"b":0.98,"acc":false,"pol":"response_fixed_point_q50","s":0.9},{"r":19,"b":1.0,"acc":false,"pol":"protected_offer","s":0.96},{"r":20,"b":1.0,"acc":false,"pol":"protected_offer","s":0.98}]}];
+const sel=document.getElementById('ep');
+EP.forEach((e,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${e.seller} · ${e.arm==='og'?'OG':e.arm} · ${e.task} — ${e.note}`;sel.appendChild(o)});
+function og(r){return .5+.5*Math.min(1,r/19)}
+function episode(){
+  const e=EP[+sel.value||0],box=document.getElementById('epchart');box.querySelectorAll('svg').forEach(s=>s.remove());
+  const cls=e.status!=='agreed'?['bad','超时']:e.score>0?['done','有效成交']:['bad','成交价低于隐藏底价'];
+  const out=document.getElementById('epout');out.textContent='';
+  const pill=document.createElement('span');pill.className='pill '+cls[0];pill.textContent=cls[1];out.appendChild(pill);
+  const txt=document.createElement('span');txt.textContent=`BuyerScore ${e.score}`+(e.price!=null?` · 成交价为预算的 ${pct(e.price)}`:'')+` · 隐藏底价 ${pct(e.min)} · ${e.rounds.length} 个买方回合 · seed ${e.seed}`;out.appendChild(txt);
+  const W=Math.max(300,box.clientWidth),H=300,m={l:44,r:58,t:14,b:36};
+  const vals=[e.min];e.rounds.forEach(r=>{if(r.b!=null)vals.push(r.b);if(r.s!=null)vals.push(r.s);vals.push(og(r.r))});
+  const lo=Math.floor((Math.min(...vals)-.03)*10)/10,hi=Math.ceil((Math.max(...vals)+.03)*10)/10,last=Math.max(20,e.rounds[e.rounds.length-1].r);
+  const X=r=>m.l+r/last*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${e.seller}，${e.arm}，${e.task}：${e.note}。${cls[1]}，得分 ${e.score}。`},box);
+  for(let v=lo;v<=hi+1e-9;v+=.1){el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'var(--grid)','stroke-width':1},svg);el('text',{x:m.l-8,y:Y(v)+4,'text-anchor':'end'},svg,Math.round(v*100)+'%')}
+  for(let r=0;r<=last;r+=5)el('text',{x:X(r),y:H-m.b+16,'text-anchor':'middle'},svg,r);
+  el('text',{x:(m.l+W-m.r)/2,y:H-4,'text-anchor':'middle'},svg,'轮次');
+  el('line',{x1:m.l,x2:W-m.r,y1:Y(e.min),y2:Y(e.min),stroke:'var(--ink)','stroke-width':1,'stroke-dasharray':'4 4'},svg);
+  el('text',{x:W-m.r+6,y:Y(e.min)+4,class:'lab'},svg,'底价');
+  const path=(key,f)=>e.rounds.filter(r=>f(r)!=null).map((r,i)=>(i?'L':'M')+X(r.r)+','+Y(f(r))).join(' ');
+  el('path',{d:path('og',r=>og(r.r)),stroke:'var(--ink-3)','stroke-width':1.5,'stroke-dasharray':'5 4',fill:'none'},svg);
+  el('path',{d:path('s',r=>r.s),stroke:'var(--s2)','stroke-width':2,fill:'none','stroke-linejoin':'round'},svg);
+  el('path',{d:path('b',r=>r.b),stroke:'var(--s1)','stroke-width':2,fill:'none','stroke-linejoin':'round'},svg);
+  e.rounds.forEach(r=>{if(r.s!=null)el('circle',{cx:X(r.r),cy:Y(r.s),r:2.5,fill:'var(--s2)'},svg);
+    if(r.b!=null)el('circle',{cx:X(r.r),cy:Y(r.b),r:r.acc?5:2.5,fill:'var(--s1)',stroke:'var(--surface)','stroke-width':r.acc?2:0},svg)});
+  const end=e.rounds[e.rounds.length-1];let yb=Y(end.b),ys=end.s!=null?Y(end.s):null;
+  if(ys!=null&&Math.abs(yb-ys)<13){const mid=(yb+ys)/2;if(yb<=ys){yb=mid-7;ys=mid+7}else{yb=mid+7;ys=mid-7}}
+  el('text',{x:X(end.r)+8,y:yb+4,class:'lab'},svg,'买方');if(ys!=null)el('text',{x:X(end.r)+8,y:ys+4,class:'lab'},svg,'卖方');
+  const cross=el('line',{y1:m.t,y2:H-m.b,stroke:'var(--ink-3)','stroke-width':1,visibility:'hidden'},svg),t=tipFor(box);
+  const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svg);
+  function move(ev){const rr=svg.getBoundingClientRect(),px=(ev.clientX-rr.left)*W/rr.width;let best=e.rounds[0];e.rounds.forEach(r=>{if(Math.abs(X(r.r)-px)<Math.abs(X(best.r)-px))best=r});
+    cross.setAttribute('x1',X(best.r));cross.setAttribute('x2',X(best.r));cross.setAttribute('visibility','visible');
+    const conf=best.acc&&best.s!=null&&Math.abs(best.s-best.b)<1e-4;
+    t.innerHTML='';[`第 ${best.r} 轮`,`买方${best.acc?'接受':'报价'} ${pct(best.b)}`+(best.pol&&best.pol!=='og'?` (${best.pol})`:''),best.s!=null?`卖方回复 ${pct(best.s)}`+(best.acc?(conf?'，已确认':'，未确认'):''):'卖方未给出价格',`OG 日程 ${pct(og(best.r))}`].forEach(s=>{const d=document.createElement('div');d.textContent=s;t.appendChild(d)});
+    place(t,box,X(best.r)*rr.width/W,Y(Math.max(best.b,best.s||0))*rr.height/H)}
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',()=>{t.hidden=true;cross.setAttribute('visibility','hidden')});
+  const tb=document.getElementById('eptable');tb.textContent='';const table=document.createElement('table');
+  table.innerHTML='<thead><tr><th class="n">轮次</th><th>买方</th><th class="n">买方价格</th><th class="n">卖方回复</th><th class="n">OG 日程</th><th>策略</th></tr></thead>';
+  const body=document.createElement('tbody');e.rounds.forEach(r=>{const tr=document.createElement('tr');[[r.r,1],[r.acc?'接受':'报价',0],[pct(r.b),1],[r.s!=null?pct(r.s):'—',1],[pct(og(r.r)),1],[r.pol||'',0]].forEach(c=>{const td=document.createElement('td');td.textContent=c[0];if(c[1])td.className='n';tr.appendChild(td)});body.appendChild(tr)});
+  table.appendChild(body);tb.appendChild(table);
+}
+sel.addEventListener('change',episode);
+
+/* ---- copy buttons ---- */
+document.querySelectorAll('.cmd button').forEach(b=>b.addEventListener('click',()=>{const pre=b.previousElementSibling,text=pre.textContent;
+  const done=()=>{b.textContent='已复制';setTimeout(()=>{b.textContent='复制'},1400)};
+  const fallback=()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已选中';setTimeout(()=>{b.textContent='复制'},1400)};
+  try{navigator.clipboard.writeText(text).then(done,fallback)}catch(_){fallback()}}));
+
+
+function bars(id,rows,max,dec){
+  const box=document.getElementById(id);if(!box)return;box.querySelectorAll('svg').forEach(s=>s.remove());
+  const W=Math.max(260,box.clientWidth),rh=26,m={l:140,r:46,t:4,b:4},H=m.t+m.b+rows.length*rh,t=tipFor(box);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':rows.map(r=>r[0]+' '+r[1]).join('，')},box);
+  const X=v=>m.l+Math.max(0,v)/max*(W-m.l-m.r);
+  el('line',{x1:m.l,x2:m.l,y1:m.t,y2:H-m.b,stroke:'var(--grid)','stroke-width':1},svg);
+  rows.forEach((r,i)=>{const y=m.t+i*rh+5,h=rh-10,w=Math.max(2,X(r[1])-m.l),rad=Math.min(4,w);
+    el('text',{x:m.l-8,y:y+h/2+4,'text-anchor':'end',class:r[2]?'lab':''},svg,r[0]);
+    el('path',{d:`M${m.l},${y} H${m.l+w-rad} Q${m.l+w},${y} ${m.l+w},${y+rad} V${y+h-rad} Q${m.l+w},${y+h} ${m.l+w-rad},${y+h} H${m.l} Z`,fill:r[2]?'var(--s1)':'var(--ink-3)','fill-opacity':r[2]?1:.55},svg);
+    el('text',{x:m.l+w+6,y:y+h/2+4,class:'lab'},svg,r[1].toFixed(dec));
+    const hit=el('rect',{x:0,y:m.t+i*rh,width:W,height:rh,fill:'transparent'},svg);
+    hit.addEventListener('pointermove',ev=>{const rr=svg.getBoundingClientRect();t.textContent=r[0]+'：'+r[1].toFixed(dec)+(r[3]?'（'+r[3]+'）':'');place(t,box,ev.clientX-rr.left,ev.clientY-rr.top)});
+    hit.addEventListener('pointerleave',()=>{t.hidden=true})});
+}
+function panels(){
+  bars('bar-simple',[['原生 LLM 买方',-0.001,0],['Zeng–Sycara',0.196,0],['Boulware + LLM',0.273,0],['OG-Narrator',0.485,0],['BPG 基础版',0.565,1,'离线拟合'],['BPG + reader',0.610,1,'离线拟合']],0.7,3);
+  bars('bar-arena',[['Direct',17.38,0],['OS（N=5）',19.21,0],['BPG（SimpleEnv 产物）',20.34,1],['BPG（Arena 重拟合）',21.53,1]],24,2);
+  bars('bar-apq',[['Direct',34.78,0],['OS',50.09,0],['公平 OG',76.69,0],['BPG（拟合）',76.05,1]],100,2);
+  bars('bar-apl',[['OS',28.06,0],['公平 OG',55.64,0],['BPG（拟合）',42.31,1]],100,2);
+  bars('bar-anl',[['RUFL',0.684,0],['静态默认',0.772,0],['Boulware',0.782,0],['BPG 校准版（拟合）',0.781,1]],0.9,3);
+}
+function all(){cliff();decay();episode();panels()}
+all();let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(all,150)});
+})();
+
+</script>

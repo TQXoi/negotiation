@@ -1,0 +1,19 @@
+<section id="appendix" class="tight">
+<div class="head"><p class="eyebrow">APPENDIX</p><h2>All AgenticPay runs: OG vs prior-free BPG</h2></div>
+<table class="tbl small">
+<tr class="h"><th style="width:12%">Models</th><th style="width:19%">Seller condition</th><th style="width:15%">Run · size</th><th style="width:8%">OG</th><th style="width:8%">BPG</th><th style="width:9%">Oracle</th><th style="width:12%">Deal OG / BPG</th><th style="width:17%">Violation OG / BPG</th></tr>
+<tr><td>14B vs 14B</td><td>Official</td><td>ext · 27 × 2</td><td>63.35</td><td>61.28</td><td>—</td><td>76% / 72%</td><td>24% / 28% deals</td></tr>
+<tr><td>14B vs 14B</td><td>Official</td><td>ceiling · 27 × 1</td><td>63.32</td><td>65.00</td><td>85.73</td><td>78% / 78%</td><td>22% / 22% deals</td></tr>
+<tr><td>14B vs 30B</td><td>Official prompt</td><td>cond · 28 × 2</td><td>72.35</td><td>71.06</td><td>—</td><td>80% / 79%</td><td>20% / 21% deals</td></tr>
+<tr><td>14B vs 14B</td><td>14B + guard</td><td>cond · 28 × 2</td><td>87.41</td><td>87.16</td><td>—</td><td>100% / 100%</td><td>2.1% / 2.6% turns</td></tr>
+<tr><td>14B vs 30B</td><td>30B + guard</td><td>g30 · 28 × 2</td><td>90.56</td><td>91.13</td><td>—</td><td>100% / 100%</td><td>2.2% / 3.0% turns</td></tr>
+<tr><td>14B vs 30B</td><td>30B + guard</td><td>ext · 27 × 2</td><td>90.36</td><td>91.91</td><td>—</td><td>100% / 100%</td><td>4.5% / 4.8% turns</td></tr>
+<tr><td>14B vs 30B</td><td>30B + guard</td><td>ceiling · 26 × 1</td><td>86.60</td><td>88.42</td><td>92.05</td><td>96% / 100%</td><td>7.0% / 7.5% turns</td></tr>
+<tr class="hl"><td>14B vs 14B</td><td>Harder · neutral</td><td>self-play · 27 × 1</td><td>73.25</td><td>81.99</td><td>92.91</td><td>93% / 100%</td><td>1.4% / 1.2% turns</td></tr>
+<tr class="hl"><td>30B vs 30B</td><td>Harder · neutral</td><td>self-play · 27 × 1</td><td>67.70</td><td>65.57</td><td>89.04</td><td>81% / 81%</td><td>4.7% / 9.7% turns</td></tr>
+<tr class="hl"><td>14B vs 14B</td><td>Harder · unyielding</td><td>self-play · 27 × 1</td><td>40.16</td><td>36.36</td><td>stopped</td><td>81% / 78%</td><td>0% / 0% turns</td></tr>
+</table>
+<p class="note">Compare within a run. Violation: below-floor deals (unguarded) or blocked seller turns (guarded, harder).</p>
+<div class="pg"></div>
+<aside>For reference: every completed AgenticPay comparison, with reward, valid-deal rate and seller violation rate.</aside>
+</section>

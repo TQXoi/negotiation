@@ -1,0 +1,30 @@
+<section id="ap-strong">
+<div class="head"><p class="eyebrow">AGENTICPAY · HARDER SELLER</p><h2>A harder seller opens ~20 points; BPG does not capture them yet</h2></div>
+<div class="main">
+<div class="stack">
+<table class="tbl xs">
+<tr class="h"><th style="width:19%">Self-play · persona</th><th style="width:22%">Reward OG / BPG / oracle</th><th style="width:21%">BPG − OG</th><th style="width:20%">Deal rate OG / BPG / oracle</th><th style="width:18%">Violation OG / BPG</th></tr>
+<tr><td>14B · neutral</td><td>73.3 / 82.0 / 92.9</td><td>+8.74<br>[−0.62, +18.53]</td><td>93% / 100% / 100%</td><td>1.4% / 1.2%</td></tr>
+<tr><td>30B · neutral</td><td>67.7 / 65.6 / 89.0</td><td>−2.14<br>[−11.86, +5.50]</td><td>81% / 81% / 96%</td><td>4.7% / 9.7%</td></tr>
+<tr><td>14B · unyielding</td><td>40.2 / 36.4 / —</td><td>−3.81<br>[−9.23, +0.82]</td><td>81% / 78% / —</td><td>0% / 0%</td></tr>
+</table>
+<ul class="bul">
+<li>Oracle room +19.7 / +21.3, none from seller errors: fewer walk-aways and better prices.</li>
+<li>BPG’s +8.7 on 14B is mostly two avoided walk-aways; on 30B it pays worse prices.</li>
+<li>Cause: BPG assumes steady concession; this seller concedes slowly, freezes or walks.</li>
+</ul>
+</div>
+<div class="side">
+<p class="k">Benchmark setting</p>
+<p class="v">Same 27 tasks, 1 seed. SimpleEnv seller ported: may quit, persona prompts, below-floor turns blocked. Self-play, temp 0.</p>
+<p class="k">Baseline (OG)</p>
+<p class="v">Same OG schedule.</p>
+<p class="k">Reward</p>
+<p class="v">BuyerScore; walk-away = no deal.</p>
+<p class="k">Seller violation</p>
+<p class="v">% of seller turns blocked.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>The ported seller is clearly harder: OG’s price quality drops from 0.96 to about 0.8 and it gets walked out on. The oracle shows about 20 points of legitimate room. BPG is ahead on 14B but behind on 30B, and both intervals cross zero. The 30B unyielding run and the 14B unyielding oracle were stopped to give the GPUs to SimpleEnv.</aside>
+</section>

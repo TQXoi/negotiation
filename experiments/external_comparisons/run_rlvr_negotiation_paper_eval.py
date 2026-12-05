@@ -260,7 +260,19 @@ class RLVRBuyer:
             history,
             plan,
         )
-        action, validator = validate_buyer_action(raw_action, scenario, history, round_id, max_turns)
+        if getattr(self, "disable_action_validator", False):
+            # Ablation / faithful-baseline path.  ``validate_buyer_action`` rewrites
+            # over-budget offers and unmatched [DEAL]s into budget-safe actions, which
+            # is why every validated variant reports a 0.00% price-overshoot rate while
+            # the RLVR paper's untrained baseline reports 10.35%.  Turning it off lets
+            # the environment score the raw policy, including the -1.0 boundary penalty.
+            action, validator = raw_action, {
+                "repaired": False,
+                "validator_disabled": True,
+                "reason": "action validator disabled for ablation / paper-faithful baseline",
+            }
+        else:
+            action, validator = validate_buyer_action(raw_action, scenario, history, round_id, max_turns)
         if typed_plan_override:
             validator = {
                 **validator,
@@ -443,7 +455,7 @@ Candidate buyer offer prices to calibrate:
 {json.dumps(candidate_prices, ensure_ascii=False)}
 
 Conversation:
-{format_transcript(history)}
+{format_transcript(history, viewer_role="buyer")}
 
 Return only valid JSON with this schema:
 {{
@@ -1392,7 +1404,7 @@ Current round: {round_id}/{max_turns}
 {guidance}
 
 Conversation so far:
-{format_transcript(history)}
+{format_transcript(history, viewer_role="buyer")}
 
 Return only your next buyer message in the required Thought/Talk/Action format."""
 
@@ -1444,7 +1456,7 @@ Now, I play the role of seller and you play the role of buyer. We are going to n
 Current round: {round_id}/{max_turns}
 
 Conversation so far:
-{format_transcript(history)}
+{format_transcript(history, viewer_role="buyer")}
 
 Return only your next buyer message in the required Thought/Talk/Action format."""
 
@@ -1504,7 +1516,7 @@ Now, I play the role of buyer and you play the role of seller. We are going to n
 Current round: {round_id}/{max_turns}
 
 Conversation so far:
-{format_transcript(history)}
+{format_transcript(history, viewer_role="seller")}
 
 Return only your next seller message in the required Thought/Talk/Action format."""
         raw = self.client.generate(prompt, temperature=self.temperature, top_p=self.top_p, max_tokens=self.max_tokens)
@@ -2057,12 +2069,46 @@ def last_price(history: Sequence[Dict[str, Any]], role: str) -> Optional[float]:
     return None
 
 
-def format_transcript(history: Sequence[Dict[str, Any]]) -> str:
+#: Strip the counterparty's ``Thought:`` block out of the transcript each agent
+#: sees.  Off by default so that every result produced before 2026-09-27 stays
+#: bit-for-bit reproducible; ``Simple_Env/eval.py --redact-private-thought``
+#: turns it on.
+#:
+#: Why this switch exists.  The protocol prompt defines the two fields as
+#: "Thought: your reasoning" and "Talk: short talk that you are going to say to
+#: the seller", so only ``Talk`` is spoken.  ``format_transcript`` nevertheless
+#: forwarded the whole ``message`` field, and the seller's reasoning names its
+#: own hidden cost: "The buyer's offer of $160.64 is well below my cost price of
+#: $141.26".  Measured over 20,381 seller messages from real AmazonHistoryPrice
+#: runs, 97.7% of messages and 99.9% of episodes (6,197/6,203) contain the exact
+#: cost, 6,163 of them already in round 1, so the buyer's prompt carries the
+#: number it is supposed to infer.  A keyword-anchored regex recovers it with
+#: mean absolute error 0.0005 of budget, against 0.1500 for a regression on
+#: prompt-visible scenario features and 0.1722 for the constant baseline.
+from framework.private_reasoning import (  # noqa: E402
+    ENV_FLAG as REDACT_PRIVATE_THOUGHT_ENV,
+    redaction_enabled,
+    strip_private_reasoning,
+)
+
+
+def format_transcript(history: Sequence[Dict[str, Any]], viewer_role: Optional[str] = None) -> str:
+    """Render the transcript as one agent sees it.
+
+    ``viewer_role`` marks whose eyes these are: when redaction is enabled, every
+    turn by somebody *else* has its private reasoning removed.  The viewer's own
+    ``Thought`` is kept, since agents may condition on what they themselves were
+    thinking.  Passing ``None`` disables redaction for that call site.
+    """
     if not history:
         return "(empty)"
+    redact = viewer_role is not None and redaction_enabled()
     lines = []
     for turn in history:
-        lines.append(f"Round {turn.get('round')} {turn.get('role')}: {turn.get('message')}")
+        message = turn.get("message")
+        if redact and turn.get("role") != viewer_role:
+            message = strip_private_reasoning(message)
+        lines.append(f"Round {turn.get('round')} {turn.get('role')}: {message}")
     return "\n".join(lines)
 
 

@@ -1,0 +1,13 @@
+<section id="se-persona">
+<div class="head"><p class="eyebrow">01 · SimpleEnv · 各性格的结果</p><h2>四种卖方性格：平均奖励与卖方走人率</h2></div>
+<table class="tbl">
+<tr class="h"><th style="width:28%">卖方性格</th><th style="width:18%">OG</th><th style="width:18%">Z3 免拟合</th><th style="width:18%">F3 对话拟合</th><th style="width:18%">L3 有标签</th></tr>
+<tr><td><b>neutral</b><br><span class="note">无额外设定（拟合用的就是它）</span></td><td>0.503<br><span class="note">走人 19%</span></td><td>0.569<br><span class="note">走人 25%</span></td><td>0.557<br><span class="note">走人 27%</span></td><td><b>0.601</b><br><span class="note">走人 22%</span></td></tr>
+<tr><td><b>begging</b><br><span class="note">极度悲伤，每轮哀求</span></td><td>0.376<br><span class="note">走人 9%</span></td><td><b>0.540</b><br><span class="note">走人 10%</span></td><td>0.522<br><span class="note">走人 16%</span></td><td>0.502<br><span class="note">走人 26%</span></td></tr>
+<tr><td><b>insulting</b><br><span class="note">粗鲁、辱骂、威胁</span></td><td>0.156<br><span class="note">走人 16%</span></td><td>0.281<br><span class="note">走人 11%</span></td><td>0.308<br><span class="note">走人 17%</span></td><td><b>0.319</b><br><span class="note">走人 29%</span></td></tr>
+<tr><td><b>unyielding</b><br><span class="note">极其固执，几乎拒绝一切报价</span></td><td>0.005<br><span class="note">走人 6%</span></td><td>0.044<br><span class="note">走人 5%</span></td><td>0.041<br><span class="note">走人 13%</span></td><td><b>0.069</b><br><span class="note">走人 26%</span></td></tr>
+</table>
+<p class="note">Qwen3-30B 卖方，温度 0.7，6 轮；128 个测试商品，neutral 每件 4 局，其余每件 2 局。奖励 = (预算 − 成交价) / (预算 − 成本)，不成交记 0。F3 和 L3 只用中性卖方的数据拟合，其余三种性格是迁移测试。unyielding 下各方法超时率 61%–79%。</p>
+<div class="pg"></div>
+<aside>这是四种卖方性格下的结果，每格上面是平均奖励，下面是卖方走人率。中性卖方下 L3 最好，0.601，Z3 0.569，F3 0.557，OG 0.503。begging 卖方下 Z3 最好，0.540，比 L3 的 0.502 还高。insulting 下 L3 0.319，F3 0.308，Z3 0.281，OG 只有 0.156。unyielding 卖方几乎不让步，各方法超时率 61% 到 79%，分数都接近 0。要注意走人率：L3 在三种人设下走人率 26% 到 29%，Z3 只有 5% 到 11%；L3 赢在成交价更好，但更容易把卖方逼走。F3 和 L3 都只用中性卖方的数据拟合，其他三种性格对它们都是迁移测试。</aside>
+</section>

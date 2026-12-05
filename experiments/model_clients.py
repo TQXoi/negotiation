@@ -272,27 +272,21 @@ class OpenAIClient(ModelClient):
         if self.sdk_style == "legacy":
             if self.request_timeout is not None and "request_timeout" not in kwargs:
                 kwargs["request_timeout"] = self.request_timeout
-            # openai<1.0 stores api_base/api_key as module globals. Protect
-            # per-client endpoints when buyer and seller use different vLLM ports.
-            with _OPENAI_LEGACY_LOCK:
-                previous_api_base = getattr(self.client, "api_base", None)
-                previous_api_key = getattr(self.client, "api_key", None)
-                if self.base_url:
-                    self.client.api_base = self.base_url
-                if self.api_key:
-                    self.client.api_key = self.api_key
-                try:
-                    response = self.client.ChatCompletion.create(
-                        model=self.model_id,
-                        messages=messages,
-                        max_tokens=max_tokens,
-                        temperature=temperature,
-                        top_p=top_p,
-                        **kwargs,
-                    )
-                finally:
-                    self.client.api_base = previous_api_base
-                    self.client.api_key = previous_api_key
+            # openai<1.0 keeps api_base/api_key as module globals, but create()
+            # also accepts them per call.  Passing them per call keeps buyer and
+            # seller on their own endpoints without the global lock, which had
+            # serialised every request across concurrent episodes (the server
+            # saw one request in flight).  Outputs are unchanged.
+            response = self.client.ChatCompletion.create(
+                model=self.model_id,
+                messages=messages,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                top_p=top_p,
+                api_base=self.base_url or None,
+                api_key=self.api_key or None,
+                **kwargs,
+            )
             text = response["choices"][0]["message"]["content"].strip()
             raw = response.to_dict_recursive() if hasattr(response, "to_dict_recursive") else None
             self._store_cached_response(response_cache_key, text)

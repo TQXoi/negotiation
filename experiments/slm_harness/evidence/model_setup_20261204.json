@@ -1,0 +1,104 @@
+{
+  "status": "ready_on_demand",
+  "completed_utc": "2026-12-04T03:05:28Z",
+  "qwen35_9b": {
+    "download_status": "verified",
+    "repo": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "path": "/work5/qixint/models/Qwen3.5-9B",
+    "total_bytes": 19329392091,
+    "files": 15,
+    "runtime_python": "/work5/qixint/venvs/negotiation-qwen35-cu128/bin/python"
+  },
+  "local_validation": {
+    "record": "/work5/qixint/negotiation_final/runs/model_setup_20261204/local_verification_attempt3/verification.json",
+    "checks": {
+      "buyer": {
+        "model": "harness-buyer-qwen35-9b",
+        "answer": "{\"status\":\"ready\"}",
+        "requests": [
+          {
+            "task": "connectivity",
+            "key": "5774f4439c76b932c30e955444a9af8a11f626d29d91beddb4830ecf610acd69",
+            "cache_hit": false,
+            "usage": {
+              "prompt_tokens": 35,
+              "total_tokens": 41,
+              "completion_tokens": 6,
+              "prompt_tokens_details": null
+            },
+            "finish_reason": "stop",
+            "input_bound": 592,
+            "wall_seconds": 70.0594380646944
+          }
+        ]
+      },
+      "seller": {
+        "model": "harness-seller-30b",
+        "answer": "{\"status\":\"ready\"}",
+        "requests": [
+          {
+            "task": "connectivity",
+            "key": "0a5714d96cc6ff05a81509da04ae1279c2e0e3bf5f525f308f802e84277e6fad",
+            "cache_hit": false,
+            "usage": {
+              "prompt_tokens": 31,
+              "total_tokens": 37,
+              "completion_tokens": 6,
+              "prompt_tokens_details": null
+            },
+            "finish_reason": "stop",
+            "input_bound": 592,
+            "wall_seconds": 0.4967742785811424
+          }
+        ]
+      }
+    },
+    "ledger": {
+      "physical_requests": 2,
+      "errors": 0,
+      "reserved_tokens": 1440,
+      "reserved_output_tokens": 256,
+      "reported_input_tokens": 66,
+      "reported_output_tokens": 12
+    },
+    "services_stopped": true,
+    "gpu_0_and_2_after_stop_mib": 4,
+    "failed_startup_attempts_preserved": [
+      "local_verification",
+      "local_verification_attempt2"
+    ],
+    "experiment_episodes": 0
+  },
+  "gpt_6_1_sol": {
+    "model": "gpt-6.1-sol",
+    "transport": "existing Codex CLI ChatGPT login",
+    "auth_mode": "chatgpt",
+    "credential_copy": false,
+    "credential_source": "Current local Codex account; secrets omitted",
+    "ledger": "/work5/qixint/negotiation_final/runs/frontier_smoke_20261128/calls.jsonl",
+    "max_calls": 24,
+    "reserved_calls": 22,
+    "remaining_calls": 2,
+    "context_bytes": 12000,
+    "timeout_seconds": 120,
+    "model_fallback": false,
+    "server_side_output_cap": false,
+    "automatic_retries": 0,
+    "status": "connectivity_verified",
+    "result": {
+      "status": "ready"
+    }
+  },
+  "deepseek": {
+    "status": "deferred_by_user",
+    "weights_downloaded": false
+  },
+  "benchmark_policy": "First-128: never used for training per user; retained as a repeated-evaluation test benchmark",
+  "validation": {
+    "unittest_passed": 19,
+    "test128_manifest_generated": true,
+    "syntax_check_passed": true
+  },
+  "config": "experiments/slm_harness/configs/phase1_qwen35_9b.json"
+}

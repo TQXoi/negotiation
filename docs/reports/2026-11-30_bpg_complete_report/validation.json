@@ -1,0 +1,17 @@
+{
+  "report": "BPG谈判框架_背景方法实验与研究问题_CN.md",
+  "characters_including_references": 28449,
+  "sections": 15,
+  "png_figures": 7,
+  "svg_figures": 7,
+  "local_reference_files": 33,
+  "missing_images": [],
+  "undefined_reference_links": [],
+  "missing_local_links": [],
+  "all_seven_figures_visually_inspected": true,
+  "simpleenv_v3_episode_means_checked": 5120,
+  "pilot_episode_rewards_recomputed": 120,
+  "common_history_decisions_checked": 9,
+  "new_model_calls": 0,
+  "ci_scope": "Stored original intervals retained, not recomputed."
+}

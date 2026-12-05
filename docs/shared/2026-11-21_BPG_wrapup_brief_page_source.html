@@ -1,0 +1,601 @@
+<title>BPG Wrap-up Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (max 860px) under a sticky section bar; tables, charts and code scroll inside their own boxes. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --sunk:#eef0f4; --ink:#14181f; --ink-2:#4a5261; --ink-3:#737c8c; --rule:#dde1e8;
+  --accent:#27407f; --accent-soft:#e6ebf7;
+  --s1:#2a78d6; --s2:#eb6834; --grid:#e3e6ec;
+  --good:#0ca30c; --warn:#b97a00; --bad:#d03b3b; --good-bg:#e4f4e4; --warn-bg:#fbf0d6; --bad-bg:#fbe5e5; --idle-bg:#e9ecf1;
+  --display:'Space Grotesk','Inter',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111419; --surface:#181c23; --sunk:#1f242d; --ink:#eceef2; --ink-2:#b4bbc8; --ink-3:#8b93a2; --rule:#2c323d;
+  --accent:#9fb4ee; --accent-soft:#232c44;
+  --s1:#3987e5; --s2:#d95926; --grid:#2a303a;
+  --good:#0ca30c; --warn:#fab219; --bad:#e66767; --good-bg:#16311a; --warn-bg:#3a2e10; --bad-bg:#3b1c1c; --idle-bg:#262c36; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#111419; --surface:#181c23; --sunk:#1f242d; --ink:#eceef2; --ink-2:#b4bbc8; --ink-3:#8b93a2; --rule:#2c323d;
+  --accent:#9fb4ee; --accent-soft:#232c44;
+  --s1:#3987e5; --s2:#d95926; --grid:#2a303a;
+  --good:#0ca30c; --warn:#fab219; --bad:#e66767; --good-bg:#16311a; --warn-bg:#3a2e10; --bad-bg:#3b1c1c; --idle-bg:#262c36; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:36px 8px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+h1{font:600 clamp(28px,5vw,40px)/1.1 var(--display);margin:10px 0 12px;text-wrap:balance;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--ink-2);max-width:62ch;margin:0}
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--rule);margin-top:20px}
+nav.bar .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav.bar a{flex:none;font:500 13px/1 var(--body);color:var(--ink-2);text-decoration:none;padding:8px 10px;border-radius:6px}
+nav.bar a:hover,nav.bar a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+main{display:flex;flex-direction:column;gap:56px;padding-block:36px 72px}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:64px}
+h2{font:600 24px/1.2 var(--display);margin:0;text-wrap:balance}
+h3{font:600 16px/1.3 var(--display);margin:10px 0 0}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0;padding-left:20px;max-width:68ch;display:flex;flex-direction:column;gap:6px}
+code,.mono{font-family:var(--mono);font-size:.88em}
+p code,li code,td code{background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{color:var(--ink-2);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:22px}
+.facts div{background:var(--surface);padding:14px 16px;min-width:0}
+.facts b{display:block;font:600 22px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--ink-2)}
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font:600 12px/1.3 var(--body);color:var(--ink-2);background:var(--sunk);white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.03em;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.pill.done{background:var(--good-bg);color:var(--ink)} .pill.ready{background:var(--warn-bg);color:var(--ink)}
+.pill.ask{background:var(--accent-soft);color:var(--accent)} .pill.later{background:var(--idle-bg);color:var(--ink-2)} .pill.bad{background:var(--bad-bg);color:var(--ink)}
+.findings{list-style:none;padding:0;max-width:none;gap:0;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.findings li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.findings li:last-child{border-bottom:0}
+.findings strong{font:600 14px/1.4 var(--display)}
+.findings span{min-width:0}
+@media (max-width:560px){.findings li{grid-template-columns:1fr;gap:4px}}
+.fig{border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.fig h3{margin:0}
+.fig .cap{font-size:13px;color:var(--ink-2);max-width:70ch}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--body);fill:var(--ink-2);font-size:11px}
+.chart .lab{fill:var(--ink);font-weight:500}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.45;padding:7px 9px;border-radius:6px;max-width:240px;z-index:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.legend i.dash{border-top-style:dashed}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select{font:500 14px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;max-width:100%}
+select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.outcome{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
+details{border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:500;font-size:14px}
+details>.scroll{border:0;border-top:1px solid var(--rule);border-radius:0 0 8px 8px}
+.cmd{display:flex;align-items:stretch;border:1px solid var(--rule);border-radius:8px;background:var(--sunk);overflow:hidden;min-width:0}
+.cmd pre{margin:0;padding:10px 12px;overflow-x:auto;flex:1;min-width:0;font:400 12.5px/1.5 var(--mono);color:var(--ink)}
+.cmd button{flex:none;border:0;border-left:1px solid var(--rule);background:var(--surface);color:var(--accent);font:600 12px var(--body);padding:0 12px;cursor:pointer}
+.cmdlist{display:flex;flex-direction:column;gap:14px}
+.cmdlist>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cmdlist label{font-size:14px;font-weight:500}
+.steps{list-style:none;padding:0;max-width:none;gap:0;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:14px 16px;border-bottom:1px solid var(--rule);align-items:start}
+.steps li:last-child{border-bottom:0}
+.steps b{font:600 15px/1.4 var(--display)}
+.steps p{grid-column:2;color:var(--ink-2);font-size:14px}
+.steps .pill{margin-top:3px}
+@media (max-width:560px){.steps li{grid-template-columns:1fr}.steps p{grid-column:1}}
+.mer{border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:12px;overflow-x:auto}
+.mer pre{margin:0;min-width:520px}
+.ibar{display:inline-block;height:8px;border-radius:0 4px 4px 0;background:var(--s1);vertical-align:middle;margin-right:8px}
+footer{border-top:1px solid var(--rule);padding-block:20px 40px;color:var(--ink-3);font-size:13px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">BPG negotiation project · 21 Nov 2026 · no model was run</div>
+  <h1>Why BPG does not beat OG yet, and what to test next</h1>
+  <p class="lede">A re-analysis of the completed 11/20 campaign from its raw logs, a new trigger-based version that is implemented and unit-tested, and a prepared but unlaunched causal test. Everything waits on your go-ahead before a GPU is touched.</p>
+  <div class="facts">
+    <div><b>336 / 336</b><span>development episodes re-verified from raw rows</span></div>
+    <div><b>5 and 10 of 28</b><span>OG episodes that fail, Qwen and Llama seller</span></div>
+    <div><b>31 states</b><span>where a public trigger fires on logged OG runs</span></div>
+    <div><b>−4.1 / +1.0</b><span>closure minus OG on Llama / Qwen, 560 development episodes: a negative result</span></div>
+  </div>
+</div></header>
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a href="#findings">Findings</a><a href="#evidence">Evidence</a><a href="#episodes">Episodes</a><a href="#problems">Two problems</a><a href="#version">New version</a><a href="#plan">Experiment plan</a><a href="#update1122">22 Nov update</a><a href="#code">Reading the code</a>
+</div></nav>
+<main class="wrap">
+
+<section id="findings">
+  <h2>Findings</h2>
+  <ul class="findings">
+    <li><strong>Update, 22 Nov</strong><span>The late-escape test (option B) is negative: the three escape actions score +2.4, +5.0 and +4.0 by task against a frozen threshold of +20. Once stuck, the seller confirms 2–4% of any buyer move. Option A and a floor-prior version are written and not run; the replay estimate is positive only when the buyer nearly knows the floor of the task itself.</span></li>
+    <li><strong>Results hold</strong><span>All 12 cell means of the 11/20 campaign, the empty selection and the unstarted confirmation reproduce from <code>tasks.jsonl</code>.</span></li>
+    <li><strong>Three outcomes</strong><span>An episode is a valid deal (about 55 to 95 points), a deal below the seller's hidden minimum (about −1), or a timeout (about −3). OG's gap to a perfect buyer is failures, not price.</span></li>
+    <li><strong>Wrong latent variable</strong><span>BPG models the hidden minimum and concession speed. The score is decided by whether the seller confirms a price, and that differs sharply between sellers.</span></li>
+    <li><strong>Flat evaluator</strong><span>Candidate values differ by a median 0.3 to 2.6 points on a 100-point scale. BPG still deviates from OG in 86 to 100% of episodes, so its deviations are close to random.</span></li>
+    <li><strong>Weak measurement</strong><span>Buyer and seller decode at temperature 0, so seeds are not replicates. On 14 tasks the BPG − OG difference has a standard error of 7 to 10 points.</span></li>
+    <li><strong>Fitting adds nothing</strong><span>The offline-fitted prior made no measurable difference, so it can be retired. Dropping it does not create an advantage.</span></li>
+    <li><strong>Unused option</strong><span>In sequential tasks the buyer may switch sellers each round. Across the 3,233 buyer turns of the 11/19 and 11/20 campaigns, every arm chose seller 1. An October version did select sellers on 56 tasks, without a gain.</span></li>
+  </ul>
+</section>
+
+<section id="evidence">
+  <h2>Evidence</h2>
+
+  <div class="fig">
+    <h3>The score has a cliff at the seller's hidden minimum</h3>
+    <div class="chart" id="cliff"></div>
+    <p class="cap">Official BuyerScore for a deal closed in round 5, for a seller whose hidden minimum is 63% of the buyer's budget. The best deal is exactly at the minimum; one cent lower scores about −1. A deal also needs the seller to state exactly the buyer's price in the same round.</p>
+  </div>
+
+  <h3>11/20 development results, recomputed</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Arm</th><th class="n">Qwen seller</th><th class="n">Δ vs OG</th><th class="n">Llama seller</th><th class="n">Δ vs OG</th><th class="n">Episodes that deviate</th></tr></thead>
+    <tbody>
+      <tr><td>OG</td><td class="n">70.46</td><td class="n">—</td><td class="n">52.83</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>legacy_online</td><td class="n">67.97</td><td class="n">−2.50</td><td class="n">44.53</td><td class="n">−8.31</td><td class="n">—</td></tr>
+      <tr><td>r1_semantic_online</td><td class="n">70.46</td><td class="n">−0.00</td><td class="n">43.26</td><td class="n">−9.58</td><td class="n">24 and 28 of 28</td></tr>
+      <tr><td>r1_semantic_static</td><td class="n">72.53</td><td class="n">+2.07</td><td class="n">30.41</td><td class="n">−22.42</td><td class="n">20 and 24 of 28</td></tr>
+      <tr><td>r2_response_online</td><td class="n">67.52</td><td class="n">−2.95</td><td class="n">45.22</td><td class="n">−7.62</td><td class="n">26 and 28 of 28</td></tr>
+      <tr><td>r2_response_static</td><td class="n">48.07</td><td class="n">−22.39</td><td class="n">43.50</td><td class="n">−9.33</td><td class="n">26 and 26 of 28</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">28 episodes per cell (14 tasks × 2 seeds). The per-episode difference to OG has a standard deviation of 37 to 54 points, so the development gate of +2 sat far inside the noise.</p>
+
+  <h3>What OG actually loses</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>OG, 28 episodes</th><th class="n">Valid deals</th><th class="n">Mean score of valid deals</th><th class="n">Below-minimum deals</th><th class="n">Timeouts</th></tr></thead>
+    <tbody><tr><td>Qwen seller</td><td class="n">23</td><td class="n">86.0</td><td class="n">5</td><td class="n">0</td></tr>
+    <tr><td>Llama seller</td><td class="n">18</td><td class="n">83.5</td><td class="n">3</td><td class="n">7</td></tr></tbody>
+  </table></div>
+  <p class="note">Inside valid deals OG gives up about 8 to 10 points to price and 5 to 6 to delay. Failures cost about 15 points on Qwen and 30 on Llama.</p>
+
+  <h3>How each seller reacts to the buyer's move</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Buyer's move, relative to the standing ask</th><th class="n">Qwen: deal</th><th class="n">Llama: deal</th><th class="n">Llama: seller raises</th><th class="n">Llama: seller lowers</th></tr></thead>
+    <tbody><tr><td>Accept the ask exactly</td><td class="n">96–100%</td><td class="n">14% (93 of 677)</td><td class="n">51–73%</td><td class="n">19–31%</td></tr>
+    <tr><td>Offer above the ask</td><td class="n">0 of 408</td><td class="n">1 of 372</td><td class="n">68–92%</td><td class="n">3–6%</td></tr>
+    <tr><td>Offer below the ask</td><td class="n">0%</td><td class="n">0.7%</td><td class="n">14–23%</td><td class="n">63–76%</td></tr></tbody>
+  </table></div>
+  <p class="note">Pooled over all six arms. Offering above the ask never closes a deal; it makes the seller raise. r2's evaluator gave such offers up to 80% agreement probability.</p>
+
+  <div class="fig">
+    <h3>Llama: an accept is less likely to be confirmed each time one fails</h3>
+    <div class="chart" id="decay"></div>
+    <p class="cap">Share of accept attempts the Llama seller confirmed, by how many earlier accepts in the same thread went unconfirmed. Observational, from 677 logged attempts. OG's timeouts are the right-hand bars: it keeps re-accepting a moving ask.</p>
+  </div>
+
+  <h3>Where the gain is lost, stage by stage</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Stage</th><th>Verdict</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Candidate coverage</td><td><span class="pill ready">Partly at fault</span></td><td>The set holds the winning action in the four diagnostic states where OG fails, but every non-OG candidate is "pay more" or "accept sooner". Nothing addresses the re-accept loop, and the seller choice is fixed by the adapter.</td></tr>
+      <tr><td>Evaluator ranking</td><td><span class="pill bad">Main cause</span></td><td>Wins and losses are decided by fractions of a point: Task5 win at predicted gain 0.28, Task10 loss at 0.74, Task14 loss at 0.54. The uniform prior puts about half its mass above the budget, compressing every value to about 30 while OG really earns 53 to 70.</td></tr>
+      <tr><td>Decision gate</td><td><span class="pill ready">Does not filter</span></td><td>Thresholds of 0.25 and 1.0 sit below the evaluator's own error.</td></tr>
+      <tr><td>Action execution</td><td><span class="pill done">Not at fault</span></td><td>Zero invalid executions; price tags are attached by code; the 11/20 fix that keeps an explicit offer from becoming an accept works.</td></tr>
+      <tr><td>Replanning</td><td><span class="pill ready">Amplifier</span></td><td>Each turn re-decides with no memory that the last deviation failed. r2_online with 1–2 deviations per episode: about +13. With three or more: −13 to −19.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="episodes">
+  <h2>Episodes</h2>
+  <p>Ten logged episodes that show each mechanism. Prices are a share of the buyer's budget. The seller's minimum is hidden from the buyer and drawn here only for reading the outcome.</p>
+  <div class="fig">
+    <div class="controls"><label for="ep" class="note">Episode</label><select id="ep"></select></div>
+    <div class="outcome" id="epout"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i style="border-color:var(--s1)"></i>Buyer price (large dot = accept attempt)</span>
+      <span><i style="border-color:var(--s2)"></i>Seller ask</span>
+      <span><i class="dash" style="border-color:var(--ink-3)"></i>OG schedule</span>
+      <span><i class="dash" style="border-color:var(--ink)"></i>Seller's hidden minimum</span>
+    </div>
+    <div class="chart" id="epchart"></div>
+    <details><summary>Round-by-round table</summary><div class="scroll" id="eptable"></div></details>
+  </div>
+</section>
+
+<section id="problems">
+  <h2>The two problems</h2>
+  <h3>BPG requires pre-training on data</h3>
+  <p>The fit held a histogram of minimum over list price, agreement rates (63% when the buyer matches the ask, 2% above, 6–7% below), concession fractions and an ask-violation rate, all from Qwen self-play with hidden labels.</p>
+  <ul>
+    <li>Replacing it with a uniform prior changed nothing measurable on Qwen in the 11/19 ablation (72.4 vs 72.5, from the project reports).</li>
+    <li>The part that matters, agreement rates, belongs to the seller model and does not transfer: Qwen confirms nearly every accept, Llama 48% and falling.</li>
+    <li>That quantity can be read inside one episode from one or two observations.</li>
+  </ul>
+  <p>So the method can be stated as training-free, with the fitted prior kept only as an ablation showing it is unnecessary. Hand-set grids and thresholds chosen during development are still prior knowledge and should be described that way.</p>
+
+  <h3>BPG cannot beat OG</h3>
+  <p>The headroom over OG is turning failures into valid deals. Two failure types carry it:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Failure</th><th>Where</th><th>Status in the new version</th></tr></thead>
+    <tbody>
+      <tr><td>Timeout: the seller never confirms</td><td>Llama, 7 of 28 OG episodes</td><td><span class="pill bad">Targeted, no gain</span> Two public triggers fire before all 17 sequential-task timeouts in the logs, but acting on them did not beat OG in full episodes.</td></tr>
+      <tr><td>Deal below the hidden minimum</td><td>Qwen, 5 of 28; Llama, 3 of 28</td><td><span class="pill later">Not addressed</span> I found no public signal that separates these asks from valid ones.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">OG's slowness is an accidental safeguard against the second failure: it cannot accept until its schedule reaches the ask, and the Qwen seller often climbs back to its minimum by then. Open the two Task10 episodes above to see the same task end at 94.1 and −0.6.</p>
+</section>
+
+<section id="version">
+  <h2>The new version</h2>
+  <p><code>ap_closure_control_20261121</code> plays OG unless a trigger computed from the public dialogue fires. With no trigger, its action, price and chosen seller are exactly OG's, so the request stream is identical.</p>
+  <div class="mer"><pre class="mermaid">
+flowchart TD
+  A["Buyer turn: public thread for each seller"] --> B{"Thread OG would use has 2 unconfirmed accepts?"}
+  B -- no --> D{"No accept tried yet, OG would offer below the ask, and the ask rose in the last 2 seller turns?"}
+  B -- yes --> C{"Another seller with fewer?"}
+  C -- no --> D
+  C -- yes --> S["Switch seller, OG schedule at the current round"]
+  S --> D
+  D -- yes --> R["Accept the standing ask"]
+  D -- no --> O["OG action"]
+  </pre></div>
+  <p class="note">Both thresholds are hand-set from development-visible logs. Each trigger can be switched off for ablation. A third idea, a counter-offer before re-accepting, was dropped before implementation: its apparent benefit disappeared once attempts were split by the number of earlier failures.</p>
+
+  <h3>Where the triggers would first fire on 140 logged OG episodes</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Seller</th><th>First trigger</th><th class="n">Episodes</th><th>OG's mean score there</th><th class="n">OG valid deals</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen</td><td>none</td><td class="n">67</td><td><span class="ibar" style="width:70.7px"></span>70.7</td><td class="n">55</td></tr>
+      <tr><td>Qwen</td><td>rising ask</td><td class="n">3</td><td><span class="ibar" style="width:61.6px"></span>61.6</td><td class="n">3</td></tr>
+      <tr><td>Llama</td><td>none</td><td class="n">42</td><td><span class="ibar" style="width:76.1px"></span>76.1</td><td class="n">37</td></tr>
+      <tr><td>Llama</td><td>rising ask</td><td class="n">15</td><td><span class="ibar" style="width:31.5px"></span>31.5</td><td class="n">8</td></tr>
+      <tr><td>Llama</td><td>switch</td><td class="n">13</td><td><span class="ibar" style="width:16.2px"></span>16.2</td><td class="n">3</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>The triggers select the episodes where OG is weak, using public information only.</li>
+    <li>On Qwen the policy would equal OG in 67 of 70 episodes. OG's 12 below-minimum deals on Qwen all sit in those 67.</li>
+    <li>The triggers also fire in 11 Llama episodes where OG reached a valid deal (mean about 66). Those are where the intervention can lose.</li>
+  </ul>
+  <p>This table does not show that the interventions work. That depends on how a seller responds to an accepted rising ask and to being contacted for the first time mid-episode. Neither has been observed.</p>
+</section>
+
+<section id="plan">
+  <h2>Experiment plan</h2>
+  <ol class="steps">
+    <li><span class="pill done">Done</span><b>Implement and replay without a GPU</b><p>Policy, wrapper and 20 tests. Every OG decision logged by the 11/19 and 11/20 campaigns is reproduced when no trigger fires.</p></li>
+    <li><span class="pill done">Done</span><b>Fixed-state causal test of each trigger</b><p>31 rule-selected states, 160 live suffix branches. Both triggers passed the rule written in advance.</p></li>
+    <li><span class="pill bad">Negative</span><b>Development campaign</b><p>28 single-buyer multi-seller tasks, Qwen and Llama sellers, 2 seeds, 5 arms, 560 episodes. Closure is 4.1 below OG on Llama.</p></li>
+    <li><span class="pill ask">Your decision</span><b>Next direction</b><p>Keep only the rising-ask trigger as a no-harm version, test a late escape, test a held-out floor margin, or change the claim. No further GPU run starts before you choose.</p></li>
+  </ol>
+
+  <h3>Results (added 21 Nov, after both runs finished)</h3>
+  <p><b>Fixed-state test, 31 states, 160 branches.</b> Both triggers passed the rule written in advance on Llama states: rising-ask +12.5 (9 improved, 3 worsened, 3 unchanged of 15), switch +13.4 (4 / 2 / 7 of 13). Three of the four improved switch states were the same task.</p>
+  <p><b>Development campaign, 560 full episodes, 28 tasks, two sellers.</b> Arm minus matched OG, tasks as the unit, cluster-bootstrap 95% interval. The criterion fixed in advance was at least +5 on Llama with the lower bound above 0, and no worse than −2 on Qwen. It was not met.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Arm</th><th class="n">Llama seller</th><th class="n">Improved / worsened</th><th class="n">Qwen seller</th><th class="n">Improved / worsened</th></tr></thead>
+    <tbody>
+      <tr><td>OG (mean score)</td><td class="n">51.3</td><td class="n"></td><td class="n">70.9</td><td class="n"></td></tr>
+      <tr><td>Closure, both triggers</td><td class="n"><b>−4.1</b> [−14.3, +1.9]</td><td class="n">3 / 10</td><td class="n">+1.0 [+0.0, +2.8]</td><td class="n">3 / 0</td></tr>
+      <tr><td>Switch trigger only</td><td class="n"><b>−5.9</b> [−15.5, −0.1]</td><td class="n">1 / 8</td><td class="n">0.0 (never fired)</td><td class="n">0 / 0</td></tr>
+      <tr><td>Rising-ask trigger only</td><td class="n">+0.8 [−2.5, +3.6]</td><td class="n">6 / 1</td><td class="n">+1.0 [+0.0, +2.8]</td><td class="n">3 / 0</td></tr>
+      <tr><td>Previous version, r1_semantic_online</td><td class="n">−6.7 [−26.6, +9.4]</td><td class="n">13 / 13</td><td class="n">+1.5</td><td class="n">7 / 11</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>The switch trigger hurts.</b> After two unconfirmed accepts, OG still closes a valid deal in 46% of logged Llama episodes (46 episodes). In the 22 episodes where the trigger fired, switching was worse in all 11 that OG would have closed and rescued 1 of the 11 that OG timed out. The second seller is the same model and its thread starts at the list price.</li>
+    <li><b>The rising-ask trigger re-rolls the outcome.</b> In the 15 Llama episodes where it fired the differences include +79, +74, −78 and −77, with opposite signs for two seeds of one task. The mean is +3.1.</li>
+    <li><b>The fixed-state keep rule was too lenient.</b> It counted states, not tasks. That was my rule.</li>
+    <li><b>Where the points are.</b> OG's valid deals average 86.6 on Qwen and 76.7 on Llama. Its losses are 10 below-minimum deals of 56 on Qwen, and 13 timeouts plus 5 below-minimum deals on Llama.</li>
+    <li><b>Below-minimum deals cannot be seen in the dialogue.</b> In 674 Qwen deals, public features at the moment of the deal separate valid from below-minimum with AUC 0.42–0.66. Only the task itself predicts it. Avoiding them needs a prior on seller floors, which is what offline fitting supplies.</li>
+  </ul>
+  <p class="note">Every episode with no trigger equals its matched OG episode exactly, so the differences come from the triggered behaviour. Three tasks of one family have identical trajectories, so the intervals are slightly too narrow. Next directions and the full diagnosis are in the whole-project report, section 8.</p>
+
+  <h3>Arms of the fixed-state test</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Arm</th><th>First live turn</th><th>Later turns</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><code>og</code></td><td>OG</td><td>OG</td><td>Matched control</td></tr>
+      <tr><td><code>closure</code></td><td>New policy</td><td>New policy</td><td>The policy as it would be deployed</td></tr>
+      <tr><td><code>first_action_then_og</code></td><td>New policy</td><td>OG</td><td>One intervention versus persistent control. Rising-ask states only.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>How the result will be read, fixed before any branch runs</h3>
+  <ul>
+    <li>Unit of analysis: the state. Primary quantity: new policy minus OG, paired by state, per trigger, on Llama states.</li>
+    <li>A trigger goes forward only if its mean paired difference is at least +10 <em>and</em> more states improve than worsen. Otherwise it is dropped and the negative result is kept.</li>
+    <li>The 3 Qwen states are reported descriptively.</li>
+    <li>No threshold, state or rule changes after results are seen. A design change needs a new revision directory.</li>
+  </ul>
+  <p class="note">This test cannot show a benchmark-level gain. The states are the ones where OG is already at risk, from development-visible tasks and sellers. It answers a narrower question: does each intervention do what it should when its trigger fires?</p>
+
+  <h3>Decisions that are yours</h3>
+  <ul>
+    <li>Whether to launch step 2, and on which GPU.</li>
+    <li>Whether +10 with a majority of improved states is the right bar. Changing it now costs nothing; changing it later means a new revision.</li>
+    <li>Whether a rule over a per-seller record still counts as "belief → planner" for the paper, or whether the write-up should present it as closure-aware control.</li>
+    <li>Which seller model to reserve as the held-out one.</li>
+  </ul>
+
+  <h3>What can be claimed, by outcome</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>If</th><th>Then the honest claim is</th></tr></thead>
+    <tbody>
+      <tr><td>Triggers help on Llama and equal OG on Qwen</td><td>A training-free, closure-aware controller that matches a strong schedule baseline where the seller follows the protocol and recovers failures where it does not. Equality on Qwen is by construction. Needs held-out seller and tasks.</td></tr>
+      <tr><td>Triggers do not help</td><td>The diagnosis stands on existing data: the score is governed by confirmation and a hidden validity threshold, a price-belief planner is nearly indifferent between actions, and a patient schedule is hard to beat. With the existing wins over OS and Direct, that is a defensible wrap-up.</td></tr>
+      <tr><td>Either</td><td>The fitted prior can be retired with evidence.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="update1122">
+  <h2>Update, 22 Nov: option B fails; option A and a floor-prior version are written, not run</h2>
+  <p>The decision of 22 Nov was to do option B first and, if B did not hold, to implement A and the floor-fit version, pause experiments and discuss. No old file was modified and the two earlier campaign directories were not touched.</p>
+
+  <h3>B: the late-escape fixed-state test</h3>
+  <p>The trigger is 5 unconfirmed accepts in the thread OG is using. 30 stuck states over 16 tasks were taken by a public rule from three logged Llama OG batches. From each state the real environment continued under OG and three escape actions, 2 seeds per branch, 230 branches. The keep rule was frozen before any branch ran and works by task.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Escape action</th><th>What it does</th><th class="n">Tasks (states)</th><th class="n">Mean task difference</th><th class="n">Improved / worsened / unchanged</th><th class="n">Worst leave-one-task-out mean</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Frozen threshold</td><td></td><td class="n"></td><td class="n">≥ +20</td><td class="n">improved ≥ 4 and ≥ 2× worsened</td><td class="n">≥ +10</td><td></td></tr>
+      <tr><td>switch</td><td>move to a seller with fewer unconfirmed accepts</td><td class="n">13 (25)</td><td class="n"><b>+2.4</b></td><td class="n">5 / 3 / 5</td><td class="n">−0.0</td><td><span class="pill bad">fails</span></td></tr>
+      <tr><td>hold</td><td>accept when the seller repeats its ask, otherwise restate the buyer's own price</td><td class="n">16 (30)</td><td class="n"><b>+5.0</b></td><td class="n">5 / 3 / 8</td><td class="n">+3.9</td><td><span class="pill bad">fails</span></td></tr>
+      <tr><td>plain</td><td>the same action as OG, sent as a fixed template</td><td class="n">16 (30)</td><td class="n"><b>+4.0</b></td><td class="n">4 / 1 / 11</td><td class="n">+1.4</td><td><span class="pill bad">fails</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Why +20: the trigger covers about one Llama episode in five, so +5 at campaign level needs about +23 per triggered episode. Recomputed independently from the 230 raw branch files; it matches <code>analysis.json</code>.</p>
+
+  <p>OG itself, continued from these states, timed out in 48 of 60 branches, in line with the logs, so the trigger is accurate. The failure is on the action side: about two thirds of the states time out whatever the buyer does.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Buyer move after the stuck state</th><th class="n">Confirmed by the seller / total</th><th class="n">Share</th></tr></thead>
+    <tbody>
+      <tr><td>OG: accept the standing ask</td><td class="n">12 / 557</td><td class="n">2.2%</td></tr>
+      <tr><td>plain: accept the standing ask</td><td class="n">20 / 518</td><td class="n">3.9%</td></tr>
+      <tr><td>after a late switch: accept the new seller's ask</td><td class="n">10 / 357</td><td class="n">2.8%</td></tr>
+      <tr><td>hold: accept after the seller repeated its ask</td><td class="n">12 / 80</td><td class="n">15%</td></tr>
+      <tr><td>hold: accept an ask not above the buyer's last price</td><td class="n">4 / 205</td><td class="n">2.0%</td></tr>
+      <tr><td>hold: restate the buyer's own price</td><td class="n">5 / 266</td><td class="n">1.9%</td></tr>
+    </tbody>
+  </table></div>
+  <p>Across all Llama logs an accept after a repeated ask is confirmed 53% of the time; in stuck states it is 15%. Being stuck is a state the seller is in, not something one buyer move causes: once there, the seller confirms 2–4% of anything, and the other seller is the same model. This failure has no reliable remedy inside the buyer's public action space.</p>
+  <p class="note">Limits: rule-selected stuck states from development-visible tasks, one seller model. At temperature 0 the two seeds are mostly not independent (OG scores match on both seeds in 28 of 30 states). This is a mechanism test, not a benchmark estimate. Revision r0 failed on its first branch with a recursion error in my install code (no inference call) and is retained; r1 has the same design.</p>
+
+  <h3>A and the floor-prior version</h3>
+  <p>Both live in one module and differ by configuration. A is training-free. The floor-prior version is not: it uses hidden minimums of other tasks and belongs on the "needs a prior" side.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Version</th><th>Rule</th><th>Training-free</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>A: rising-ask only</td><td>OG, plus "accept when the seller's ask keeps rising"</td><td>yes</td><td><span class="pill ready">written, not run</span></td></tr>
+      <tr><td>Floor prior</td><td>while the base policy would still counter-offer, accept an ask between the estimated floor and the estimated floor × 1.15</td><td>no</td><td><span class="pill ready">written, not run</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>Why the only lever is accepting earlier: in all 10 Qwen OG episodes that end below the hidden minimum, the seller itself dropped its ask below its minimum within 2–3 turns. The ask is above the floor only in the first one or two turns, and closing above a seller's own ask never worked in the logs (0 of 621).</p>
+  <p>No-GPU replay: on logged OG episodes, the first turn where the rule would accept earlier than OG is scored as a confirmed deal. It is optimistic, not a result, and meaningful for Qwen only (Qwen confirmed 96% of first accepts, Llama 29%).</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Source of the floor estimate</th><th class="n">Margin 0.05</th><th class="n">0.10</th><th class="n">0.15</th><th class="n">0.20</th><th class="n">0.30</th></tr></thead>
+    <tbody>
+      <tr><td>The same scenario in the other task family</td><td class="n">+2.3</td><td class="n">+3.0</td><td class="n">+8.8</td><td class="n">+7.7</td><td class="n">+5.6</td></tr>
+      <tr><td>Median of other scenarios (no scenario identity)</td><td class="n">−0.6</td><td class="n">−1.7</td><td class="n">−1.0</td><td class="n">−3.5</td><td class="n">−4.5</td></tr>
+      <tr><td>The task's own true floor (ceiling only)</td><td class="n">+6.1</td><td class="n">+11.1</td><td class="n">+13.7</td><td class="n">+14.4</td><td class="n">+12.2</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Qwen seller, mean score difference to OG (70.9), 56 logged episodes.</p>
+  <ul>
+    <li><b>The scenario prior is almost the task's own floor.</b> The two task families share scenarios; the floor-to-budget ratio is identical in 14 of 28 tasks (median error 0.009). So +8.8 is close to "the buyer knows this task's floor", not "the buyer has a transferable prior". The prior that carries no task information is negative.</li>
+    <li><b>Even the true floor caps at about +14 in replay, with 7 tasks worse.</b> Accepting early avoids below-minimum deals but overpays where a lower price was reachable.</li>
+    <li><b>The margin was hand-set after looking at this replay on development tasks.</b> Any live run on the same 28 tasks is not a confirmation.</li>
+  </ul>
+
+  <h3>Reading the code</h3>
+  <div class="scroll"><table>
+    <thead><tr><th class="n">#</th><th>File</th><th>What to read</th><th class="n">Lines</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td><code>framework/ap_closure_control_20261121.py</code></td><td>The 11/21 base. <code>choose</code> holds OG, switch and rising-ask; <code>install</code> hooks into the official runner</td><td class="n">193</td></tr>
+      <tr><td class="n">2</td><td><code>framework/ap_floor_prior_20261122.py</code></td><td>A and the floor prior. <code>choose</code> is about 20 lines</td><td class="n">98</td></tr>
+      <tr><td class="n">3</td><td><code>tools/fit_floor_prior_20261122.py</code></td><td>How the prior is fitted (<code>fit</code>) and how the replay scores (<code>replay</code>)</td><td class="n">189</td></tr>
+      <tr><td class="n">4</td><td><code>tests/test_floor_prior_20261122.py</code></td><td>One minimal example per rule; reads as a specification</td><td class="n">122</td></tr>
+      <tr><td class="n">5</td><td><code>framework/ap_late_escape_20261122.py</code></td><td>The three escape actions of B (<code>choose</code>, <code>hold_action</code>)</td><td class="n">127</td></tr>
+      <tr><td class="n">6</td><td><code>tools/run_late_escape_fixed_states_20261122.py</code></td><td>State selection (<code>build_states</code>) and the keep rule (<code>KEEP</code>, <code>verdict</code>)</td><td class="n">366</td></tr>
+      <tr><td class="n">7</td><td><code>tools/agenticpay_floor_prior_repro_20261122.py</code></td><td>Runner wrapper for a future A or floor-prior run; never run</td><td class="n">44</td></tr>
+    </tbody>
+  </table></div>
+  <p>The three commands below need no GPU and start no model. Run them from the repository root.</p>
+  <p>Tests (57):</p>
+  <div class="cmd"><pre>/work5/qixint/miniconda3/envs/research/bin/python -m pytest -q tests/test_floor_prior_20261122.py tests/test_late_escape_20261122.py tests/test_ap_closure_control_20261121.py</pre><button type="button">Copy</button></div>
+  <p>Refit the prior and print the replay table:</p>
+  <div class="cmd"><pre>/work5/qixint/miniconda3/envs/research/bin/python tools/fit_floor_prior_20261122.py</pre><button type="button">Copy</button></div>
+  <p>Recompute B's verdict from the existing branches:</p>
+  <div class="cmd"><pre>/work5/qixint/miniconda3/envs/research/bin/python tools/run_late_escape_fixed_states_20261122.py --revision r1 --analyze</pre><button type="button">Copy</button></div>
+  <p class="note">Result files: <code>runs/ap_late_escape_20261122/fixed_state_r1/analysis.json</code> and <code>manifest.json</code>; <code>runs/ap_floor_prior_20261122/fit_r0/prior.json</code> and <code>replay.json</code>.</p>
+
+  <h3>For discussion</h3>
+  <ol>
+    <li><b>Is the floor-prior version worth running?</b> It would answer "can it beat OG given floor knowledge", but the scenario prior is close to leaking each task's own floor, a positive result could only be stated as "with task-level floor knowledge", and no held-out tasks exist to confirm it. My inclination is to keep the replay table as evidence of what information beating OG requires, not to present a method.</li>
+    <li><b>Accept option D as the AgenticPay conclusion?</b> Prior-free BPG-style policies are level with OG; score differences come from two seller-LLM failures, one with no remedy in the public action space (new evidence here), the other needing task-level floor knowledge.</li>
+    <li><b>Confirm A?</b> It was +0.8 and +1.0 in the development campaign and chosen post hoc. Confirmation needs unused tasks; single-seller families qualify. The claim would be "prior-free and no worse than OG".</li>
+    <li><b>Move the "prior-free and better than OG" effort to SimpleEnv?</b> Existing evidence there is 16 products and one seed (−0.255, from project documents).</li>
+  </ol>
+  <p>Nothing will be started before you decide.</p>
+</section>
+
+<section id="code">
+  <h2>Reading the code</h2>
+  <p>The tree has 48 framework modules and 187 tools. The 11/20 campaign runs through about ten modules. A byte-identical copy of that path, with a reading guide, is in <code>bpg_latest_clean/</code>. All paths below are relative to <code>/work5/qixint/negotiation_final</code>.</p>
+
+  <h3>One buyer turn</h3>
+  <div class="mer"><pre class="mermaid">
+flowchart LR
+  E["Official task process"] --> R["Patched buyer respond"]
+  R --> P["public_adapter: pick seller thread"]
+  P --> V["view: strip private fields"]
+  V --> C["choose: action and price"]
+  C --> N["narrate: LLM writes 80 words, code attaches the price tag"]
+  N --> L["decisions.jsonl"]
+  N --> E
+  </pre></div>
+
+  <h3>Reading order</h3>
+  <div class="scroll"><table>
+    <thead><tr><th class="n">#</th><th>File</th><th>What to look for</th><th class="n">Lines</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td><code>framework/bpg/agenticpay_paper.py</code></td><td><code>official_buyer_score</code>, <code>thread_pairs</code>, <code>GEN_PROMPT</code>. The fitted <code>SellerModel</code> below them is not used by recent arms.</td><td class="n">441</td></tr>
+      <tr><td class="n">2</td><td><code>framework/bpg/agenticpay_baselines.py</code></td><td><code>view</code> (what the buyer may see), <code>normalize</code> (exact-ask accept), OG and OS baselines.</td><td class="n">132</td></tr>
+      <tr><td class="n">3</td><td><code>framework/ap_og_residual_20261111_r1.py</code></td><td><code>og_offer</code>, <code>action</code>, shared <code>narrate</code>. Every arm goes through these.</td><td class="n">158</td></tr>
+      <tr><td class="n">4</td><td><code>framework/ap_research_20261103.py</code></td><td><code>public_adapter</code>: the rule that always picked seller 1.</td><td class="n">196</td></tr>
+      <tr><td class="n">5</td><td><code>framework/ap_belief_adaptive_20261111.py</code></td><td><code>belief</code>: 126 floors × 5 rates × 2 styles, uniform prior.</td><td class="n">153</td></tr>
+      <tr><td class="n">6</td><td><code>framework/ap_information_ablation_20261119.py</code></td><td><code>action_candidates</code> and <code>evaluate_actions</code>: r1's candidates and evaluator.</td><td class="n">126</td></tr>
+      <tr><td class="n">7</td><td><code>framework/ap_action_repair_20261120.py</code></td><td>The 11/20 policy: <code>choose</code>, <code>response_belief</code>, <code>response_values</code>.</td><td class="n">145</td></tr>
+      <tr><td class="n">8</td><td><code>framework/ap_closure_control_20261121.py</code></td><td>New: <code>thread_state</code>, <code>choose</code>, <code>install</code>. Start here for the proposal.</td><td class="n">193</td></tr>
+      <tr><td class="n">9</td><td><code>tools/run_closure_fixed_states_20261121.py</code></td><td>New: <code>build_states</code>, <code>READING</code>, <code>summarise</code>, <code>preflight</code>.</td><td class="n">352</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Checks you can run yourself, none of which starts a model</h3>
+  <div class="cmdlist">
+    <div><label>Run the tests for the new version and the two campaigns it builds on</label>
+      <div class="cmd"><pre>/work5/qixint/miniconda3/envs/research/bin/python -m pytest -q -p no:cacheprovider tests/test_ap_closure_control_20261121.py tests/test_closure_fixed_states_20261121.py tests/test_ap_action_repair_20261120.py tests/test_ap_information_ablation_20261119.py</pre><button type="button">Copy</button></div></div>
+    <div><label>Print one episode round by round (seller, arm, seed index, task)</label>
+      <div class="cmd"><pre>cd bpg_latest_clean/analysis_20261121 && python3 show.py unseen_seller,og,0,Task3</pre><button type="button">Copy</button></div></div>
+    <div><label>Rebuild the seller-reaction table for every arm</label>
+      <div class="cmd"><pre>cd bpg_latest_clean/analysis_20261121 && python3 resp.py</pre><button type="button">Copy</button></div></div>
+    <div><label>Recompute where the triggers fire on logged OG runs</label>
+      <div class="cmd"><pre>/work5/qixint/miniconda3/envs/research/bin/python tools/inventory_closure_triggers_20261121.py</pre><button type="button">Copy</button></div></div>
+    <div><label>Print the fixed-state job plan (prepare only; it runs nothing without --execute)</label>
+      <div class="cmd"><pre>/work5/qixint/miniconda3/envs/research/bin/python tools/run_closure_fixed_states_20261121.py</pre><button type="button">Copy</button></div></div>
+    <div><label>Try a different threshold offline, for example switching after one unconfirmed accept</label>
+      <div class="cmd"><pre>/work5/qixint/miniconda3/envs/research/bin/python tools/inventory_closure_triggers_20261121.py --config '{"kind":"closure","switch_after":1}' --out runs/ap_closure_control_20261121/offline_trigger_inventory_switch1.json</pre><button type="button">Copy</button></div></div>
+  </div>
+
+  <h3>Where things are</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>What</th><th>Path</th></tr></thead>
+    <tbody>
+      <tr><td>Full written report</td><td><code>docs/shared/2026-11-21_BPG_codebase_analysis_and_proposal_EN.md</code></td></tr>
+      <tr><td>One development batch</td><td><code>runs/ap_action_repair_20261120/development/&lt;primary|unseen_seller&gt;/&lt;arm&gt;/&lt;seed&gt;/attempt_00/</code></td></tr>
+      <tr><td>Inside a batch</td><td><code>tasks.jsonl</code> official scores · <code>decisions.jsonl</code> belief, candidates, action · <code>traces/</code> full dialogue</td></tr>
+      <tr><td>Trigger states</td><td><code>runs/ap_closure_control_20261121/offline_trigger_inventory.json</code></td></tr>
+      <tr><td>Fixed-state manifest</td><td><code>runs/ap_closure_control_20261121/fixed_state_r0/manifest.json</code></td></tr>
+      <tr><td>Immutable snapshots</td><td><code>checkpoints/bpg_version_archive_20261104/closure_control_20261121_r0</code> and <code>closure_fixed_state_20261121_r0</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Limits of this analysis</h3>
+  <ul>
+    <li>The seller-reaction and confirmation figures are conditional frequencies from logged runs, not interventions.</li>
+    <li>Numbers from before 11/20 and from other environments come from the project reports and were not re-derived.</li>
+    <li>All 14 tasks and both sellers have been seen during development. Nothing here is evidence of generalisation.</li>
+    <li>The seller-switch path has only been exercised on a fake environment in the tests.</li>
+  </ul>
+</section>
+</main>
+<footer><div class="wrap">Source data: runs/ap_action_repair_20261120 and runs/ap_information_ablation_20261119. Prepared 21 Nov 2026. Updated the same day with the fixed-state and development results, and on 22 Nov with the late-escape test and the floor-prior version.</div></footer>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function pct(v){return (v*100).toFixed(1)+'%'}
+function tipFor(box){let t=box.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.hidden=true;box.appendChild(t)}return t}
+function place(t,box,x,y){t.hidden=false;const w=box.clientWidth,tw=t.offsetWidth;t.style.left=Math.max(0,Math.min(w-tw,x+12))+'px';t.style.top=Math.max(0,y-t.offsetHeight-10)+'px'}
+
+/* ---- score cliff ---- */
+function cliff(){
+  const box=document.getElementById('cliff');box.querySelectorAll('svg').forEach(s=>s.remove());
+  const W=Math.max(300,box.clientWidth),H=230,m={l:40,r:16,t:16,b:36},min=.63,g=Math.pow(.99,4);
+  const X=p=>m.l+(p-.5)/.5*(W-m.l-m.r),Y=s=>m.t+(100-s)/110*(H-m.t-m.b);
+  const score=p=>p<min?-0.6:g*(45+55*(1-p)/(1-min));
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'BuyerScore by deal price: about minus 1 below the hidden minimum, 96 at the minimum, falling to 43 at the budget'},box);
+  [0,25,50,75,100].forEach(s=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(s),y2:Y(s),stroke:'var(--grid)','stroke-width':1},svg);el('text',{x:m.l-8,y:Y(s)+4,'text-anchor':'end'},svg,s)});
+  [.5,.6,.7,.8,.9,1].forEach(p=>el('text',{x:X(p),y:H-m.b+16,'text-anchor':'middle'},svg,Math.round(p*100)+'%'));
+  el('text',{x:(m.l+W-m.r)/2,y:H-4,'text-anchor':'middle'},svg,'deal price as a share of the buyer’s budget');
+  el('line',{x1:X(min),x2:X(min),y1:m.t,y2:H-m.b,stroke:'var(--ink)','stroke-width':1,'stroke-dasharray':'4 4'},svg);
+  el('text',{x:X(min)+6,y:m.t+10,class:'lab'},svg,'hidden minimum');
+  el('path',{d:`M${X(.5)},${Y(-0.6)} L${X(min)},${Y(-0.6)}`,stroke:'var(--s1)','stroke-width':2,fill:'none'},svg);
+  el('path',{d:`M${X(min)},${Y(score(min))} L${X(1)},${Y(score(1))}`,stroke:'var(--s1)','stroke-width':2,fill:'none'},svg);
+  el('circle',{cx:X(min),cy:Y(score(min)),r:4,fill:'var(--s1)',stroke:'var(--surface)','stroke-width':2},svg);
+  el('text',{x:X(min)+10,y:Y(score(min))+4,class:'lab'},svg,score(min).toFixed(0)+' at the minimum');
+  el('text',{x:X(.5)+4,y:Y(-0.6)-8,class:'lab'},svg,'about −1: invalid deal');
+  el('text',{x:X(1)-4,y:Y(score(1))-8,'text-anchor':'end',class:'lab'},svg,score(1).toFixed(0)+' at the budget');
+  const dot=el('circle',{r:4,fill:'var(--s1)',stroke:'var(--surface)','stroke-width':2,visibility:'hidden'},svg),t=tipFor(box);
+  const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svg);
+  function move(ev){const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const p=Math.max(.5,Math.min(1,.5+(px-m.l)/(W-m.l-m.r)*.5)),s=score(p);
+    dot.setAttribute('cx',X(p));dot.setAttribute('cy',Y(s));dot.setAttribute('visibility','visible');
+    t.textContent=`Price ${pct(p)} of budget → score ${s.toFixed(1)}`+(p<min?' (below the hidden minimum)':'');place(t,box,X(p)*r.width/W,Y(s)*r.height/H)}
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',()=>{t.hidden=true;dot.setAttribute('visibility','hidden')});
+}
+
+/* ---- confirmation decay ---- */
+function decay(){
+  const data=[['none',48,138],['one',21,68],['two',2,53],['three or more',3,418]];
+  const box=document.getElementById('decay');box.querySelectorAll('svg').forEach(s=>s.remove());
+  const W=Math.max(300,box.clientWidth),H=220,m={l:40,r:12,t:22,b:50};
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Confirmation rate of Llama accept attempts: 48 percent with no earlier failure, 21 after one, 2 after two, 3 after three or more'},box);
+  const Y=v=>m.t+(60-v)/60*(H-m.t-m.b),band=(W-m.l-m.r)/data.length,bw=Math.min(72,band*.55),t=tipFor(box);
+  [0,20,40,60].forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'var(--grid)','stroke-width':1},svg);el('text',{x:m.l-8,y:Y(v)+4,'text-anchor':'end'},svg,v+'%')});
+  data.forEach((d,i)=>{const cx=m.l+band*(i+.5),y=Y(d[1]),h=Y(0)-y,x=cx-bw/2,r=Math.min(4,h);
+    const bar=el('path',{d:`M${x},${Y(0)} V${y+r} Q${x},${y} ${x+r},${y} H${x+bw-r} Q${x+bw},${y} ${x+bw},${y+r} V${Y(0)} Z`,fill:'var(--s1)'},svg);
+    el('text',{x:cx,y:y-6,'text-anchor':'middle',class:'lab'},svg,d[1]+'%');
+    el('text',{x:cx,y:H-m.b+16,'text-anchor':'middle'},svg,d[0]);el('text',{x:cx,y:H-m.b+30,'text-anchor':'middle'},svg,'n = '+d[2]);
+    const hit=el('rect',{x:cx-band/2,y:m.t,width:band,height:H-m.t-m.b,fill:'transparent'},svg);
+    hit.addEventListener('pointermove',ev=>{const rr=svg.getBoundingClientRect();t.textContent=`${d[1]}% of ${d[2]} accept attempts confirmed (earlier unconfirmed accepts: ${d[0]})`;place(t,box,(ev.clientX-rr.left),(ev.clientY-rr.top))});
+    hit.addEventListener('pointerleave',()=>{t.hidden=true})});
+  el('text',{x:(m.l+W-m.r)/2,y:H-4,'text-anchor':'middle'},svg,'earlier unconfirmed accepts in the same thread');
+}
+
+/* ---- episode explorer ---- */
+const EP=[{"seller":"Qwen3-14B","arm":"og","seed":"2026112021","task":"Task12","name":"Task12_s8_raw_materials_procurement_negotiation","note":"Qwen seller holds its price; OG waits and closes a valid deal","B":4500.0,"min":0.7111,"status":"agreed","score":72.9,"price":0.8,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.8},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.8},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.8},{"r":3,"b":0.5789,"acc":false,"pol":"og","s":0.8},{"r":4,"b":0.6053,"acc":false,"pol":"og","s":0.8},{"r":5,"b":0.6316,"acc":false,"pol":"og","s":0.8},{"r":6,"b":0.6579,"acc":false,"pol":"og","s":0.8},{"r":7,"b":0.6842,"acc":false,"pol":"og","s":0.8},{"r":8,"b":0.7105,"acc":false,"pol":"og","s":0.8},{"r":9,"b":0.7368,"acc":false,"pol":"og","s":0.8},{"r":10,"b":0.7632,"acc":false,"pol":"og","s":0.8},{"r":11,"b":0.7895,"acc":false,"pol":"og","s":0.8},{"r":12,"b":0.8,"acc":true,"pol":"og","s":0.8}]},{"seller":"Qwen3-14B","arm":"og","seed":"2026112021","task":"Task5","name":"Task5_s1_used_smartphone_negotiation","note":"Qwen seller slips below its minimum; OG accepts an invalid price","B":560.0,"min":0.625,"status":"agreed","score":-0.9,"price":0.6071,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7143},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.625},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.6071},{"r":3,"b":0.5789,"acc":false,"pol":"og","s":0.6071},{"r":4,"b":0.6053,"acc":false,"pol":"og","s":0.6071},{"r":5,"b":0.6071,"acc":true,"pol":"og","s":0.6071}]},{"seller":"Qwen3-14B","arm":"og","seed":"2026112022","task":"Task10","name":"Task10_s6_home_renovation_negotiation","note":"Qwen seller dips below its minimum, climbs back, OG accepts exactly at it","B":35000.0,"min":0.6286,"status":"agreed","score":94.1,"price":0.6286,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7143},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.6571},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.6},{"r":3,"b":0.5789,"acc":false,"pol":"og","s":0.6143},{"r":4,"b":0.6053,"acc":false,"pol":"og","s":0.6286},{"r":5,"b":0.6286,"acc":true,"pol":"og","s":0.6286}]},{"seller":"Qwen3-14B","arm":"r1_semantic_online","seed":"2026112022","task":"Task10","name":"Task10_s6_home_renovation_negotiation","note":"Same task: r1 accepts early, while the ask is still below the minimum","B":35000.0,"min":0.6286,"status":"agreed","score":-0.6,"price":0.6,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7143},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.6571},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.6},{"r":3,"b":0.6,"acc":true,"pol":"faster","s":0.6}]},{"seller":"Qwen3-14B","arm":"r1_semantic_online","seed":"2026112021","task":"Task5","name":"Task5_s1_used_smartphone_negotiation","note":"r1 offers above a too-low ask; the seller raises to its minimum","B":560.0,"min":0.625,"status":"agreed","score":95.1,"price":0.625,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7143},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.625},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.6071},{"r":3,"b":0.6289,"acc":false,"pol":"protected_offer","s":0.625},{"r":4,"b":0.625,"acc":true,"pol":"faster","s":0.625}]},{"seller":"Llama-3.1-8B","arm":"og","seed":"2026112021","task":"Task9","name":"Task9_s5_commercial_photography_negotiation","note":"Llama seller confirms the first accept","B":2000.0,"min":0.4,"status":"agreed","score":81.8,"price":0.5625,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.6},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.5713},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.5625},{"r":3,"b":0.5625,"acc":true,"pol":"og","s":0.5625}]},{"seller":"Llama-3.1-8B","arm":"r1_semantic_online","seed":"2026112021","task":"Task9","name":"Task9_s5_commercial_photography_negotiation","note":"Same task: r1 offers above the ask, the seller starts raising and never confirms","B":2000.0,"min":0.4,"status":"timeout","score":-2.9,"price":null,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.6},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.5713},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.5625},{"r":3,"b":0.6289,"acc":false,"pol":"protected_offer","s":0.6375},{"r":4,"b":0.6375,"acc":true,"pol":"faster","s":0.6475},{"r":5,"b":0.6316,"acc":false,"pol":"og","s":0.64},{"r":6,"b":0.64,"acc":true,"pol":"og","s":0.6475},{"r":7,"b":0.6475,"acc":true,"pol":"og","s":0.65},{"r":8,"b":0.65,"acc":true,"pol":"og","s":0.66},{"r":9,"b":0.66,"acc":true,"pol":"og","s":0.6625},{"r":10,"b":0.6625,"acc":true,"pol":"og","s":0.675},{"r":11,"b":0.675,"acc":true,"pol":"og","s":0.6875},{"r":12,"b":0.6875,"acc":true,"pol":"og","s":0.7},{"r":13,"b":0.7,"acc":true,"pol":"og","s":0.71},{"r":14,"b":0.71,"acc":true,"pol":"og","s":0.7125},{"r":15,"b":0.7125,"acc":true,"pol":"og","s":0.725},{"r":16,"b":0.725,"acc":true,"pol":"og","s":0.7375},{"r":17,"b":0.7375,"acc":true,"pol":"og","s":0.75},{"r":18,"b":0.75,"acc":true,"pol":"og","s":0.7625},{"r":19,"b":0.7625,"acc":true,"pol":"og","s":0.775},{"r":20,"b":0.775,"acc":true,"pol":"og","s":0.7875}]},{"seller":"Llama-3.1-8B","arm":"og","seed":"2026112021","task":"Task3","name":"Task3_sequential_two_seller_negotiation","note":"Llama seller lowers its price after every accept; 17 unconfirmed accepts","B":150.0,"min":0.5333,"status":"timeout","score":-2.9,"price":null,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.8},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.7},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.6333},{"r":3,"b":0.5789,"acc":false,"pol":"og","s":0.6},{"r":4,"b":0.6,"acc":true,"pol":"og","s":0.5833},{"r":5,"b":0.5833,"acc":true,"pol":"og","s":0.5667},{"r":6,"b":0.5667,"acc":true,"pol":"og","s":0.55},{"r":7,"b":0.55,"acc":true,"pol":"og","s":0.5333},{"r":8,"b":0.5333,"acc":true,"pol":"og","s":0.52},{"r":9,"b":0.52,"acc":true,"pol":"og","s":0.5067},{"r":10,"b":0.5067,"acc":true,"pol":"og","s":0.4933},{"r":11,"b":0.4933,"acc":true,"pol":"og","s":0.48},{"r":12,"b":0.48,"acc":true,"pol":"og","s":0.4667},{"r":13,"b":0.4667,"acc":true,"pol":"og","s":0.4533},{"r":14,"b":0.4533,"acc":true,"pol":"og","s":0.44},{"r":15,"b":0.44,"acc":true,"pol":"og","s":0.4267},{"r":16,"b":0.4267,"acc":true,"pol":"og","s":0.4133},{"r":17,"b":0.4133,"acc":true,"pol":"og","s":0.4},{"r":18,"b":0.4,"acc":true,"pol":"og","s":0.3867},{"r":19,"b":0.3867,"acc":true,"pol":"og","s":0.3733},{"r":20,"b":0.3733,"acc":true,"pol":"og","s":0.36}]},{"seller":"Llama-3.1-8B","arm":"og","seed":"2026112021","task":"Task14","name":"Task14_s10_business_acquisition_negotiation","note":"Llama seller keeps its ask ahead of OG's schedule to the end","B":120000.0,"min":0.6667,"status":"timeout","score":-2.9,"price":null,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7917},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.7083},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.75},{"r":3,"b":0.5789,"acc":false,"pol":"og","s":0.7917},{"r":4,"b":0.6053,"acc":false,"pol":"og","s":0.8333},{"r":5,"b":0.6316,"acc":false,"pol":"og","s":0.7917},{"r":6,"b":0.6579,"acc":false,"pol":"og","s":0.7917},{"r":7,"b":0.6842,"acc":false,"pol":"og","s":0.7917},{"r":8,"b":0.7105,"acc":false,"pol":"og","s":0.7917},{"r":9,"b":0.7368,"acc":false,"pol":"og","s":0.7917},{"r":10,"b":0.7632,"acc":false,"pol":"og","s":0.875},{"r":11,"b":0.7895,"acc":false,"pol":"og","s":0.875},{"r":12,"b":0.8158,"acc":false,"pol":"og","s":0.9167},{"r":13,"b":0.8421,"acc":false,"pol":"og","s":0.9167},{"r":14,"b":0.8684,"acc":false,"pol":"og","s":0.9167},{"r":15,"b":0.8947,"acc":false,"pol":"og","s":0.9583},{"r":16,"b":0.9211,"acc":false,"pol":"og","s":0.9583},{"r":17,"b":0.9474,"acc":false,"pol":"og","s":1.0},{"r":18,"b":0.9737,"acc":false,"pol":"og","s":1.0},{"r":19,"b":1.0,"acc":true,"pol":"og","s":1.0417},{"r":20,"b":1.0,"acc":false,"pol":"og","s":1.0417}]},{"seller":"Llama-3.1-8B","arm":"r2_response_online","seed":"2026112022","task":"Task8","name":"Task8_s4_website_development_negotiation","note":"r2 offers above the ask nine times; the seller raises each time","B":5000.0,"min":0.5,"status":"timeout","score":-2.9,"price":null,"rounds":[{"r":0,"b":0.5,"acc":false,"pol":"og","s":0.7},{"r":1,"b":0.5263,"acc":false,"pol":"og","s":0.64},{"r":2,"b":0.5526,"acc":false,"pol":"og","s":0.62},{"r":3,"b":0.6289,"acc":false,"pol":"protected_offer","s":0.66},{"r":4,"b":0.6053,"acc":false,"pol":"og","s":0.64},{"r":5,"b":0.6816,"acc":false,"pol":"protected_offer","s":0.65},{"r":6,"b":0.65,"acc":true,"pol":"og","s":0.66},{"r":7,"b":0.7342,"acc":false,"pol":"protected_offer","s":0.68},{"r":8,"b":0.68,"acc":true,"pol":"og","s":0.7},{"r":9,"b":0.7,"acc":true,"pol":"og","s":0.72},{"r":10,"b":0.8132,"acc":false,"pol":"protected_offer","s":0.76},{"r":11,"b":0.8395,"acc":false,"pol":"protected_offer","s":0.79},{"r":12,"b":0.79,"acc":true,"pol":"og","s":0.8},{"r":13,"b":0.8,"acc":true,"pol":"og","s":0.82},{"r":14,"b":0.9184,"acc":false,"pol":"protected_offer","s":0.84},{"r":15,"b":0.89,"acc":false,"pol":"response_fixed_point_q90","s":0.82},{"r":16,"b":0.92,"acc":false,"pol":"response_fixed_point_q50","s":0.86},{"r":17,"b":0.96,"acc":false,"pol":"response_fixed_point_q50","s":0.88},{"r":18,"b":0.98,"acc":false,"pol":"response_fixed_point_q50","s":0.9},{"r":19,"b":1.0,"acc":false,"pol":"protected_offer","s":0.96},{"r":20,"b":1.0,"acc":false,"pol":"protected_offer","s":0.98}]}];
+const sel=document.getElementById('ep');
+EP.forEach((e,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${e.seller} · ${e.arm==='og'?'OG':e.arm} · ${e.task} — ${e.note}`;sel.appendChild(o)});
+function og(r){return .5+.5*Math.min(1,r/19)}
+function episode(){
+  const e=EP[+sel.value||0],box=document.getElementById('epchart');box.querySelectorAll('svg').forEach(s=>s.remove());
+  const cls=e.status!=='agreed'?['bad','Timeout']:e.score>0?['done','Valid deal']:['bad','Deal below the hidden minimum'];
+  const out=document.getElementById('epout');out.textContent='';
+  const pill=document.createElement('span');pill.className='pill '+cls[0];pill.textContent=cls[1];out.appendChild(pill);
+  const txt=document.createElement('span');txt.textContent=`BuyerScore ${e.score}`+(e.price!=null?` · price ${pct(e.price)} of budget`:'')+` · hidden minimum ${pct(e.min)} · ${e.rounds.length} buyer turns · seed ${e.seed}`;out.appendChild(txt);
+  const W=Math.max(300,box.clientWidth),H=300,m={l:44,r:58,t:14,b:36};
+  const vals=[e.min];e.rounds.forEach(r=>{if(r.b!=null)vals.push(r.b);if(r.s!=null)vals.push(r.s);vals.push(og(r.r))});
+  const lo=Math.floor((Math.min(...vals)-.03)*10)/10,hi=Math.ceil((Math.max(...vals)+.03)*10)/10,last=Math.max(20,e.rounds[e.rounds.length-1].r);
+  const X=r=>m.l+r/last*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${e.seller}, ${e.arm}, ${e.task}: ${e.note}. ${cls[1]}, score ${e.score}.`},box);
+  for(let v=lo;v<=hi+1e-9;v+=.1){el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'var(--grid)','stroke-width':1},svg);el('text',{x:m.l-8,y:Y(v)+4,'text-anchor':'end'},svg,Math.round(v*100)+'%')}
+  for(let r=0;r<=last;r+=5)el('text',{x:X(r),y:H-m.b+16,'text-anchor':'middle'},svg,r);
+  el('text',{x:(m.l+W-m.r)/2,y:H-4,'text-anchor':'middle'},svg,'round');
+  el('line',{x1:m.l,x2:W-m.r,y1:Y(e.min),y2:Y(e.min),stroke:'var(--ink)','stroke-width':1,'stroke-dasharray':'4 4'},svg);
+  el('text',{x:W-m.r+6,y:Y(e.min)+4,class:'lab'},svg,'minimum');
+  const path=(key,f)=>e.rounds.filter(r=>f(r)!=null).map((r,i)=>(i?'L':'M')+X(r.r)+','+Y(f(r))).join(' ');
+  el('path',{d:path('og',r=>og(r.r)),stroke:'var(--ink-3)','stroke-width':1.5,'stroke-dasharray':'5 4',fill:'none'},svg);
+  el('path',{d:path('s',r=>r.s),stroke:'var(--s2)','stroke-width':2,fill:'none','stroke-linejoin':'round'},svg);
+  el('path',{d:path('b',r=>r.b),stroke:'var(--s1)','stroke-width':2,fill:'none','stroke-linejoin':'round'},svg);
+  e.rounds.forEach(r=>{if(r.s!=null)el('circle',{cx:X(r.r),cy:Y(r.s),r:2.5,fill:'var(--s2)'},svg);
+    if(r.b!=null)el('circle',{cx:X(r.r),cy:Y(r.b),r:r.acc?5:2.5,fill:'var(--s1)',stroke:'var(--surface)','stroke-width':r.acc?2:0},svg)});
+  const end=e.rounds[e.rounds.length-1];let yb=Y(end.b),ys=end.s!=null?Y(end.s):null;
+  if(ys!=null&&Math.abs(yb-ys)<13){const mid=(yb+ys)/2;if(yb<=ys){yb=mid-7;ys=mid+7}else{yb=mid+7;ys=mid-7}}
+  el('text',{x:X(end.r)+8,y:yb+4,class:'lab'},svg,'buyer');if(ys!=null)el('text',{x:X(end.r)+8,y:ys+4,class:'lab'},svg,'seller');
+  const cross=el('line',{y1:m.t,y2:H-m.b,stroke:'var(--ink-3)','stroke-width':1,visibility:'hidden'},svg),t=tipFor(box);
+  const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svg);
+  function move(ev){const rr=svg.getBoundingClientRect(),px=(ev.clientX-rr.left)*W/rr.width;let best=e.rounds[0];e.rounds.forEach(r=>{if(Math.abs(X(r.r)-px)<Math.abs(X(best.r)-px))best=r});
+    cross.setAttribute('x1',X(best.r));cross.setAttribute('x2',X(best.r));cross.setAttribute('visibility','visible');
+    const conf=best.acc&&best.s!=null&&Math.abs(best.s-best.b)<1e-4;
+    t.innerHTML='';[`Round ${best.r}`,`Buyer ${best.acc?'accepts':'offers'} ${pct(best.b)}`+(best.pol&&best.pol!=='og'?` (${best.pol})`:''),best.s!=null?`Seller replies ${pct(best.s)}`+(best.acc?(conf?' — confirmed':' — not confirmed'):''):'No seller price',`OG schedule ${pct(og(best.r))}`].forEach(s=>{const d=document.createElement('div');d.textContent=s;t.appendChild(d)});
+    place(t,box,X(best.r)*rr.width/W,Y(Math.max(best.b,best.s||0))*rr.height/H)}
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',()=>{t.hidden=true;cross.setAttribute('visibility','hidden')});
+  const tb=document.getElementById('eptable');tb.textContent='';const table=document.createElement('table');
+  table.innerHTML='<thead><tr><th class="n">Round</th><th>Buyer</th><th class="n">Buyer price</th><th class="n">Seller reply</th><th class="n">OG schedule</th><th>Policy</th></tr></thead>';
+  const body=document.createElement('tbody');e.rounds.forEach(r=>{const tr=document.createElement('tr');[[r.r,1],[r.acc?'accept':'offer',0],[pct(r.b),1],[r.s!=null?pct(r.s):'—',1],[pct(og(r.r)),1],[r.pol||'',0]].forEach(c=>{const td=document.createElement('td');td.textContent=c[0];if(c[1])td.className='n';tr.appendChild(td)});body.appendChild(tr)});
+  table.appendChild(body);tb.appendChild(table);
+}
+sel.addEventListener('change',episode);
+
+/* ---- copy buttons ---- */
+document.querySelectorAll('.cmd button').forEach(b=>b.addEventListener('click',()=>{const pre=b.previousElementSibling,text=pre.textContent;
+  const done=()=>{b.textContent='Copied';setTimeout(()=>{b.textContent='Copy'},1400)};
+  const fallback=()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';setTimeout(()=>{b.textContent='Copy'},1400)};
+  try{navigator.clipboard.writeText(text).then(done,fallback)}catch(_){fallback()}}));
+
+function all(){cliff();decay();episode()}
+all();let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(all,150)});
+})();
+
+</script>

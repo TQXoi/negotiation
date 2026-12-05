@@ -1,0 +1,50 @@
+[
+  {
+    "path": "README.md",
+    "sha256": "817b4e98fdcd035db591114588788ac66e3cd8ea3106151a2aa1e2b4a6707658"
+  },
+  {
+    "path": "CODE_MAP_CN.md",
+    "sha256": "db3f573dcdc6b2bf891e82792a9d54792478aa17a1a098bc5f1a8783bce7d1d0"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "3ffbc07887bc7d33a365d361d885ea46e9fb3a1eab1aa4f896851e8ad7c36d04"
+  },
+  {
+    "path": "THIRD_PARTY.md",
+    "sha256": "d494cd9ef19ec32aa81d98cb2a9aa38afc1f1534aaea44937a0e3fd1259da811"
+  },
+  {
+    "path": "AGENT_README_CN.md",
+    "sha256": "ac7b83c2b43f9b02a5cdfdb474a30666086b4b063c51a2671431e7793e266cc7"
+  },
+  {
+    "path": "tools/run_agorabench_bpg_20261124.py",
+    "sha256": "e0ba685104b172d631462d79d0f52179bc5ca8d4351e56285359ca2ec15a71cc"
+  },
+  {
+    "path": "tools/agenticpay_paper_repro.py",
+    "sha256": "679277d90b78aed199bc41e72e55b558c11f2c65428625438a8e01a3b87ff1dc"
+  },
+  {
+    "path": "tools/anl2025_revalidate_20261104.py",
+    "sha256": "13ebfdd30af79884ac32fb230252cd06edeb54992b1c93da2338506a64871284"
+  },
+  {
+    "path": "Simple_Env/eval.py",
+    "sha256": "f398572964a37a899f546f84bf8f8064e48b4bb5a11a5e1c513ef0e58fa19fd6"
+  },
+  {
+    "path": "Simple_Env/buyer/factory.py",
+    "sha256": "5c6cf125f6664739a2bf6e7833e87fafca950c0266b864f5379fa003ea8f7e97"
+  },
+  {
+    "path": "Simple_Env/buyer/bpg_threshold_20261123.py",
+    "sha256": "7b0076cd467cb34abb8caa17b556fb3a57bcb14fbf463f8fec7442ba6f44199a"
+  },
+  {
+    "path": "tools/marketplace/run_baselines_20261116.py",
+    "sha256": "0babb1c1cd3c68d40a8e64fd521b88664285fb6ff0cad0bf65ab6be49ad11de4"
+  }
+]

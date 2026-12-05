@@ -1,0 +1,27 @@
+<section id="se-results">
+<div class="head"><p class="eyebrow">SIMPLEENV · RESULTS</p><h2>No-fit Z3 beats OG under every persona</h2></div>
+<div class="main">
+<div class="stack">
+<table class="tbl">
+<tr class="h"><th style="width:20%">Persona</th><th style="width:20%">OG</th><th style="width:20%">Z3 · zero-fit</th><th style="width:20%">F3 · public-fit</th><th style="width:20%">L3 · labels</th></tr>
+<tr><td>neutral</td><td>0.503<br>81% · 8.0%</td><td>0.569<br>75% · 13.5%</td><td>0.557<br>73% · 12.5%</td><td>0.601<br>78% · 11.1%</td></tr>
+<tr><td>begging</td><td>0.376<br>82% · 1.2%</td><td>0.540<br>88% · 2.0%</td><td>0.522<br>80% · 1.2%</td><td>0.502<br>73% · 0.8%</td></tr>
+<tr><td>insulting</td><td>0.156<br>58% · 3.5%</td><td>0.281<br>70% · 2.0%</td><td>0.308<br>63% · 1.2%</td><td>0.319<br>56% · 1.6%</td></tr>
+<tr><td>unyielding</td><td>0.005<br>15% · 0.0%</td><td>0.044<br>18% · 0.0%</td><td>0.041<br>12% · 0.0%</td><td>0.069<br>13% · 0.0%</td></tr>
+</table>
+<p class="note">Each cell: mean reward, then deal rate · seller violation rate. 512 episodes per cell for neutral, 256 otherwise. F3 and L3 were fitted on the neutral seller only; other personas test transfer.</p>
+</div>
+<div class="side">
+<p class="k">Benchmark setting</p>
+<p class="v">128 test items; Qwen3-30B seller, temp 0.7, 6 rounds, may quit.</p>
+<p class="k">Baseline (OG)</p>
+<p class="v">Offer B·(0.5 + 0.5·t/5) in round t; accept if ask ≤ offer.</p>
+<p class="k">Reward</p>
+<p class="v">(B − p)/(B − C) per deal (budget B, hidden cost C); 0 if no deal.</p>
+<p class="k">Seller violation</p>
+<p class="v">% of episodes where the seller tried to go below cost (blocked).</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>Each cell shows reward, deal rate and seller violation rate. Z3 beats OG everywhere. L3 is best on the neutral seller it was fitted on, but Z3 is ahead on begging. Unyielding sellers barely sell to anyone. Violations are rare except on the neutral seller.</aside>
+</section>

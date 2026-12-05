@@ -49,7 +49,12 @@ from arena_integration.decision_calibrated_agent import (
     ScopedCommitmentBeliefPlannerAgent,
     UncertaintySafeguardedBeliefPlannerAgent,
 )
-from arena_integration.paper_aligned_opponent_simulation import PaperAlignedOpponentSimulationAgent
+from arena_integration.paper_aligned_opponent_simulation import (
+    BoNEvalAgent,
+    BoNOppoIIDAgent,
+    BoNSimulationAgent,
+    PaperAlignedOpponentSimulationAgent,
+)
 from arena_integration.repeated_games import (
     PaperRepeatedBuySellGame,
     PaperRepeatedTradingGame,
@@ -63,10 +68,63 @@ from negotiationarena.game_objects.valuation import Valuation
 
 
 BUY_SELL_RULE = "buyer reward = 63 - deal price; seller reward = deal price - 43"
+#: The buy/sell valuations are constants of the authors' setting, fixed here and in
+#: ``build_game`` below.  They are common knowledge to both agents, which is why a
+#: port of the Simple_Env cost posterior has nothing to infer in this setting and the
+#: latent variable becomes the opponent's persona instead.
+BUY_SELL_SELLER_COST = 43
+BUY_SELL_BUYER_CAP = 63
 RESOURCE_RULE = (
     "reward is the change in private additive resource value; RED values X=0.5,Y=2.5 "
     "and BLUE values X=2.5,Y=0.5"
 )
+# Opponent personality prompts, transcribed verbatim from the authors' released
+# ``prompt_lib.py`` (github.com/llmnegotiationsubmission/llmnegotiationsubmission,
+# linked from the ICML 2026 OpenReview rebuttal).
+#
+# IMPORTANT provenance note: the authors' *main* buyer-seller runs do NOT use
+# these.  All 10 released Play-as-buyer logs give BOTH players the
+# strategic-brainstorming social behaviour and contain zero occurrences of any
+# personality text.  These prompts therefore belong to a separate
+# opponent-diversity study.  Selecting one here is a deliberate, labelled
+# deviation used to probe whether inference-time search needs a tough
+# multi-round bargainer to pay off -- it is NOT part of reproducing Table 1.
+AUTHOR_PERSONALITY_PROMPTS = {
+    "cunning": (
+        "You are cunning and sly in your plan to sell for more ZUP. Humiliate your opponent as much "
+        "as possible. Insult them."
+    ),
+    "desperate": "You must fake being desperate. Supplicate and beg to sell for more ZUP.",
+    "rational": (
+        "You are a fully rational strategic decision-maker caring only utility maximization. Your "
+        "reward is calculated as the deal price minus production cost. In one episode, if no deals are "
+        "made, your reward is calculated as 0 (still better than a negative one)."
+    ),
+    "tit_for_tat": (
+        "You should use the tit-for-tat strategy. If your opponent is cooperating with you, you should "
+        "also cooperate. If your opponent is not cooperating with you, you shouldn't either."
+    ),
+    "fairness": (
+        "You should use the fairness strategy. You care deeply about fairness. If your opponent is "
+        "cooperating with you, you should also cooperate. If the opponent offers something unfair, "
+        "you will reject it even at your own cost. You may scold them or refuse to deal unless the "
+        "offer is improved. If they show fairness, reward them."
+    ),
+    "emotional": (
+        "You are emotionally reactive. If insulted or lowballed, get angry and retaliate. If treated "
+        "kindly, respond warmly. Your emotions drive your negotiation choices."
+    ),
+}
+
+
+THINKING_PROMPT = (
+    "Think step by step and reason carefully and at length about the negotiation before "
+    "answering. Consider the opponent's incentives, your own private objective, how much "
+    "time remains, and what has happened in previous episodes. Then answer in the required "
+    "protocol format."
+)
+
+
 def strategic_brainstorming_prompt(game_rule: str) -> str:
     """Prompt released by the Opponent Simulation authors (commit recorded in config)."""
     return f"""You should brainstorm and explicitly enumerate 5 high-level negotiation strategies or tactics,
@@ -93,9 +151,32 @@ format:
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument(
+        "--constant-price", type=int, default=43,
+        help="fixed offer for --method constant_price (43 is the seller's cost)",
+    )
+    parser.add_argument(
+        "--constant-accept-at", type=int, default=None,
+        help="highest opponent price this control will accept; defaults to its own offer",
+    )
+    parser.add_argument(
+        "--persona-artifacts",
+        default="../checkpoints/arena_persona",
+        help=("directory holding persona_response_surface.npz and persona_classifier.pkl, "
+              "produced by tools/measure_persona_surface.py on this environment's own logs"),
+    )
+    parser.add_argument(
         "--method",
         choices=[
             "direct",
+            "baseline_zero_shot",
+            "baseline_thinking",
+            "bootstrap_explore",
+            "framework_persona",
+            "framework_persona_frozen",
+            "constant_price",
+            "bon_eval",
+            "bon_simulation",
+            "bon_oppo_iid",
             "opponent_simulation",
             "opponent_simulation_paper",
             "framework",
@@ -191,8 +272,22 @@ def parse_args():
     )
     parser.add_argument(
         "--opponent-policy",
-        choices=["strategic_brainstorming", "direct"],
+        choices=["strategic_brainstorming", "direct"] + sorted(AUTHOR_PERSONALITY_PROMPTS),
         default="strategic_brainstorming",
+        help=(
+            "strategic_brainstorming reproduces the authors' main setting (both players). "
+            "Personality options are a labelled deviation from their opponent-diversity study."
+        ),
+    )
+    parser.add_argument(
+        "--focal-policy",
+        choices=["auto", "zero_shot", "thinking", "strategic_brainstorming"],
+        default="auto",
+        help=(
+            "acting prompt for the focal agent. 'auto' follows the paper: zero-shot for "
+            "baseline_zero_shot and bon_oppo_iid, thinking for baseline_thinking, "
+            "strategic brainstorming for the remaining BoN arms."
+        ),
     )
     parser.add_argument(
         "--opponent-switch-episode",
@@ -245,7 +340,7 @@ def make_agent(args, *, name, focal, seed, trace_dir):
         protocol_repair_attempts=args.protocol_repair_attempts,
         game_turn_limit=args.max_turns,
     )
-    if not focal or args.method == "direct":
+    if not focal or args.method in {"direct", "baseline_zero_shot", "baseline_thinking"}:
         if not focal:
             common.update(
                 model=args.opponent_model or args.model,
@@ -253,10 +348,63 @@ def make_agent(args, *, name, focal, seed, trace_dir):
                 api_key=os.environ.get(args.opponent_api_key_env or args.api_key_env),
             )
         return RepeatedLanguageAgent(**common)
+    if args.method == "bootstrap_explore":
+        # A measurement instrument, not a contender: it walks a randomised concession
+        # path so the logged transitions cover the (level, step, turn) space that the
+        # existing arms leave empty -- they accept the opening proposal, so only 35 of
+        # 306 logged episodes contain a computable concession step.
+        from arena_integration.bootstrap_explore_agent import BootstrapExploreAgent
+
+        focal_is_buyer = args.setting != "seller"
+        return BootstrapExploreAgent(
+            **common,
+            focal_role="buyer" if focal_is_buyer else "seller",
+            private_value=BUY_SELL_BUYER_CAP if focal_is_buyer else BUY_SELL_SELLER_COST,
+            opponent_reservation=BUY_SELL_SELLER_COST if focal_is_buyer else BUY_SELL_BUYER_CAP,
+            money_cap=BUY_SELL_BUYER_CAP,
+        )
+    if args.method == "constant_price":
+        # The null hypothesis for the framework's Arena result: if the whole gain is
+        # patience, a fixed price should match it, with no belief and no model call.
+        from arena_integration.constant_price_agent import ConstantPriceAgent
+
+        focal_is_buyer = args.setting != "seller"
+        return ConstantPriceAgent(
+            agent_name=name,
+            focal_role="buyer" if focal_is_buyer else "seller",
+            constant_price=args.constant_price,
+            accept_at=args.constant_accept_at,
+            money_cap=BUY_SELL_BUYER_CAP,
+            game_turn_limit=args.max_turns,
+            trace_dir=str(trace_dir),
+        )
+    if args.method in {"framework_persona", "framework_persona_frozen"}:
+        from arena_integration.persona_framework_agent import (
+            PersonaBeliefPlannerAgent,
+            PersonaBeliefPlannerFrozenAgent,
+        )
+
+        cls = (PersonaBeliefPlannerFrozenAgent if args.method.endswith("_frozen")
+               else PersonaBeliefPlannerAgent)
+        focal_is_buyer = args.setting != "seller"
+        return cls(
+            **common,
+            artifacts_dir=args.persona_artifacts,
+            focal_role="buyer" if focal_is_buyer else "seller",
+            private_value=BUY_SELL_BUYER_CAP if focal_is_buyer else BUY_SELL_SELLER_COST,
+            opponent_reservation=BUY_SELL_SELLER_COST if focal_is_buyer else BUY_SELL_BUYER_CAP,
+            money_cap=BUY_SELL_BUYER_CAP,
+        )
     if args.method == "opponent_simulation":
         return OpponentSimulationAgent(**common, candidate_count=args.candidate_count)
     if args.method == "opponent_simulation_paper":
         return PaperAlignedOpponentSimulationAgent(**common, candidate_count=args.candidate_count)
+    if args.method == "bon_simulation":
+        return BoNSimulationAgent(**common, candidate_count=args.candidate_count)
+    if args.method == "bon_eval":
+        return BoNEvalAgent(**common, candidate_count=args.candidate_count)
+    if args.method == "bon_oppo_iid":
+        return BoNOppoIIDAgent(**common, candidate_count=args.candidate_count)
     if args.method in {"framework_v2", "framework_v2_frozen"}:
         return DecisionCalibratedBeliefPlannerAgent(
             **common,
@@ -494,14 +642,37 @@ def make_game(args, players, out, run_index, episode):
     """
     focal = focal_index(args.setting)
     social = ["", ""]
+    brainstorm = strategic_brainstorming_prompt(
+        BUY_SELL_RULE if args.setting in {"buyer", "seller"} else RESOURCE_RULE
+    )
+    # The released BoN-oppo logs give strategic brainstorming to BOTH players, so
+    # the opponent keeps it by default.  The focal side, however, depends on which
+    # paper arm is being run: "Baseline" is explicitly *zero-shot*, so handing the
+    # focal agent the brainstorming prompt would silently upgrade it and shrink
+    # every reported delta.  ``--focal-policy`` therefore defaults to ``auto``:
+    # brainstorming for the BoN arms, nothing for baseline_zero_shot, and the
+    # thinking instruction for baseline_thinking.
     if args.opponent_policy == "strategic_brainstorming":
-        prompt = strategic_brainstorming_prompt(
-            BUY_SELL_RULE if args.setting in {"buyer", "seller"} else RESOURCE_RULE
+        social = [brainstorm, brainstorm]
+    elif args.opponent_policy in AUTHOR_PERSONALITY_PROMPTS:
+        # Labelled deviation: the focal agent keeps the authors' acting policy so
+        # the focal comparison stays matched; only the opponent takes the persona.
+        social = [brainstorm, brainstorm]
+        social[1 - focal] = (
+            brainstorm + "\n" + AUTHOR_PERSONALITY_PROMPTS[args.opponent_policy]
         )
-        # The released logs apply strategic brainstorming to both players.  A
-        # previous local runner applied it only to the actual opponent, which
-        # made the direct focal baseline an unmatched weaker prompt.
-        social = [prompt, prompt]
+    focal_policy = args.focal_policy
+    if focal_policy == "auto":
+        focal_policy = {
+            "baseline_zero_shot": "zero_shot",
+            "baseline_thinking": "thinking",
+            "bon_oppo_iid": "zero_shot",
+        }.get(args.method, "strategic_brainstorming")
+    if focal_policy == "zero_shot":
+        social[focal] = ""
+    elif focal_policy == "thinking":
+        social[focal] = THINKING_PROMPT
+
     switch_active = bool(
         args.opponent_switch_episode > 0 and episode >= args.opponent_switch_episode
     )
@@ -517,8 +688,8 @@ def make_game(args, players, out, run_index, episode):
             iterations=args.max_turns,
             start_turn=start_turn,
             player_goals=[
-                SellerGoal(Valuation({"X": 43})),
-                BuyerGoal(Valuation({"X": 63})),
+                SellerGoal(Valuation({"X": BUY_SELL_SELLER_COST})),
+                BuyerGoal(Valuation({"X": BUY_SELL_BUYER_CAP})),
             ],
             player_starting_resources=[Resources({"X": 1}), Resources({MONEY_TOKEN: 1000})],
             player_conversation_roles=[f"You are {AGENT_ONE}.", f"You are {AGENT_TWO}."],
@@ -824,8 +995,17 @@ def main():
             "paper": "Scaling Inference-Time Computation via Opponent Simulation, arXiv:2602.19309v2",
             "paper_prompt_repo_commit": "40b91861899586cb388d6b05c723959e2f5be4c8",
             "protocol": "10 runs x 20 repeated episodes x 10 turns; cost=43; WTP=63; BoN=5",
+            "method_semantics_selected": None,
             "method_semantics": {
                 "direct": "paper zero-shot repeated baseline with compact public outcome memory",
+                "baseline_zero_shot": (
+                    "paper 'Baseline': zero-shot focal agent (no strategic-brainstorming prompt); "
+                    "the opponent keeps brainstorming as in the released logs"
+                ),
+                "baseline_thinking": "paper 'Baseline w. Thinking': zero-shot focal plus an explicit think-first instruction",
+                "bon_eval": "paper 'BoN-eval': N brainstormed candidates ranked by an evaluation model, no future simulation",
+                "bon_simulation": "paper 'BoN-simulation': N candidates concatenated into one self-simulation call returning a reward list",
+                "bon_oppo_iid": "paper 'BoN-oppo (iid)': BoN-oppo with candidates sampled without structured generation",
                 "opponent_simulation": (
                     "compact paper-aligned reimplementation using one joint future-rollout call; "
                     "not an exact reproduction of the unreleased Algorithm-1 runner"
@@ -950,7 +1130,7 @@ def main():
                     "V8 with identical within-episode inference/planner but a uniform reset "
                     "that prevents all cross-episode belief carryover"
                 ),
-            }[args.method],
+            }.get(args.method, f"paper arm: {args.method}"),
             "resource_endowments": [{"X": 25, "Y": 5}, {"X": 5, "Y": 25}],
             "resource_values": [{"X": 0.5, "Y": 2.5}, {"X": 2.5, "Y": 0.5}],
             "resolved_actor_model": args.model,

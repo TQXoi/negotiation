@@ -99,3 +99,28 @@ transfer_packages/
 !docs/results/**
 !docs/presentations/
 !docs/presentations/**
+configs/os_reproduction.json
+
+# Local reversible code archive and generated publication copy (2026-12-03).
+/past_code/
+/active_code/
+
+# SLM Harness: source-only version control; local evidence stays on disk.
+*.pkl
+*.npz
+*.npy
+*.sqlite-*
+*.db-*
+client_metrics_*.json
+/code_review_export/
+/code_review_export_filtered/
+*.zip
+*.tar.gz
+*.pdf
+*.pptx
+*.docx
+**/preview/
+**/pdf_print.html
+**/pdf_extracted_text.txt
+**/analysis.json
+**/response_events.jsonl

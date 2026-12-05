@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04",
+  "og_commit": "834ad9066d0627f0332504d5fa6d236706f2402b",
+  "source_sha256": {
+    "og.pdf": "8d85f2349aa30b7abfa4b8f315534757fb9befdb0cfd5c07b0bbab500c08a74c",
+    "stackelberg.pdf": "c4a02cf6da9e6508921a491ea920e92fe32600c7133a3d4959d4793cab7f0809",
+    "terms.html": "6d0d7954396fbed5a6a5ae8e312845c2a66f8ea3989c126ec4ffd8030d874799",
+    "rlvr.html": "b4b016d23448500022324b516fec21a9b1612afb0fd7bb7cd56ac41d2918de63",
+    "BuyerAgent.py": "4a59f4de01572306a68ecab542bc4031e17130aa747b7c6c69c6adc6dafa3a10",
+    "SellerAgent.py": "c9bebc089bc1d20cc95ff181b4f73a22e1a094dd16ca1fefe07144e43da8e593",
+    "session.py": "b89ddfe30cdafa11e4e99871be0f61484533b0e58c9142cf4bd54cf43d026620",
+    "product.py": "3b61b262ed92511fb100d2e607876ce1b4c8ada0a9395b2107830aad080c2bf5",
+    "run_session.py": "cfa0f478812b690556c2dd69d2273fd1f87a301dbb6e811518b3c309d9263982",
+    "utils_ActionNarrator.py": "623c3c0d72a541fe96ac753d98f097c5f4c9cf2ac424782f3064180d308f1f8d",
+    "utils_Strategy.py": "652cbca8b8038445c3e9f91b23bb0a129f8927655ff2e5a458e822978d3d227b"
+  },
+  "tests": "26 passed including model-queue uniqueness regression",
+  "new_experiments": "baseline_smoke running; startup scheduling issue archived under audit_attempt0",
+  "chosen_protocol": "RLVR full-information project adaptation; explicitly requested by user",
+  "campaign": "runs/slm_harness/rlvr_20261204",
+  "monitoring": "60-second telemetry, 3600-second report files; chat scheduled-message tool unavailable"
+}

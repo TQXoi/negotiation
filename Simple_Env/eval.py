@@ -67,7 +67,7 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument("--seller-model", required=True, help="Fixed seller model spec.")
-    parser.add_argument("--buyer-variants", default="direct_prompt,cot_prompt,belief_prompt,full_framework")
+    parser.add_argument("--buyer-variants", default="direct_prompt,cot_prompt,belief_prompt")
     parser.add_argument("--seller-type", default="default")
     parser.add_argument("--seller-persona", choices=["neutral", "begging", "insulting", "unyielding"], default="neutral")
     parser.add_argument("--variant-schedule", choices=["sequential", "round_robin"], default="round_robin")
@@ -113,6 +113,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--output-dir", default=str(ROOT / "simple_env_runs" / "simple_env_rlvr_eval"))
+    #: Hide each agent's ``Thought:`` block from the other side.  The protocol
+    #: prompt says only ``Talk`` is spoken, but the transcript each agent reads
+    #: was built from the whole message, and the seller's reasoning names its own
+    #: hidden cost in 97.7% of messages / 99.9% of episodes.  Default off so runs
+    #: made before 2026-09-27 stay reproducible; see
+    #: docs/simple/arch_search/iter05_cost_leak.md.
+    parser.add_argument("--redact-private-thought", action="store_true")
     return parser.parse_args()
 
 
@@ -233,6 +240,8 @@ def handle_failed_episode(
 
 def main() -> None:
     args = parse_args()
+    if args.redact_private_thought:
+        os.environ["NEGOTIATION_REDACT_PRIVATE_THOUGHT"] = "1"
     if args.openai_request_timeout is not None:
         os.environ["OPENAI_REQUEST_TIMEOUT"] = str(args.openai_request_timeout)
 

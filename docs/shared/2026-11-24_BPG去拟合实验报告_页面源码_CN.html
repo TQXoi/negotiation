@@ -1,0 +1,337 @@
+<title>BPG 去拟合实验报告</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column, summary first, then the three questions in order; wide tables scroll in place */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1b2430;
+  --muted: #5b6676;
+  --line: #d9dee6;
+  --accent: #1f6f8b;
+  --accent-soft: #e3f0f4;
+  --good: #1d7a4a;
+  --good-soft: #e2f3e9;
+  --bad: #b0362c;
+  --bad-soft: #f8e4e1;
+  --warn: #8a6100;
+  --warn-soft: #f6eccf;
+  --bar: #9fb4c4;
+  --font-display: "Noto Serif SC", "Songti SC", serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171d; --surface: #1a2129; --ink: #e4e9ef; --muted: #9aa6b4; --line: #2e3843;
+    --accent: #6cb8d4; --accent-soft: #1d3440; --good: #6cc995; --good-soft: #193526;
+    --bad: #ee8a80; --bad-soft: #3d201d; --warn: #e0bb5c; --warn-soft: #3a301a; --bar: #4f6577;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171d; --surface: #1a2129; --ink: #e4e9ef; --muted: #9aa6b4; --line: #2e3843;
+  --accent: #6cb8d4; --accent-soft: #1d3440; --good: #6cc995; --good-soft: #193526;
+  --bad: #ee8a80; --bad-soft: #3d201d; --warn: #e0bb5c; --warn-soft: #3a301a; --bar: #4f6577;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15.5px; line-height: 1.75; }
+main { max-width: 980px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.35; margin: 0; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.45rem; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+h3 { font-size: 1.1rem; margin-top: 8px; }
+p, ul, ol { margin: 0; max-width: 68ch; }
+ul, ol { padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.kicker { font-size: .78rem; letter-spacing: .08em; color: var(--muted); font-family: var(--font-mono); }
+.lede { font-size: 1.05rem; color: var(--ink); }
+.note { font-size: .88rem; color: var(--muted); }
+.mono { font-family: var(--font-mono); font-size: .86em; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .8rem; background: var(--bg); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.pill.ok { background: var(--good-soft); color: var(--good); }
+.pill.fail { background: var(--bad-soft); color: var(--bad); }
+.pill.mid { background: var(--warn-soft); color: var(--warn); }
+.pill.ref { background: var(--accent-soft); color: var(--accent); }
+.summary { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.summary ol { max-width: none; gap: 8px; }
+.versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.ver { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ver header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ver b.name { font-family: var(--font-mono); font-size: 1rem; }
+.ver .date { font-size: .78rem; color: var(--muted); font-family: var(--font-mono); }
+.ver dl { margin: 0; display: grid; grid-template-columns: 4.5em 1fr; gap: 4px 10px; font-size: .88rem; }
+.ver dt { color: var(--muted); }
+.ver dd { margin: 0; min-width: 0; }
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.row { display: grid; grid-template-columns: 9.5em 1fr 3.4em; gap: 10px; align-items: center; font-size: .86rem; }
+.row .lab { font-family: var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .lab small { color: var(--muted); font-family: var(--font-body); }
+.track { position: relative; height: 16px; background: var(--bg); border-radius: 3px; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--bar); border-radius: 3px; }
+.fill.lab3 { background: var(--muted); }
+.fill.free { background: var(--accent); }
+.ref-line { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--bad); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+code { font-family: var(--font-mono); font-size: .85em; background: var(--accent-soft); padding: 0 4px; border-radius: 3px; word-break: break-all; }
+footer { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 560px) { h1 { font-size: 1.55rem; } .row { grid-template-columns: 7em 1fr 3em; } }
+</style>
+
+<main>
+
+<header style="display:flex;flex-direction:column;gap:12px">
+  <span class="kicker">SIMPLEENV · AMAZONHISTORYPRICE FIRST-128 · 2026-11-23 至 11-24</span>
+  <h1>BPG 去拟合实验报告</h1>
+  <p class="lede">出发点：SimpleEnv 上 BPG 比 OG 高 0.124（0.610 对 0.485），但它的 6 个离线产物中有 5 个用了卖方的私有成本标签 <code>seller_cost</code>。这两天的工作回答三个问题：原来的离线拟合到底做了什么、能不能换成不用标签的来源、把卖方反应模型改成在对话中学习之后在线表现如何。</p>
+</header>
+
+<section>
+  <h2>结论摘要</h2>
+  <div class="summary">
+    <ol>
+      <li><b>拟合的价值几乎都在卖方反应模型，不在成本先验。</b>把成本先验换成强模型对每个商品的估计，质量几乎不降（CRPS 0.120，有标签回归 0.115）。卖方反应模型里最关键的一条规律是：这个卖方（Qwen3-30B）接不接受主要看轮次，几乎不看利润空间。</li>
+      <li><b>沿用"以成本为隐变量"的结构，不用标签就拟合不出来。</b>常识手写（L0a）和无标签 EM（L2u、L2llm）都远没过离线门槛。原因是可识别性：卖方前期拒绝时，没有标签就分不清是"报价低于成本"还是"高于成本但卖方不肯"。</li>
+      <li><b>所以把卖方反应模型改为在对话中学习卖方每轮的预期价</b>，前后做了四版：T、T_floor、T2，加走人模型的 T2W 和 T_floorW。另外按要求做了大模型为主的 LLM-led 版。</li>
+      <li><b>在线（30B，与主表同设置）：</b>最好的不用成本标签版本是 T_floorW，得分 0.516，与 OG 0.486 无显著差异（+0.031 [−0.020, +0.081]），比用标签的 L3 低 0.097 [−0.143, −0.052]。走人模型本身贡献了 +0.146 [+0.103, +0.191]（T2W 对 T2）。LLM-led 几乎不省钱（0.003）。</li>
+      <li><b>能写进论文的说法：</b>不用成本标签时，BPG 可以追平 OG，但还超不过 OG。超过 OG 的那部分优势（约 0.10–0.13）目前要靠目标卖方的成本标签。</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>1. 原 BPG 的离线拟合实现了什么</h2>
+  <p>主表 BPG（<code>checkpoints/bpg/simple_first128_v2b_rc</code>，即下文的 L3）由 belief、规划器、生成器三部分组成。belief 推断卖方成本 r = 成本 ÷ 买方预算 B，规划器枚举出价序列并按卖方模型预测的成交情况打分，生成器只负责把价格写成话。离线拟合产出了下面 6 个产物（已读代码核实）：</p>
+  <div class="tbl"><table>
+    <thead><tr><th>产物</th><th>内容</th><th>在 BPG 里的作用</th><th>用成本标签</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">seller_model.pkl</td><td>两个多分类逻辑回归（报价高于 r 时：接受 / 还价 / 拒绝 / 走人；低于 r 时：还价 / 拒绝 / 走人），38 维特征，约 1.9 万行；另有三张还价位置的核密度表 p(还价/B | r)</td><td>既是 belief 的似然，又是规划器的前向模型</td><td><span class="pill fail">用</span></td></tr>
+      <tr><td class="mono">scenario_cost_prior.json</td><td>r 对 log(参考价) 的线性回归，760 个商品，R² 0.12</td><td>开局的成本先验</td><td><span class="pill fail">用</span></td></tr>
+      <tr><td class="mono">language_evidence.json</td><td>P(话语标签 | 利润空间区间)</td><td>读卖方话语的证据</td><td><span class="pill fail">用</span></td></tr>
+      <tr><td class="mono">belief_config.json</td><td>三类证据的温度，按对真实 r 的 log score 网格搜索</td><td>更新强度</td><td><span class="pill fail">用</span></td></tr>
+      <tr><td class="mono">reader</td><td>TF-IDF + 逻辑回归，预测 P(买方报价 ≥ 成本 | 卖方原话)</td><td>额外的似然</td><td><span class="pill fail">用</span></td></tr>
+      <tr><td class="mono">offer_support.json</td><td>各次还价的 5% 分位数</td><td>出价下限</td><td><span class="pill ok">不用</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">已有消融：关掉逐轮更新 −0.046，reader +0.041，理想 belief 比完整版高 0.077。先验和逐轮更新合起来只占约 0.05，所以一开始就推断：拟合的价值大部分在前向模型里。</p>
+
+  <h3>1.1 泄露审计：环境改写没有被学进产物</h3>
+  <p>环境卖方违规时，代码会把它的回复改写成"成本 + 固定让步日程"，买方可以由此反推成本。用户决定保留原环境，改为在拟合和报告两侧控制：</p>
+  <ul>
+    <li>拟合池（802 个训练商品，5,102 局）中被改写的卖方回合只占 1.2%（17,133 中 212 个）。去掉它们重拟合的 L3-clean 与 L3 的动作 log loss 只差 +0.002。</li>
+    <li>已有在线运行里，出现改写的对局各方法得分都低于平均。BPG+reader − OG 在全部对局上是 +0.130，成对剔除改写后是 +0.126。</li>
+    <li>之后所有在线结果都同时报告这两个指标：主指标是全部对局，辅助指标是成对剔除（同一商品、同一次 rollout，只要任一方出现改写就去掉这一对）。两者在所有比较里结论都一致。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>2. 逐项替换离线拟合：阶梯与离线检查</h2>
+  <p>先保留原来"以成本为隐变量"的结构，只换参数来源，按用了多少目标环境信息排成阶梯。所有离线检查都在 802 个训练商品上按商品分 5 折完成；128 个测试商品的成本只用于在线评分。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>级别</th><th>成本先验</th><th>卖方反应模型</th><th>目标卖方数据</th><th>成本标签</th><th>离线结果</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">L0a</td><td>强模型</td><td>6–8 个参数的结构化模型，参数按通用常识手写</td><td>不用</td><td>不用</td><td><span class="pill fail">未过门槛 +1.15</span></td></tr>
+      <tr><td class="mono">L1</td><td>强模型</td><td>在自造的模拟对局上拟合（Qwen3-14B 扮通用卖方）</td><td>不用</td><td>不用</td><td><span class="pill mid">未做，需 GPU</span></td></tr>
+      <tr><td class="mono">L2u</td><td>EM 中学到</td><td>在真实对局上做无标签 EM</td><td>用</td><td>不用</td><td><span class="pill fail">未过门槛 +1.40</span></td></tr>
+      <tr><td class="mono">L2llm</td><td>强模型</td><td>同上</td><td>用</td><td>不用</td><td><span class="pill fail">未过门槛 +0.79</span></td></tr>
+      <tr><td class="mono">L3-P</td><td>强模型</td><td>同 L3</td><td>用</td><td>用</td><td><span class="pill ok">先验可替换</span></td></tr>
+      <tr><td class="mono">L3 / L3-clean</td><td>回归</td><td>有标签拟合</td><td>用</td><td>用</td><td><span class="pill ref">参照</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">门槛（事先冻结）：给定真实成本时，预测卖方下一步动作的 log loss 比 L3-clean 差不超过 0.10 nats/步。表中数字是差值。</p>
+
+  <h3>2.1 成本先验：强模型可以替代回归</h3>
+  <p>930 个商品分 10 批，连同商品名、类别、标价、预算交给 gpt-5.6-sol，它只回答每个商品成本的 10% / 50% / 90% 分位数，不回答任何关于卖方行为的问题。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>先验</th><th class="num">中位数误差</th><th class="num">CRPS</th><th class="num">80% 覆盖率</th><th>用标签</th></tr></thead>
+    <tbody>
+      <tr><td>回归（L3 用）</td><td class="num">0.161</td><td class="num">0.115</td><td class="num">0.78</td><td>用</td></tr>
+      <tr><td><b>gpt-5.6-sol，带商品名</b></td><td class="num">0.172</td><td class="num"><b>0.120</b></td><td class="num">0.80</td><td>不用</td></tr>
+      <tr><td>常数</td><td class="num">0.186</td><td class="num">0.130</td><td class="num">0.77</td><td>用</td></tr>
+      <tr><td>均匀</td><td class="num">0.186</td><td class="num">0.141</td><td class="num">0.97</td><td>不用</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">单位是预算 B。强模型整体偏高：中位数 0.74 B，真实 0.63 B，70% 的商品被高估。本数据集的成本取自 Amazon 历史价格，强模型看到商品名可能记得这些价格，写论文时需要说明。</p>
+
+  <h3>2.2 卖方反应模型：接不接受主要看轮次</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>阶段 · 利润空间 m</th><th class="num">次数</th><th class="num">实际接受率</th><th class="num">L3</th><th class="num">L0a</th><th class="num">L2u</th></tr></thead>
+    <tbody>
+      <tr><td>前期 · m &gt; 0.15</td><td class="num">3,749</td><td class="num"><b>0.04</b></td><td class="num">0.04</td><td class="num">0.62</td><td class="num">0.59</td></tr>
+      <tr><td>中期 · m &lt; 0.05</td><td class="num">607</td><td class="num">0.42</td><td class="num">0.42</td><td class="num">0.12</td><td class="num">0.22</td></tr>
+      <tr><td>中期 · m &gt; 0.15</td><td class="num">2,016</td><td class="num">0.48</td><td class="num">0.48</td><td class="num">0.76</td><td class="num">0.31</td></tr>
+      <tr><td>后期 · m &lt; 0.05</td><td class="num">209</td><td class="num">0.74</td><td class="num">0.78</td><td class="num">0.29</td><td class="num">0.69</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>这个卖方前期利润再大也几乎不接受（4%），后期利润很小也多半接受。常识直觉（L0a）认为"利润越大越容易成交"，恰好错在这里。</li>
+    <li>无标签 EM（L2）总能用"成本更高"来解释前期的拒绝，迭代越多越偏（1 次 +0.56，6 次 +1.40）。成本标签提供的正是区分这两种解释的那一位信息。</li>
+    <li>结论：在"以成本为隐变量"的结构下，卖方反应模型离不开标签。于是转向换一种隐变量。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. 让卖方反应模型不再纯靠离线拟合：四版修改</h2>
+  <p>新思路是不推断成本，而是推断<b>卖方每一轮愿意接受的最低价</b> A<sub>t</sub>，并在对话中学习它随轮次怎么下降。第 t 轮 A<sub>t</sub> = a<sub>T</sub> + (a<sub>1</sub> − a<sub>T</sub>)(1 − 进度)<sup>γ</sup>，四个未知量 a<sub>1</sub>、a<sub>T</sub>、γ、κ（还价比预期价高多少）放在约 3.9 万点的网格上。卖方拒绝说明 x &lt; A<sub>t</sub>，接受说明 x ≥ A<sub>t</sub>，还价 c 说明 A<sub>t</sub> 在 c 下面一点。这样拒绝不再需要标签去解释。规划器、出价下限和生成器都与 L3 相同。</p>
+  <p class="note"><b>11/24 更正：</b>出价下限（<code>offer_support.json</code>）是从训练日志里统计的：第 k 次买方出价的 5% 分位数，依次为 0.31 / 0.40 / 0.43 / 0.50 / 0.65 / 0.66 B，来自同一份 30B 卖方对局。它不用成本标签，但来自目标环境的日志，所以 T 系列和 LLM-led 整体并不是完全没有预先拟合。此前写的“不做任何离线拟合”只对卖方反应模型成立。</p>
+  <p class="note">在构造的模拟卖方上（预期价从 1.10 B 线性降到 0.70 B），看 4 轮还价后，学到的第 1–5 轮预期价与真实值相差都不超过 0.03 B。</p>
+
+  <div class="versions">
+    <article class="ver">
+      <header><b class="name">T · T_floor</b><span class="date">第 1 版 · 11/23</span></header>
+      <dl>
+        <dt>改了什么</dt><dd>卖方反应模型完全在对话中学，不做任何离线拟合。只有 3 个手设常数：接受判断的软化宽度 0.03 B、每轮走人 4%、拒绝时附带还价 75%。T_floor 再用强模型的成本估计作为"最后一轮预期价"的下限。</dd>
+        <dt>离线</dt><dd>预测卖方是否接受，log loss 比 L3 差：T +0.130，T_floor +0.093（L0a 是 +0.164）。T 前期误差大：开局曲线是平的猜测，以为卖方前期也会接受。</dd>
+        <dt>用到</dt><dd>卖方反应模型不用目标卖方数据、不用标签（T_floor 用强模型先验）；出价下限沿用日志统计</dd>
+      </dl>
+    </article>
+    <article class="ver">
+      <header><b class="name">T2</b><span class="date">第 2 版 · 11/23</span></header>
+      <dl>
+        <dt>改了什么</dt><dd>开局考虑轮次：第 1 轮预期价 ~ N(标价/B, 0.2)，让步节奏偏向"先守价、临近截止才让步"（γ = 0.5/1/2/4 权重 0.4/0.3/0.2/0.1）。</dd>
+        <dt>离线</dt><dd>差距缩小到 +0.103，前期预测接受率从 0.19 降到 0.10（实际 0.03）。T2_floor 叠加后后期低估更严重（+0.129），没有上线。</dd>
+        <dt>注意</dt><dd>先验在看回放分数前写定，但设计者已从有标签诊断里知道"前期几乎不接受"，不算完全盲设。</dd>
+      </dl>
+    </article>
+    <article class="ver">
+      <header><b class="name">LLM-led</b><span class="date">第 3 版 · 11/23</span></header>
+      <dl>
+        <dt>改了什么</dt><dd>反过来让我们自己的大模型（本地 Qwen3）做主：读卖方的话、估计卖方底线、提 4 个候选、看框架给的分数后自己选。框架只负责把读到的信息变成证据、修正不合法价格、给候选打分。</dd>
+        <dt>离线</dt><dd>读话检查（400 局）：预测是否接受的 log loss 0.451，只看动作的 T2 是 0.364，反而更差（+0.087 [+0.016, +0.162]）。大模型几乎把卖方的话都读成"强硬"或"最终价"。</dd>
+        <dt>用到</dt><dd>不用成本标签；出价下限同样沿用日志统计</dd>
+      </dl>
+    </article>
+    <article class="ver">
+      <header><b class="name">T2W · T_floorW</b><span class="date">第 4 版 · 11/24</span></header>
+      <dl>
+        <dt>改了什么</dt><dd>在线结果显示 T 系列输在卖方中途走人。日志里第 1–6 轮走人率是 0 / 0.1 / 3.6 / 7.7 / 30 / 45%，而 T 假设固定 4%。新的走人模型让走人概率随轮次、与卖方上次还价的差距、买方是否原地不动变化。卖方"耐心"在对话中学。规划器在每一步都计入走人风险。</dd>
+        <dt>离线</dt><dd>预测是否走人的 log loss 从 0.187 降到 0.121（−0.066 [−0.083, −0.050]），与 L3 持平；各轮走人率预测与实际相差不到 0.4 个百分点。买方原地不动时走人几率约为 2.6 倍。</dd>
+        <dt>用到</dt><dd>系数用 802 个训练商品的公开对话拟合（1.7 万次回复、778 次走人），只看动作，<b>不用成本标签</b>，但用了目标卖方数据</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>4. 在线结果</h2>
+  <p class="note">设置与主表相同：环境卖方 Qwen3-30B-A3B（温度 0.7，内心独白对买方隐藏），first-128 × 4 rollout = 每个方法 512 局，6 轮，seed 20260929。同一次运行里各方法在同一个服务上轮流跑，差值按商品配对，95% 区间按商品重抽样。</p>
+
+  <div class="chart" role="img" aria-label="30B 卖方上各方法的平均得分条形图">
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent)"></i>不用成本标签</span>
+      <span><i class="sw" style="background:var(--muted)"></i>用成本标签（L3）</span>
+      <span><i class="sw" style="background:var(--bar)"></i>OG 基线</span>
+      <span><i class="sw" style="border:2px dashed var(--bad);width:0;height:12px;border-radius:0"></i>同批 OG 0.486</span>
+    </div>
+    <div class="row"><span class="lab">L3 <small>11/24</small></span><div class="track"><div class="fill lab3" style="width:87.6%"></div><div class="ref-line" style="left:69.4%"></div></div><span class="num">0.613</span></div>
+    <div class="row"><span class="lab">T_floorW <small>11/24</small></span><div class="track"><div class="fill free" style="width:73.7%"></div><div class="ref-line" style="left:69.4%"></div></div><span class="num">0.516</span></div>
+    <div class="row"><span class="lab">OG <small>11/24</small></span><div class="track"><div class="fill" style="width:69.4%"></div><div class="ref-line" style="left:69.4%"></div></div><span class="num">0.486</span></div>
+    <div class="row"><span class="lab">T2W <small>11/24</small></span><div class="track"><div class="fill free" style="width:65.3%"></div><div class="ref-line" style="left:69.4%"></div></div><span class="num">0.457</span></div>
+    <div class="row"><span class="lab">T_floor <small>11/23</small></span><div class="track"><div class="fill free" style="width:54.0%"></div><div class="ref-line" style="left:69.4%"></div></div><span class="num">0.378</span></div>
+    <div class="row"><span class="lab">T2 <small>11/24</small></span><div class="track"><div class="fill free" style="width:44.4%"></div><div class="ref-line" style="left:69.4%"></div></div><span class="num">0.311</span></div>
+    <div class="row"><span class="lab">LLM-led <small>11/23</small></span><div class="track"><div class="fill free" style="width:0.4%"></div><div class="ref-line" style="left:69.4%"></div></div><span class="num">0.003</span></div>
+    <p class="note">横轴 0–0.70，按比例绘制。T_floor 和 LLM-led 来自 11/23 那次运行（同批 OG 0.475），不能与 11/24 的方法配对比较。</p>
+  </div>
+
+  <h3>4.1 第一轮：T2、T_floor、LLM-led（30B，11/23）</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>方法</th><th class="num">得分</th><th class="num">成交率</th><th class="num">成交价 / B</th><th class="num">卖方走人率</th><th>相对 OG [95% 区间]</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">L3</td><td class="num"><b>0.621</b></td><td class="num">80.3%</td><td class="num">0.694</td><td class="num">19%</td><td class="num">+0.146 [+0.101, +0.190]</td></tr>
+      <tr><td class="mono">OG</td><td class="num">0.475</td><td class="num">78.9%</td><td class="num">0.791</td><td class="num">21%</td><td class="num">—</td></tr>
+      <tr><td class="mono">T_floor</td><td class="num">0.378</td><td class="num">58.4%</td><td class="num">0.734</td><td class="num">41%</td><td class="num">−0.098 [−0.149, −0.050]</td></tr>
+      <tr><td class="mono">T2</td><td class="num">0.324</td><td class="num">41.6%</td><td class="num">0.610</td><td class="num">57%</td><td class="num">−0.151 [−0.228, −0.080]</td></tr>
+      <tr><td class="mono">LLM-led</td><td class="num">0.003</td><td class="num">82.8%</td><td class="num">0.999</td><td class="num">17%</td><td class="num">−0.472 [−0.526, −0.421]</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>T 系列的价格判断不差，输在让步太慢。</b>T2 一旦成交，价格最低（0.610 B），但 57% 的对局被卖方走人；走人前它的最后出价中位数只有 0.60 B，L3 和 OG 已到约 0.80 B。原因是它假设每轮走人只有 4%，觉得慢慢等是划算的。</li>
+    <li><b>LLM-led 只会成交，不会砍价。</b>首次出价中位数 0.94 B，成交价平均是预算的 99.9%。它有 51% 的回合选了框架打分最高的候选，但候选本身就是大模型提的，都贴着预算。</li>
+  </ul>
+
+  <h3>4.2 补充：换成 Qwen3-14B 卖方</h3>
+  <p>同设置下，买卖双方的大模型都换成 Qwen3-14B：OG 0.585，L3 0.539，T_floor 0.509，T2 0.423，LLM-led 0.016。14B 卖方在开价低时更容易走人，L3 − OG 变成 −0.047 [−0.098, +0.002]，<b>主表的排序在这个卖方上不成立</b>。T_floor − L3 = −0.029 [−0.081, +0.024]，两者打平。L3 是在 30B 对局上拟合的，在这里本身就有失配，所以这一组只作为"换了卖方还稳不稳"的补充。</p>
+
+  <h3>4.3 第二轮：加入走人模型（30B，11/24）</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>方法</th><th class="num">得分</th><th class="num">成交率</th><th class="num">成交价 / B</th><th class="num">卖方走人率</th><th class="num">首次出价 / B</th><th class="num">走人前最后出价 / B</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">L3</td><td class="num"><b>0.613</b></td><td class="num">79.9%</td><td class="num">0.699</td><td class="num">20%</td><td class="num">0.31</td><td class="num">0.82</td></tr>
+      <tr><td class="mono"><b>T_floorW</b></td><td class="num"><b>0.516</b></td><td class="num">80.1%</td><td class="num">0.767</td><td class="num">20%</td><td class="num">0.59</td><td class="num">0.86</td></tr>
+      <tr><td class="mono">OG</td><td class="num">0.486</td><td class="num">80.3%</td><td class="num">0.790</td><td class="num">19%</td><td class="num">0.50</td><td class="num">0.85</td></tr>
+      <tr><td class="mono"><b>T2W</b></td><td class="num">0.457</td><td class="num">60.4%</td><td class="num">0.669</td><td class="num">39%</td><td class="num">0.38</td><td class="num">0.65</td></tr>
+      <tr><td class="mono">T2</td><td class="num">0.311</td><td class="num">40.4%</td><td class="num">0.612</td><td class="num">58%</td><td class="num">0.40</td><td class="num">0.50</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <thead><tr><th>对比</th><th>全部对局（主）</th><th>成对剔除改写（辅）</th><th>读法</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">T2W − T2</td><td class="num"><b>+0.146 [+0.103, +0.191]</b></td><td class="num">—</td><td><span class="pill ok">走人模型有效</span></td></tr>
+      <tr><td class="mono">T_floorW − T2W</td><td class="num">+0.060 [−0.003, +0.121]</td><td class="num">—</td><td><span class="pill mid">成本下限，边缘</span></td></tr>
+      <tr><td class="mono">T_floorW − OG</td><td class="num">+0.031 [−0.020, +0.081]</td><td class="num">+0.040 [−0.010, +0.087]</td><td><span class="pill mid">追平，未超过</span></td></tr>
+      <tr><td class="mono">T2W − OG</td><td class="num">−0.029 [−0.090, +0.030]</td><td class="num">−0.022 [−0.087, +0.043]</td><td><span class="pill mid">无显著差异</span></td></tr>
+      <tr><td class="mono">T_floorW − L3</td><td class="num">−0.097 [−0.143, −0.052]</td><td class="num">−0.085 [−0.136, −0.033]</td><td><span class="pill fail">仍低于 L3</span></td></tr>
+      <tr><td class="mono">L3 − OG</td><td class="num">+0.128 [+0.079, +0.175]</td><td class="num">+0.130 [+0.081, +0.180]</td><td><span class="pill ref">复现主表</span></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>规划器确实更早让步了。</b>走人前的最后出价从 0.50 B 升到 0.65 B，走人率从 58% 降到 39%，成交价仍然很低（0.669 B）。</li>
+    <li><b>走人模型知道"什么时候危险"，不知道"底线在哪"。</b>事后用隐藏成本核对（只用于分析，不进策略）：T2W 走人前的最后出价中位数只有成本的 0.79 倍，OG 和 L3 约 0.90 倍。加上成本下限的 T_floorW 走人率就降到 20%，与 OG、L3 相同。</li>
+    <li><b>T_floorW 和 L3 的差距在开局。</b>两者走人率相同，但 T_floorW 首次出价 0.59 B，L3 是 0.31 B，所以成交价贵了 0.07 B。</li>
+    <li><b>结果可复现。</b>OG、L3、T2 在两次 30B 运行里的得分都只差 0.02 以内。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>5. 按"用了多少目标信息"汇总</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>用到的信息</th><th>最好的版本</th><th class="num">30B 得分</th><th>相对同批 OG</th></tr></thead>
+    <tbody>
+      <tr><td>卖方模型不用目标卖方数据，不用标签（强模型只估成本；出价下限来自日志统计）</td><td class="mono">T_floor</td><td class="num">0.378</td><td class="num">−0.098 [−0.149, −0.050]</td></tr>
+      <tr><td>用目标卖方的公开对话，不用标签</td><td class="mono">T_floorW</td><td class="num">0.516</td><td class="num">+0.031 [−0.020, +0.081]</td></tr>
+      <tr><td>用目标卖方的公开对话和成本标签</td><td class="mono">L3</td><td class="num">0.613</td><td class="num">+0.128 [+0.079, +0.175]</td></tr>
+    </tbody>
+  </table></div>
+  <p>三级分数随用到的信息单调上升，这就是设计时想测的剂量-反应曲线。走人模型那一级只用了卖方的公开动作，属于"无标签拟合"（原阶梯里的 L2 位置），在论文里要按"框架 + 少量无标签拟合"来写，不能算纯框架。</p>
+</section>
+
+<section>
+  <h2>6. 局限</h2>
+  <ul>
+    <li>强模型看到商品名时可能记得 Amazon 历史价，而本数据集的成本正取自那里，T_floor 系列的成本下限可能间接含有标签信息。</li>
+    <li>T2 的轮次先验和走人模型的特征选择，都是在看过有标签诊断（"前期几乎不接受""后期走人多"）之后定的。数值没有按测试集调，但结构选择受了诊断影响。</li>
+    <li>T_floorW 与 T_floor 不在同一次运行里，相差的 0.14 不能配对检验。</li>
+    <li>每个对比都只有一次 512 局的运行。同配置下各方法两次运行的差在 0.02 以内，但没有多次重复。</li>
+    <li>14B 卖方上排序不同，结论只对 30B 卖方成立。</li>
+    <li>主方案 L1（用自己的模拟卖方拟合）还没做，所以"完全不用目标卖方数据"那一级目前只有 T_floor 一个点。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. 下一步</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>选项</th><th>内容</th><th>需要</th></tr></thead>
+    <tbody>
+      <tr><td><b>A. T2_floorW</b></td><td>把 T2 的轮次开局加到 T_floorW 上，针对"开局太高"。先离线检查，再在线</td><td>先 CPU；在线需 GPU 和批准</td></tr>
+      <tr><td>B. L1 模拟拟合</td><td>用 Qwen3-14B 扮通用卖方生成约 5,000 局，作为不用目标卖方数据的走人模型和反应模型来源</td><td>GPU，需批准</td></tr>
+      <tr><td>C. L3-P 在线</td><td>只把 L3 的先验换成强模型先验，验证"成本先验可替代"在在线分数上是否成立</td><td>GPU，需批准</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>
+  <span>代码：<code>framework/bpg/ladder_20261123.py</code>、<code>framework/bpg/structured_seller_20261123.py</code>（阶梯）；<code>framework/bpg/threshold_seller_20261123.py</code>（预期价 belief 与规划器）；<code>framework/bpg/walk_hazard_20261124.py</code>（走人模型）；<code>framework/bpg/llm_led_20261123.py</code>（LLM-led）；买方变体 <code>Simple_Env/buyer/bpg_threshold_20261123.py</code>。</span>
+  <span>结果：离线 <code>runs/simple/ladder_20261123/</code>、<code>runs/simple/ladder_20261124_walk/offline_r0/</code>；在线 <code>runs/simple/threshold_online_20261123/r0/</code>（30B）、<code>r0_14b/</code>（14B）、<code>runs/simple/walk_online_20261124/r0/</code>，各目录下有 <code>analysis.json</code>。</span>
+  <span>详细记录：设计文档 <code>docs/shared/2026-11-23_SimpleEnv去拟合先验实验设计_CN.md</code> §9–§10.8；阶梯说明页 https://claude.ai/artifact/VwJAgDuSCgvtZnK3kqx5nx 。</span>
+</footer>
+
+</main>

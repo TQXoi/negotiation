@@ -1,0 +1,8 @@
+{
+  "source": "User clarification on 2026-12-04",
+  "first128_used_for_training": false,
+  "status": "Valid held-out-from-training benchmark for repeated testing",
+  "do_not_equate_repeated_testing_with_training_leakage": true,
+  "official_paper_exact_split_claimed": false,
+  "immutable_past_manifests_unchanged": true
+}

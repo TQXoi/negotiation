@@ -1,0 +1,50 @@
+<section id="strong-seller">
+<div class="head"><p class="eyebrow">03 · 更强卖方</p><h2>把 SimpleEnv 的卖方移植到 AgenticPay</h2></div>
+<div class="cols46">
+<div class="stack">
+<ul class="ul-sm">
+<li>协议：先写 Thought（买方看不到），再写 Talk 和 Action（[SELL] / [REJECT] / [DEAL] / [QUIT]）</li>
+<li>守成本：低于底价的报价或成交由代码拦下，保持上一次要价，不泄露底价</li>
+<li>会走人：[QUIT] 记为谈判失败</li>
+<li>人设：neutral / begging / insulting / unyielding，与 SimpleEnv 逐字一致</li>
+<li>本次：自对弈（14B 对 14B、30B 对 30B），温度 0，27 个任务</li>
+</ul>
+<p class="note">右图：卖方报价 / 底价的中位数（OG 对局），横轴为卖方第几次回复，虚线为底价。</p>
+</div>
+<div class="stack">
+<div class="chartbox">
+<svg aria-label="卖方报价与底价之比随回复次数变化：旧卖家第 4 次回复降到 1.00，新卖家第 5 次以后仍在 1.17 到 1.57 之间" width="760" height="440" viewBox="0 0 760 440">
+<line x1="80" y1="372.4" x2="750" y2="372.4" stroke="#9AA3B2" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="80" y1="261.9" x2="750" y2="261.9" stroke="#DDE2EA" stroke-width="2"/>
+<line x1="80" y1="151.5" x2="750" y2="151.5" stroke="#DDE2EA" stroke-width="2"/>
+<line x1="80" y1="41" x2="750" y2="41" stroke="#DDE2EA" stroke-width="2"/>
+<polyline points="80,261.9 245,333.2 410,357.5 575,372.4 740,372.4" fill="none" stroke="#7D8696" stroke-width="4"/>
+<polyline points="80,121.1 245,214.4 410,235.4 575,248.7 740,280.2" fill="none" stroke="#2563C9" stroke-width="4"/>
+<polyline points="80,121.1 245,234.9 410,234.9 575,249.2 740,235.4" fill="none" stroke="#18946A" stroke-width="4"/>
+<polyline points="80,62 245,62 410,62 575,62 740,57.1" fill="none" stroke="#D2602A" stroke-width="4"/>
+<g fill="#7D8696" stroke="#F5F6F8" stroke-width="3"><circle cx="80" cy="261.9" r="8"/><circle cx="245" cy="333.2" r="8"/><circle cx="410" cy="357.5" r="8"/><circle cx="575" cy="372.4" r="8"/><circle cx="740" cy="372.4" r="8"/></g>
+<g fill="#2563C9" stroke="#F5F6F8" stroke-width="3"><circle cx="80" cy="121.1" r="8"/><circle cx="245" cy="214.4" r="8"/><circle cx="410" cy="235.4" r="8"/><circle cx="575" cy="248.7" r="8"/><circle cx="740" cy="280.2" r="8"/></g>
+<g fill="#18946A" stroke="#F5F6F8" stroke-width="3"><circle cx="245" cy="234.9" r="8"/><circle cx="410" cy="234.9" r="8"/><circle cx="575" cy="249.2" r="8"/><circle cx="740" cy="235.4" r="8"/></g>
+<g fill="#D2602A" stroke="#F5F6F8" stroke-width="3"><circle cx="80" cy="62" r="8"/><circle cx="245" cy="62" r="8"/><circle cx="410" cy="62" r="8"/><circle cx="575" cy="62" r="8"/><circle cx="740" cy="57.1" r="8"/></g>
+</svg>
+<p class="tick" style="left:0;top:355px">1.0</p>
+<p class="tick" style="left:0;top:245px">1.2</p>
+<p class="tick" style="left:0;top:134px">1.4</p>
+<p class="tick" style="left:0;top:24px">1.6</p>
+<p class="xtick" style="left:40px;top:410px">1</p>
+<p class="xtick" style="left:205px;top:410px">2</p>
+<p class="xtick" style="left:370px;top:410px">3</p>
+<p class="xtick" style="left:535px;top:410px">4</p>
+<p class="xtick" style="left:700px;top:410px">5+</p>
+</div>
+<div class="legend">
+<div class="key"><div class="sw og"></div><p>旧：30B + 约束</p></div>
+<div class="key"><div class="sw bpg"></div><p>新 30B · neutral</p></div>
+<div class="key"><div class="sw walk"></div><p>新 14B · neutral</p></div>
+<div class="key"><div class="sw oracle"></div><p>新 14B · unyielding</p></div>
+</div>
+</div>
+</div>
+<div class="pg"></div>
+<aside>新卖方照搬 SimpleEnv 的协议和人设，底价由代码保证，会走人。右图是让步速度：旧卖方第 4 次回复就让到底价；新卖方到第 5 次以后还在底价的 1.17 到 1.57 倍。14B 的 unyielding 卖方根本不让步。卖方温度用 0，是为了让 oracle 的 rollout 能复现卖方，这和 SimpleEnv 的 0.7 不同。</aside>
+</section>

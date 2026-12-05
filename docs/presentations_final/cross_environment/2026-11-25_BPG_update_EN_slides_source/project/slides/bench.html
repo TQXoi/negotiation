@@ -1,0 +1,24 @@
+<section id="bench">
+<div class="head"><p class="eyebrow">BENCHMARKS</p><h2>AgenticPay becomes auxiliary; we add AgoraBench</h2></div>
+<div class="cols">
+<div class="card"><h3>AgenticPay has moved to v2</h3>
+<ul class="bul">
+<li>v2 (Nov 13, NeurIPS 2026): multimodal items, multi-term contracts, utility-based GlobalScore, temperature 0.7, new models.</li>
+<li>Our price-only v1 tasks are no longer in the official release.</li>
+<li>Its seller never enforces its floor, has no persona and never walks away, so we must patch it.</li>
+<li>Moving to v2 needs a multi-issue BPG, not a new snapshot.</li>
+</ul>
+<p class="txt">Use: auxiliary benchmark, with version and patches stated.</p>
+</div>
+<div class="card accent"><h3>AgoraBench (MERIT, ACL 2026)</h3>
+<ul class="bul">
+<li>Evaluates buyers only; LLM sellers in 9 market settings × 10 products; sellers can quit.</li>
+<li>Ships an OG baseline: 1.423 at a 50% deal rate, vs 1.849 for a GPT-5.1 buyer, so there is real room.</li>
+<li>Score per deal: 1.0139·u + 0.8812·n + 1.1049 (u, n = position of the price between budget or list price and cost); we count below-cost deals as invalid.</li>
+<li>Adapter ready and tested (local 30B seller, OG vs prior-free BPG); not run yet.</li>
+</ul>
+</div>
+</div>
+<div class="pg"></div>
+<aside>AgenticPay was rewritten into a multimodal contract benchmark for its NeurIPS version, and our tasks are gone from it. Its seller is also unsuitable for evaluating buyers. AgoraBench evaluates only the buyer, has sellers that can walk away, and its own OG baseline only closes half the deals. AgoraBench has no licence file, so we import it from its repository and cite the paper rather than copying code.</aside>
+</section>

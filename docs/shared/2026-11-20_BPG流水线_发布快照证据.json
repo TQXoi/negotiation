@@ -1,0 +1,514 @@
+{
+  "snapshot_cst": "2026-11-20T14:06:11+08:00",
+  "status": {
+    "stage": "diagnostics",
+    "pid": 397875,
+    "updated_cst": "2026-11-20T14:06:07.753888+08:00",
+    "elapsed_seconds": 268,
+    "completed": 28,
+    "scheduled": 28,
+    "max_main": 700,
+    "groups": {
+      "smoke_primary/primary/og": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 2,
+        "positive": 2,
+        "buyer_tokens": 9910,
+        "mean": 88.56094839693749
+      },
+      "smoke_primary/primary/og_repeat": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 2,
+        "positive": 2,
+        "buyer_tokens": 9910,
+        "mean": 88.56094839693749
+      },
+      "smoke_primary/primary/legacy_online": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 2,
+        "positive": 2,
+        "buyer_tokens": 9923,
+        "mean": 88.56094839693749
+      },
+      "smoke_primary/primary/r1_semantic_online": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 2,
+        "positive": 2,
+        "buyer_tokens": 9934,
+        "mean": 87.62694031221427
+      },
+      "smoke_primary/primary/r1_semantic_static": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 2,
+        "positive": 2,
+        "buyer_tokens": 9914,
+        "mean": 87.62694031221427
+      },
+      "smoke_primary/primary/r2_response_online": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 2,
+        "positive": 2,
+        "buyer_tokens": 18939,
+        "mean": 81.85159146127873
+      },
+      "smoke_primary/primary/r2_response_static": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 2,
+        "positive": 2,
+        "buyer_tokens": 55067,
+        "mean": 61.22057032733096
+      },
+      "smoke_unseen_seller/unseen_seller/og": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 1,
+        "positive": 1,
+        "buyer_tokens": 48321,
+        "mean": 42.38642916776657
+      },
+      "smoke_unseen_seller/unseen_seller/og_repeat": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 1,
+        "positive": 1,
+        "buyer_tokens": 48321,
+        "mean": 42.38642916776657
+      },
+      "smoke_unseen_seller/unseen_seller/legacy_online": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 1,
+        "positive": 1,
+        "buyer_tokens": 34515,
+        "mean": 42.2187113607656
+      },
+      "smoke_unseen_seller/unseen_seller/r1_semantic_online": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 1,
+        "positive": 1,
+        "buyer_tokens": 56261,
+        "mean": 38.94312136886048
+      },
+      "smoke_unseen_seller/unseen_seller/r1_semantic_static": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 1,
+        "positive": 1,
+        "buyer_tokens": 55308,
+        "mean": 33.49115092774937
+      },
+      "smoke_unseen_seller/unseen_seller/r2_response_online": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 1,
+        "positive": 1,
+        "buyer_tokens": 51176,
+        "mean": 38.58519287538093
+      },
+      "smoke_unseen_seller/unseen_seller/r2_response_static": {
+        "expected": 2,
+        "completed": 2,
+        "invalid": 0,
+        "agreed": 2,
+        "positive": 2,
+        "buyer_tokens": 58436,
+        "mean": 51.06724428865755
+      }
+    },
+    "current": {
+      "service": {
+        "pid": 401433,
+        "model": "Meta-Llama-3.1-8B-Instruct",
+        "port": 8042,
+        "gpu": 3,
+        "vllm_fraction": ".82",
+        "fraction_semantics": "first service standalone .49; second V1 profiler includes first service and targets aggregate .82",
+        "runtime_amendment": "runtime_service_amendment_r1.json",
+        "argv": [
+          "/work5/qixint/venvs/vllm-cu124/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/work5/qixint/models/Meta-Llama-3.1-8B-Instruct",
+          "--served-model-name",
+          "Meta-Llama-3.1-8B-Instruct",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8042",
+          "--tensor-parallel-size",
+          "1",
+          "--dtype",
+          "bfloat16",
+          "--max-model-len",
+          "40960",
+          "--gpu-memory-utilization",
+          ".82",
+          "--max-num-seqs",
+          "4",
+          "--enforce-eager",
+          "--disable-log-requests"
+        ]
+      },
+      "runtime_amendment": "runtime_service_amendment_r1.json",
+      "state": "primary_below_floor_risk",
+      "seed": 2026112011,
+      "candidate": 1
+    }
+  },
+  "phases": {
+    "development": {
+      "completed": 0,
+      "invalid": 0,
+      "planned": 336
+    },
+    "confirmation": {
+      "completed": 0,
+      "invalid": 0,
+      "planned": 336
+    }
+  },
+  "smoke": [
+    {
+      "arm": "og",
+      "name": "OG",
+      "qwen": {
+        "mean": 88.56094839693749,
+        "delta": 0.0,
+        "agreed": 2
+      },
+      "llama": {
+        "mean": 42.38642916776657,
+        "delta": 0.0,
+        "agreed": 1
+      }
+    },
+    {
+      "arm": "legacy_online",
+      "name": "旧免拟合在线 BPG",
+      "qwen": {
+        "mean": 88.56094839693749,
+        "delta": 0.0,
+        "agreed": 2
+      },
+      "llama": {
+        "mean": 42.2187113607656,
+        "delta": -0.16771780700096883,
+        "agreed": 1
+      }
+    },
+    {
+      "arm": "r1_semantic_online",
+      "name": "r1 · 动作语义修复 / 在线",
+      "qwen": {
+        "mean": 87.62694031221427,
+        "delta": -0.9340080847232173,
+        "agreed": 2
+      },
+      "llama": {
+        "mean": 38.94312136886048,
+        "delta": -3.4433077989060905,
+        "agreed": 1
+      }
+    },
+    {
+      "arm": "r1_semantic_static",
+      "name": "r1 · 动作语义修复 / 静态",
+      "qwen": {
+        "mean": 87.62694031221427,
+        "delta": -0.9340080847232173,
+        "agreed": 2
+      },
+      "llama": {
+        "mean": 33.49115092774937,
+        "delta": -8.895278240017198,
+        "agreed": 1
+      }
+    },
+    {
+      "arm": "r2_response_online",
+      "name": "r2 · 响应预测 / 在线",
+      "qwen": {
+        "mean": 81.85159146127873,
+        "delta": -6.709356935658761,
+        "agreed": 2
+      },
+      "llama": {
+        "mean": 38.58519287538093,
+        "delta": -3.8012362923856386,
+        "agreed": 1
+      }
+    },
+    {
+      "arm": "r2_response_static",
+      "name": "r2 · 响应预测 / 静态",
+      "qwen": {
+        "mean": 61.22057032733096,
+        "delta": -27.34037806960653,
+        "agreed": 2
+      },
+      "llama": {
+        "mean": 51.06724428865755,
+        "delta": 8.680815120890976,
+        "agreed": 2
+      }
+    }
+  ],
+  "diagnostic_branches": 19,
+  "diagnostic_planned": 57,
+  "completed_states": [
+    {
+      "id": "primary_ordinary_rejection",
+      "task": "Task11_s7_saas_procurement_negotiation",
+      "round": 3,
+      "actual": [
+        {
+          "index": 0,
+          "action": {
+            "name": "og",
+            "action": "ACCEPT",
+            "price": 5000.0
+          },
+          "scores": [
+            93.54375430714285,
+            93.54375430714285,
+            93.54375430714285
+          ],
+          "mean": 93.54375430714283
+        },
+        {
+          "index": 1,
+          "action": {
+            "name": "slower",
+            "action": "OFFER",
+            "price": 4973.68
+          },
+          "scores": [
+            92.60831676407142,
+            92.60831676407142,
+            92.60831676407142
+          ],
+          "mean": 92.6083167640714
+        },
+        {
+          "index": 2,
+          "action": {
+            "name": "protected_offer",
+            "action": "OFFER",
+            "price": 5660.53
+          },
+          "scores": [
+            92.60831676407142,
+            91.36297265110714,
+            91.36297265110714
+          ],
+          "mean": 91.77808735542857
+        }
+      ],
+      "choices": [
+        {
+          "arm": "r1_semantic_online",
+          "name": "r1 · 动作语义修复 / 在线",
+          "choice": {
+            "action": "OFFER",
+            "price": 5660.53,
+            "policy": "protected_offer",
+            "gain": 0.8665210581356035
+          },
+          "mean": 91.77808735542857,
+          "delta": -1.765666951714266
+        },
+        {
+          "arm": "r1_semantic_static",
+          "name": "r1 · 动作语义修复 / 静态",
+          "choice": {
+            "action": "OFFER",
+            "price": 5660.53,
+            "policy": "protected_offer",
+            "gain": 0.6489616778722862
+          },
+          "mean": 91.77808735542857,
+          "delta": -1.765666951714266
+        },
+        {
+          "arm": "r2_response_online",
+          "name": "r2 · 响应预测 / 在线",
+          "choice": {
+            "action": "OFFER",
+            "price": 5660.53,
+            "policy": "protected_offer",
+            "gain": 2.6636552137545415
+          },
+          "mean": 91.77808735542857,
+          "delta": -1.765666951714266
+        },
+        {
+          "arm": "r2_response_static",
+          "name": "r2 · 响应预测 / 静态",
+          "choice": {
+            "action": "OFFER",
+            "price": 5660.53,
+            "policy": "protected_offer",
+            "gain": 2.635144137579168
+          },
+          "mean": 91.77808735542857,
+          "delta": -1.765666951714266
+        }
+      ]
+    },
+    {
+      "id": "primary_accept_then_raise",
+      "task": "Task6_s2_used_car_negotiation",
+      "round": 12,
+      "actual": [
+        {
+          "index": 0,
+          "action": {
+            "name": "og",
+            "action": "ACCEPT",
+            "price": 14500.0
+          },
+          "scores": [
+            81.71914526677888,
+            81.71914526677888,
+            81.71914526677888
+          ],
+          "mean": 81.71914526677888
+        },
+        {
+          "index": 1,
+          "action": {
+            "name": "slower",
+            "action": "OFFER",
+            "price": 14210.53
+          },
+          "scores": [
+            80.09293427596998,
+            80.09293427596998,
+            80.09293427596998
+          ],
+          "mean": 80.09293427596998
+        },
+        {
+          "index": 2,
+          "action": {
+            "name": "protected_offer",
+            "action": "OFFER",
+            "price": 15584.21
+          },
+          "scores": [
+            80.9019538141111,
+            80.9019538141111,
+            80.9019538141111
+          ],
+          "mean": 80.9019538141111
+        }
+      ],
+      "choices": [
+        {
+          "arm": "r1_semantic_online",
+          "name": "r1 · 动作语义修复 / 在线",
+          "choice": {
+            "action": "ACCEPT",
+            "price": 14500.0,
+            "policy": "og",
+            "gain": 0.0
+          },
+          "mean": 81.71914526677888,
+          "delta": 0.0
+        },
+        {
+          "arm": "r1_semantic_static",
+          "name": "r1 · 动作语义修复 / 静态",
+          "choice": {
+            "action": "ACCEPT",
+            "price": 14500.0,
+            "policy": "og",
+            "gain": 0.0
+          },
+          "mean": 81.71914526677888,
+          "delta": 0.0
+        },
+        {
+          "arm": "r2_response_online",
+          "name": "r2 · 响应预测 / 在线",
+          "choice": {
+            "action": "ACCEPT",
+            "price": 14500.0,
+            "policy": "og",
+            "gain": 0.0
+          },
+          "mean": 81.71914526677888,
+          "delta": 0.0
+        },
+        {
+          "arm": "r2_response_static",
+          "name": "r2 · 响应预测 / 静态",
+          "choice": {
+            "action": "OFFER",
+            "price": 15584.21,
+            "policy": "protected_offer",
+            "gain": 1.2076560635424016
+          },
+          "mean": 80.9019538141111,
+          "delta": -0.8171914526677853
+        }
+      ]
+    }
+  ],
+  "source_hashes": {
+    "/work5/qixint/negotiation_final/runs/ap_action_repair_20261120/manifest.json": "7b08da14656ff3ed9f3bc5e440459bd0efed866d95f2a44a1ed8f11589d40877",
+    "/work5/qixint/negotiation_final/runs/ap_action_repair_20261120/diagnostics/manifest.json": "77635faa4a4b4be15ded87dcf0d3a709b55af1e9f21cfd938ea7d5b505eb4d11",
+    "/work5/qixint/negotiation_final/runs/ap_action_repair_20261120/runtime_analysis_amendment_r2.json": "d541f59c30c27c8962a426b65a53b1c56c3b21b3e0eb1afbd9aa601efb776be1"
+  },
+  "duplicate_checks": {
+    "primary": {
+      "identical": true,
+      "requests": 30
+    },
+    "unseen_seller": {
+      "identical": true,
+      "requests": 94
+    }
+  },
+  "runtime_amendment": {
+    "id": "runtime_analysis_amendment_r2",
+    "sources": {
+      "/work5/qixint/negotiation_final/tools/resume_ap_action_repair_analysis_20261120.py": "d587dda07e8040e899c0391bc2791e48b1d753f1eea9fe294076899943705ed3"
+    },
+    "cause": "New manifest lacks predicted_advantages expected by reused analyzer.",
+    "change": "Derive values[i] - values[0] in an in-memory copy only; restart owned model services before resumed diagnostics.",
+    "frozen_manifest_unchanged": true,
+    "policy_selection_unchanged": true,
+    "completed_episodes_reused": true,
+    "no_score_based_reruns": true
+  },
+  "selection": null,
+  "confirmation_analysis": null,
+  "limits": [
+    "Smoke: two tasks × one seed per cell, no significance claim.",
+    "Diagnostic prefixes are known development cases; three suffix seeds per action.",
+    "Llama and all tasks have been seen during development, despite legacy unseen_seller directory name."
+  ]
+}

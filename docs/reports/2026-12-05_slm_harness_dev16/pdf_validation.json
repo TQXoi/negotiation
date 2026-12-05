@@ -1,0 +1,23 @@
+{
+  "source_sha256": "433dad98aba50918aa83a1f87b4bde801dfcba4ff6e2dbd17b93d5909b612b1f",
+  "pdf_sha256": "df9d630bbd9c573f42e32c62db0af25d58218e6ff2346ed64aa0561c333c6a23",
+  "pages": 25,
+  "bytes": 1246078,
+  "pdf_outline_entries": 47,
+  "report_sections": 15,
+  "embedded_image_instances": 5,
+  "figure_pages": [
+    8,
+    10,
+    16,
+    18,
+    20
+  ],
+  "missing_text_blocks": [],
+  "out_of_page_text": [],
+  "extracted_characters": 31353,
+  "empty_pages": [],
+  "export_date_shanghai": "2026-12-05",
+  "evidence_cutoff": "2026-12-05T00:26:24+08:00",
+  "new_model_calls": 0
+}
