@@ -1,0 +1,46 @@
+{
+  "models": {
+    "harness-buyer-qwen3-30b": {
+      "unique_requests": 1633,
+      "logical_uses": 2480,
+      "old_parse_failures": 1,
+      "new_parse_failures": 0,
+      "fallbacks": 40,
+      "delivered_validation_failures": 0,
+      "unpublished_amount": 17,
+      "missing_locked_price": 21,
+      "unverifiable_word_amount": 2,
+      "private_or_action_markup": 3,
+      "new_parse_failure_rate": 0.0
+    },
+    "harness-buyer-qwen35-9b": {
+      "unique_requests": 1604,
+      "logical_uses": 2530,
+      "old_parse_failures": 545,
+      "new_parse_failures": 1,
+      "fallbacks": 555,
+      "unpublished_amount": 395,
+      "delivered_validation_failures": 0,
+      "missing_locked_price": 222,
+      "private_or_action_markup": 81,
+      "unverifiable_word_amount": 45,
+      "action_mismatch": 21,
+      "overlong_talk": 9,
+      "narrator_parse_failure": 1,
+      "new_parse_failure_rate": 0.0006234413965087282
+    }
+  },
+  "unmapped_requests": 0,
+  "parse_failure_samples": [
+    {
+      "key": "15a72519b6565e3e56ad8c188b6d4d7cfe08a4ebfbf82109d1a4ddd3ec2fe46a",
+      "model": "harness-buyer-qwen35-9b",
+      "length": 127
+    }
+  ],
+  "gpu_calls": 0,
+  "archive_manifest_sha256": "c11c05728d37e13ca03d259abae07a99931faa803bb864b4e66d084501fb89a0",
+  "denominator": "unique physical shared-narrator requests; logical uses reported separately",
+  "limitation": "Guard invariants and adversarial tests, not a semantic proof of all possible natural-language leaks.",
+  "pass": true
+}

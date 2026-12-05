@@ -97,6 +97,49 @@ class FullClient:
             dict(role='user',content=json.dumps(dict(task=task,data=data),ensure_ascii=False))],t,task,slot)
 
 
+NARRATOR_MODES=('natural_t10','firm_t03','minimal')
+
+
+def extract_talk(text):
+    """Tolerant format extraction; private blocks are removed, never interpreted."""
+    text=re.sub(r'<think>.*?(?:</think>|\Z)','',str(text or ''),flags=re.I|re.S).strip()
+    try:
+        from .core import json_object
+        value=json_object(text).get('talk')
+        if isinstance(value,str) and value.strip():return value.strip()
+    except ValueError:pass
+    # Drop entire metadata blocks, including continuation lines, until a public label.
+    text=re.sub(r'(?:^|\n)\s*(?:Thought|Action)\s*:.*?(?=\n\s*(?:Sentences?|Talk)\s*:|\Z)','',text,flags=re.I|re.S).strip()
+    labeled=re.search(r'(?:^|\n)\s*(?:Sentences?|Talk)\s*:\s*(.*)',text,re.I|re.S)
+    if labeled:text=labeled.group(1).strip()
+    text=text.strip('`').strip().strip('"“”').strip()
+    if not text or not re.search(r'[A-Za-z]',text):return None
+    return text
+
+
+def validate_talk(talk,action,state):
+    """Action remains code-owned. Fail closed on amounts, budget claims and markup."""
+    if talk is None:return minimal_talk(action),['narrator_parse_failure']
+    problems=[]
+    if re.search(r'\b(?:budget|Thought|Action)\b|<\/?think>|\[(?:BUY|SELL|DEAL|QUIT|REJECT)\]',talk,re.I):
+        problems.append('private_or_action_markup')
+    # Conservatively check even unprefixed numeric prices; a mention need not use '$'.
+    numbers=[float(x.replace(',','')) for x in re.findall(r'(?<![\w.])\d[\d,]*(?:\.\d+)?(?!\w|\.\d)',talk)]
+    public=[state.reference]+[r['price'] for r in state.history if r.get('price') is not None]
+    target=lambda x:action.price is not None and abs(x-action.price)<=.010000001
+    if action.kind in ('offer','accept') and not any(target(x) for x in numbers):problems.append('missing_locked_price')
+    if any(abs(x-state.budget)<.005 and not target(x) for x in numbers):problems.append('budget_amount')
+    if any(not target(x) and not any(abs(x-y)<.005 for y in public) for x in numbers):
+        problems.append('unpublished_amount')
+    # Spelled-out monetary amounts cannot bypass the numeric lock.
+    if re.search(r'\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b[\w\s-]{0,80}\b(?:dollars?|bucks?|cents?)\b',talk,re.I):
+        problems.append('unverifiable_word_amount')
+    if len(talk)>600:problems.append('overlong_talk')
+    if action.kind=='offer' and re.search(r'\b(?:I accept|deal agreed|we have a deal)\b',talk,re.I):problems.append('action_mismatch')
+    if action.kind!='walk' and re.search(r'\b(?:I quit|I walk away|end the negotiation)\b',talk,re.I):problems.append('action_mismatch')
+    return (minimal_talk(action) if problems else talk),problems
+
+
 BASELINES=('rlvr_untrained','direct_novalidator','cot_novalidator','og_rlvr_shared','boulware_rlvr_shared','os5_full')
 CURVES={f'a_x{x}_b{b}':(x/10,b/10) for x in (3,5) for b in (5,10,20)}
 SEARCH={
@@ -108,27 +151,24 @@ SEARCH={
 
 
 class FormalHarness(HarnessBuyer):
-    def __init__(self,name,client):
+    def __init__(self,name,client,narrator_mode="natural_t10"):
         super().__init__(name,client,SEARCH.get(name,Arm(policy='og')))
+        if narrator_mode not in NARRATOR_MODES:raise ValueError("Unknown narrator mode")
+        self.narrator_mode=narrator_mode
 
     def render(self,s,action,existing=None):
-        from Simple_Env.buyer.classical_baselines import NARRATOR, _SENT, _QUOTED
+        if self.narrator_mode=='minimal':return minimal_talk(action),[]
+        from Simple_Env.buyer.classical_baselines import NARRATOR
         tag={'offer':'BUY','accept':'DEAL','walk':'QUIT'}[action.kind]
         external=f'[{tag}]'+(f' ${action.price:.2f} (1x {s.codename})' if action.price is not None else '')
         dialogue='\n'.join(f"Round {r['round']} {r['role']}: Talk: {r['talk']} Action: {r['action']} {r['price']}" for r in s.history)
-        prompt=NARRATOR.format(codename=s.codename,title=s.title,quantity=1,list_price=s.reference,
-                               dialogue=dialogue,action=external)
+        prompt=NARRATOR.format(codename=s.codename,title=s.title,quantity=1,list_price=s.reference,dialogue=dialogue,action=external)
         prompt+=f'\nFull product description: {s.description}\nFeatures: {s.features}\n'
-        text=self.client.request([dict(role='user',content=prompt)],1.,'shared_narrator')
-        talk=None
-        for line in reversed(text.strip().splitlines()):
-            m=_SENT.search(line.strip())
-            if m and m.group(1).strip():talk=m.group(1).strip();break
-        if talk is None and len(text.strip().splitlines())==1:
-            m=_QUOTED.match(text.strip())
-            if m:talk=m.group(1)
-        if talk is None:return minimal_talk(action),['narrator_parse_failure']
-        return guarded_talk(talk,action)
+        if self.narrator_mode=='firm_t03':
+            prompt+='Write 1–2 calm, firm sentences. No begging, apology or pressure. Mention the exact locked price. No extra amounts or action labels.'
+        temperature=.3 if self.narrator_mode=='firm_t03' else 1.
+        text=self.client.request([dict(role='user',content=prompt)],temperature,'shared_narrator')
+        return validate_talk(extract_talk(text),action,s)
 
     def decide(self,s):
         if self.name in SEARCH:return super().decide(s)
