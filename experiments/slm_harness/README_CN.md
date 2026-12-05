@@ -4,13 +4,17 @@
 
 完整需求原文：[P0_DEV78_TASK.md](../../docs/slm_harness/P0_DEV78_TASK.md)。实现细节、边界选择和审核入口：[REVIEW_CN.md](../../docs/slm_harness/REVIEW_CN.md)。Dev16 精确源码保存在 Git 标签 `archive/dev16-rlvr-20261204`；旧配置和旧方法通过 Git 恢复，不复制出日期版 Python 文件。
 
+当前卖方为 **neutral / begging / insulting**，不包含 unyielding；各方案、两种买方模型均在同样三种性格下配对评估。Narrator 与 Planner 各 288 局。旧性格结果保留为历史记录。
+
+探针默认从 `OUT/narrator` 读取当前提交、已完整完成的真实轨迹，仅选择审核确定的话术模式，每种性格按早/中/晚 6/5/5 取 16 状态。当前无轨迹时，离线命令仅显示待准备状态与 864 次调用计划；不复用或重标旧 unyielding 轨迹。每种性格的 Brier 与即时 regret 改善区间均需通过检查，不预设其 counter/reject 大小顺序。样本不足或检查不通过时暂停扩测。
+
 ## 阅读顺序
 
 1. `core.py`：PublicState / Action → offer_bounds / structured_candidates → ResponseBelief.observe / score。
 2. `agent.py`：十臂 ARMS 与三个 P0 对照 → controller → bank / table / choose → decide。
 3. `formal.py`：完整公开输入 FullState → Narrator 提取与动作锁 → FormalHarness / Direct adapter → AuditedSeller / execute。
 4. `campaign.py`：Git / 审核与 P0 门禁 → plan → 单阶段 run 与断点续跑。
-5. `probes.py`：冻结公开状态选取、从 Git 读取旧模型、576 次独立卖方响应、配对诊断。
+5. `probes.py`：冻结公开状态选取、从 Git 读取旧模型、三种性格共 48 状态、864 次独立卖方响应、配对诊断。
 6. `report.py`：Dev62 主表、Dev78 汇总、成本带/类别、商品聚类区间、Markdown/PDF。
 
 `data.py` 管理既定数据切分和 manifest；`transport.py` 管理请求缓存、预算与服务所有权；`serve.py` 仅启动专属空闲 GPU 服务；`monitor.py` 保留实时指标与每小时报告功能。`casino.py` 是独立的多议题历史适配器，不参与本轮十臂矩阵。
@@ -29,7 +33,7 @@ python -m experiments.slm_harness --stage dev16 --rollouts 2
 python -m experiments.slm_harness --stage dev62 --rollouts 2
 ```
 
-最后两条仅打印计划：1,280 + 4,960 = 6,240 局。没有 `--execute` 就不启动实验。`--rollouts 1` 执行首轮；首轮全部完成、人工看过中期结果后，`--rollouts 2` 只补跑第二轮。manifest 始终包含两轮完整任务，不因续跑改变。
+最后两条仅打印计划：1,920 + 7,440 = 9,360 局。没有 `--execute` 就不启动实验。`--rollouts 1` 执行首轮；首轮全部完成、人工看过中期结果后，`--rollouts 2` 只补跑第二轮。manifest 始终包含两轮完整任务，不因续跑改变。
 
 ## 审核之后的运行方式（本次不执行）
 

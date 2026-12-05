@@ -81,7 +81,8 @@ def test_residual_threshold_and_first_round():
 def test_dev_splits_and_rollout_ids():
     config=json.loads(CONFIG.read_text());m,_=plan(config)
     assert len(ARMS)==10
-    assert len([j for j in m['jobs'] if j['stage'] in ('dev16','dev62')])==6240
+    assert {j['persona'] for j in m['jobs']}=={'neutral','begging','insulting'}
+    assert len([j for j in m['jobs'] if j['stage'] in ('dev16','dev62')])==9360
     sets={k:set(v['selected_ids']) for k,v in m['splits'].items()}
     assert len(sets['dev62'])==62 and len(sets['dev16'])==16 and not sets['dev62']&sets['dev16']
     old=json.loads(Path('runs/slm_harness/rlvr_20261204/manifest.json').read_text())
@@ -156,6 +157,50 @@ def test_probe_no_actual_labels_in_predictions():
         for v in values:assert sum(v[k] for k in ('accept','counter','reject','walk'))==pytest.approx(1)
 
 
+def test_current_probes_use_matching_new_trajectories(tmp_path):
+    from experiments.slm_harness.probes import prepare
+    from experiments.slm_harness.campaign import git_revision
+    from experiments.slm_harness.data import atomic_json
+    personas=['neutral','begging','insulting']
+    with pytest.raises(ValueError,match='new narrator trajectories'):
+        prepare('runs/slm_harness/rlvr_20261204',personas,'minimal')
+    old=prepare('runs/slm_harness/rlvr_20261204')
+    jobs=[]
+    # Synthetic fixtures only: construct enough public states per persona without any model calls.
+    for persona in personas:
+        for row in [r for r in old['states'] if r['persona']=='neutral']:
+            j=dict(job_id=str(len(jobs)),stage='narrator',persona=persona,narrator_mode='minimal')
+            jobs.append(j)
+            history=row['history']+[dict(role='buyer',round=row['round'],message='Talk: Offer.',
+                action=dict(action='offer',price=row['candidates'][0]['price'],valid=True))]
+            atomic_json(tmp_path/'episodes'/f"{j['job_id']}.json",dict(job=j,execution='complete',
+                episode=dict(scenario=row['scenario'],transcript=history)))
+    m=dict(git_commit=git_revision(),stages=['narrator'],config=dict(personas=personas),jobs=jobs)
+    atomic_json(tmp_path/'manifest.json',m)
+    current=prepare(tmp_path,personas,'minimal')
+    assert len(current['states'])==48 and current['seller_calls']==864
+    assert {r['persona'] for r in current['states']}==set(personas)
+    assert not current['historical_diagnosis']
+    with pytest.raises(ValueError,match='persona mismatch'):prepare(tmp_path,['neutral'],'minimal')
+    (tmp_path/'episodes/0.json').unlink()
+    with pytest.raises(ValueError,match='Incomplete narrator'):prepare(tmp_path,personas,'minimal')
+
+
+def test_probe_gate_covers_every_current_persona():
+    from experiments.slm_harness.probes import diagnostic_gate
+    personas=['neutral','begging','insulting']
+    states=[dict(state_id=p,persona=p,public_state=dict(item_id='i')) for p in personas]
+    records=[dict(state_id=p) for p in personas for _ in range(18)]
+    def metrics(plan,records):
+        p=plan['states'][0]['persona']
+        return {p+'/old':dict(brier=.8,immediate_choice_regret=.2),
+                p+'/repaired':dict(brier=.2,immediate_choice_regret=0)}
+    with patch('experiments.slm_harness.probes.analyze',side_effect=metrics):
+        gate=diagnostic_gate(dict(states=states,personas=personas,seller_calls=54),records)
+        assert gate['gate_pass'] and set(gate['persona_gate_pass'])==set(personas)
+        assert not diagnostic_gate(dict(states=states,personas=personas,seller_calls=54),records[:-1])['gate_pass']
+
+
 def test_frozen_history_retains_actions_hides_thought():
     from experiments.slm_harness.probes import clean_history
     rows=[dict(role='seller',round=1,action=dict(action='offer',price=88,valid=True),message='Thought: cost 71\nTalk: Here is my price.\nAction: [SELL] $88 (1x i)')]
@@ -174,7 +219,7 @@ def test_report_item_clustering_and_low_price_denominators(tmp_path):
     from experiments.slm_harness.data import atomic_json
     jobs=[]
     for item in ('i','j'):
-        for persona in ('neutral','unyielding'):
+        for persona in ('neutral','begging','insulting'):
             for rollout in (0,1):
                 for arm in ARMS:
                     j=dict(stage='dev62',item=item,model='buyer',persona=persona,rollout=rollout,arm=arm,job_id=str(len(jobs)))
@@ -189,7 +234,9 @@ def test_report_item_clustering_and_low_price_denominators(tmp_path):
     table=next(r for r in result['tables'] if r['model']=='buyer' and r['arm']=='a_base' and r['persona']=='all')
     assert table['reward']==pytest.approx(.3) and table['seller_loss_deal_rate']==0
     assert {r['label'] for r in result['diagnostics'] if r['dimension']=='category'}=={'one','two'}
-    assert (tmp_path/'report/REPORT_CN.md').exists()
+    assert {r['persona'] for r in result['tables']}=={'neutral','begging','insulting','all'}
+    text=(tmp_path/'report/REPORT_CN.md').read_text()
+    assert ' / begging' in text and ' / insulting' in text and ' / unyielding' not in text
 
 
 def test_direct_is_pure_prompt_and_never_reads_cost():

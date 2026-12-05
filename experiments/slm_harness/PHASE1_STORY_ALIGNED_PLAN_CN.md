@@ -1,5 +1,7 @@
 # 零先验通用参数化 SLM Harness：第一阶段实验计划
 
+> 历史方案：当前执行计划以 [README_CN.md](README_CN.md) 与 configs/dev78.json 为准。2026-12-05 用户要求将主矩阵卖方改为 neutral / begging / insulting，旧文中的 neutral / unyielding 不再是待运行配置。
+
 日期：2026-12-04（北京时间）。状态：**待实施与执行的研究计划，不是已完成实验报告**。本计划优先于旧 `PHASE1_PLAN_CN.md` 的实验排期；现有 JSON 配置仅为实现起点，不能直接视为下表完整实现。
 
 ## 0. 本轮用户指定采用 RLVR 对齐协议

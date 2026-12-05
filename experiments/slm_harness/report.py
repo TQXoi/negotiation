@@ -40,8 +40,8 @@ def load(out):
             records.append(row)
     if not records:raise ValueError('No completed experimental records; do not fabricate a result report')
     main=[m for stage,m in manifests.items() if stage in ('dev16','dev62')]
-    if len({(m['git_commit'],m['config'].get('narrator_mode'),m['config'].get('counter_option')) for m in main})>1:
-        raise ValueError('Cannot pool different commits/narrators/planner options')
+    if len({(m['git_commit'],m['config'].get('narrator_mode'),m['config'].get('counter_option'),tuple(m['config'].get('personas',sorted({j['persona'] for j in m['jobs']})))) for m in main})>1:
+        raise ValueError('Cannot pool different commits/narrators/planner options/personas')
     return manifests,records
 
 
@@ -54,7 +54,7 @@ def summarize(out):
         expected=[j for st in stages for j in manifests.get(st,{}).get('jobs',[])]
         complete=set(stages)<=set(manifests) and {r['job']['job_id'] for r in rows if r['execution']=='complete'}=={j['job_id'] for j in expected}
         for model in ('buyer','buyer30'):
-            for persona in ('neutral','unyielding','all'):
+            for persona in [*dict.fromkeys(j['persona'] for j in expected),'all']:
                 for arm in ARMS:
                     group=[r for r in rows if r['job']['model']==model and r['job']['arm']==arm and (persona=='all' or r['job']['persona']==persona)]
                     tables.append(dict(split=split,model=model,persona=persona,arm=arm,matrix_complete=complete,**aggregate(group)))
@@ -119,7 +119,7 @@ def write(out,destination,pdf=False):
         lines.append('')
     for split in ('Dev16','Dev62','Dev78'):
         for model in ('buyer','buyer30'):
-            for persona in ('neutral','unyielding','all'):
+            for persona in dict.fromkeys(r['persona'] for r in result['tables']):
                 rows=[r for r in result['tables'] if (r['split'],r['model'],r['persona'])==(split,model,persona)]
                 if not rows:continue
                 lines+=['## '+f'{split} / {model} / {persona}','']

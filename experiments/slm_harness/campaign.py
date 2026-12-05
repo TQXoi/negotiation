@@ -92,12 +92,13 @@ def plan(config,stage=None):
                 fairness='Paired items and rollouts; shared locked narrator except Direct; logical compute reported separately.'),rows
 
 
-def validate_p0_evidence(evidence,revision,mode):
+def validate_p0_evidence(evidence,revision,mode,personas=None):
     """No inference from elapsed time or a boolean claim of success."""
     if not isinstance(evidence,dict):raise ValueError('p0_evidence must give narrator/planner/probes paths')
     for stage in ('narrator','planner'):
         folder=Path(evidence[stage]);m=json.loads((folder/'manifest.json').read_text())
         if m.get('git_commit')!=revision or m.get('stages')!=[stage]:raise ValueError('P0 evidence commit/stage mismatch')
+        if personas is not None and m['config'].get('personas')!=personas:raise ValueError('P0 persona mismatch')
         if stage=='planner' and m['config']['narrator_mode']!=mode:raise ValueError('Planner tested another narrator')
         for job in m['jobs']:
             path=folder/'episodes'/f"{job['job_id']}.json"
@@ -105,6 +106,8 @@ def validate_p0_evidence(evidence,revision,mode):
             record=json.loads(path.read_text())
             if record['execution']!='complete' or record.get('campaign_stop_trigger'):raise ValueError('Failed P0 '+stage)
     probe=json.loads(Path(evidence['probes']).read_text())
+    if personas is not None and (probe.get('personas')!=personas or probe.get('narrator_mode')!=mode):
+        raise ValueError('Probe persona/narrator mismatch')
     if probe.get('git_commit')!=revision or not probe.get('complete') or not probe.get('gate_pass'):
         raise ValueError('Counterfactual probe improvement gate has not passed')
 
@@ -120,7 +123,7 @@ def apply_review(config,path,stage):
     if stage in ('dev16','dev62'):
         if type(decision.get('counter_option')) is not bool:raise ValueError('Review must lock counter_option after P0')
         if not decision.get('p0_evidence'):raise ValueError('Review must cite P0 evidence, not assume it passed')
-        validate_p0_evidence(decision['p0_evidence'],decision['git_commit'],config['narrator_mode'])
+        validate_p0_evidence(decision['p0_evidence'],decision['git_commit'],config['narrator_mode'],config['personas'])
         config=dict(config,counter_option=decision['counter_option'])
     return config
 

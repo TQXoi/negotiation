@@ -1,5 +1,7 @@
 # 第一阶段：先决定 Harness 的结构，再做确认实验
 
+> 历史方案：当前执行计划以 [README_CN.md](README_CN.md) 与 configs/dev78.json 为准。2026-12-05 用户要求将主矩阵卖方改为 neutral / begging / insulting，旧文中的 neutral / unyielding 不再是待运行配置。
+
 > 2026-12-04 更新：用户确认零先验 Harness 的 A/B 双路线为研究主线。最新研究矩阵与执行顺序见 [PHASE1_STORY_ALIGNED_PLAN_CN.md](PHASE1_STORY_ALIGNED_PLAN_CN.md)。本文保留为已有 JSON 配置的说明，不代表新版计划已全部实现。
 本计划与 `configs/phase1.json`、`agent.py::ARMS` 对应。30B 对照配置保留；按最新要求新增本项目专属 Qwen3.5-9B 买方配置 `configs/phase1_qwen35_9b.json`，两者均使用独立 30B 卖方。模型准备与启动入口见 [MODEL_SETUP_CN.md](MODEL_SETUP_CN.md)。本地批跑不消耗订阅额度；GPT-6.1-Sol 仍走原有 24 次总预算的小测入口。新跑场不改旧实验入口。
 

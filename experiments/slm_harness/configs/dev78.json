@@ -52,7 +52,8 @@
   },
   "personas": [
     "neutral",
-    "unyielding"
+    "begging",
+    "insulting"
   ],
   "protocol": "slm_dev78_v1",
   "protocol_settings": {
