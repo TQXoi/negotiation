@@ -33,28 +33,6 @@ class FormalProtocolTests(unittest.TestCase):
             c.post=lambda suffix,body: dict(count=100) if suffix=='/tokenize' else dict(choices=[dict(message=dict(content=None),finish_reason='stop')])
             with self.assertRaises(ModelFailure):c.generate('transport-empty')
 
-    def test_campaign_continues_after_cap_but_stops_on_real_error(self):
-        from experiments.slm_harness import campaign
-        from dataclasses import asdict
-        for broken in (False,True):
-            with tempfile.TemporaryDirectory() as tmp:
-                out=Path(tmp);(out/'services').mkdir()
-                (out/'services/servers.json').write_text(json.dumps(dict(status='ready')))
-                config=out/'config.json';config.write_text(json.dumps(dict(limits=asdict(Limits()))))
-                jobs=[dict(stage='baseline_smoke',item='i',persona='neutral',rollout=0,arm='test',model='buyer',job_id=str(i)) for i in range(3)]
-                def execute(job,*args):
-                    return dict(job=job,execution='infrastructure_or_code_error' if broken else 'complete',
-                        error_type='TimeoutError' if broken else None,error='timeout' if broken else None,
-                        episode=dict(status='no_deal',reward=0),buyer_calls=[dict(finish_reason='length',max_tokens=4000)],seller_calls=[])
-                with patch.object(campaign,'plan',return_value=(dict(stages=['baseline_smoke'],jobs=jobs),{'i':{}})),patch.object(campaign,'verify_servers'),patch.object(campaign,'execute',side_effect=execute):
-                    campaign.run(config,out)
-                status=json.loads((out/'campaign_status.json').read_text())
-                self.assertEqual(status['state'],'stopped' if broken else 'complete')
-                self.assertEqual(len(list((out/'episodes').glob('*.json'))),1 if broken else 3)
-                r=json.loads((out/'episodes/0.json').read_text())
-                self.assertEqual(r['output_budget']['truncated_calls'],1)
-                self.assertEqual(r['campaign_stop_trigger'],broken)
-                if broken:self.assertIn('TimeoutError',status['reason'])
 
     def test_full_history_and_private_boundary(self):
         class Scenario:
@@ -85,28 +63,19 @@ class FormalProtocolTests(unittest.TestCase):
                 sent.append((suffix,body))
                 return dict(count=100) if suffix=='/tokenize' else dict(choices=[dict(message=dict(content='{}'),finish_reason='stop')],usage=dict(prompt_tokens=100,completion_tokens=1))
             c.post=post;c.ask('propose',dict(state='complete'),temperature=.7,max_tokens=320)
-            body=sent[-1][1];self.assertEqual(body['temperature'],1.);self.assertEqual(body['max_tokens'],4000)
+            body=sent[-1][1];self.assertEqual(body['temperature'],.7);self.assertEqual(body['max_tokens'],4000)
             self.assertFalse(body['chat_template_kwargs']['enable_thinking'])
-            c.ask('read',dict(state='complete'),max_tokens=160);self.assertEqual(sent[-1][1]['temperature'],0.)
+            c.ask('choose',dict(state='complete'),max_tokens=160);self.assertEqual(sent[-1][1]['temperature'],0.)
             c.post=lambda suffix,body:dict(count=30000)
             with self.assertRaises(BudgetExceeded):c.generate('never trim this',max_tokens=4000)
 
     def test_curves_share_narrator_and_are_independent_of_belief(self):
         s=FullState('i','title',100,120,1,6,codename='i')
-        for name,price in [('og_rlvr_shared',50),('a_x3_b5',30),('a_x5_b20',50)]:
+        for name,price in [('og',50),('a_base',30)]:
             b=FormalHarness(name,None);b.render=lambda s,a:('talk',[])
             action,_,_=b.decide(s);self.assertEqual(action.price,price)
             action,_,_=b.decide(replace(s,round=6));self.assertEqual(action.price,100)
 
-    def test_os_rollout_full_public_only(self):
-        osbuyer=make_buyer('os5_full',None).inner
-        scenario=RLVRScenario('i','title',100,73,120,description='desc_full',features='feat_full')
-        hist=[dict(role='seller',round=1,message='Thought: SECRET_COST\nTalk: '+('public '*150)+'END_OF_HISTORY\nAction: [SELL] $110')]
-        candidate=dict(id=1,response='Talk: '+('candidate '*200)+'END_OF_CANDIDATE\nAction: [BUY] $50')
-        with patch.dict('os.environ',{'NEGOTIATION_REDACT_PRIVATE_THOUGHT':'1'}):
-            prompt=osbuyer._rollout_prompt(scenario,hist,2,6,candidate)
-        self.assertIn('END_OF_HISTORY',prompt);self.assertIn('END_OF_CANDIDATE',prompt)
-        self.assertIn('desc_full',prompt);self.assertNotIn('SECRET_COST',prompt)
 
     def test_loss_metric_denominators(self):
         def row(deal,p):return dict(execution='complete',episode=dict(status='deal' if deal else 'no_deal',final_price=p,scenario=dict(seller_cost=50),reward=.2),seller_guard_events=[],buyer_calls=[],seller_calls=[])

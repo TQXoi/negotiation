@@ -9,9 +9,11 @@ import json
 import os
 from pathlib import Path
 import signal
+import subprocess
 import time
 from .data import ROOT,atomic_json,immutable_json,source_hashes,split_plan
-from .formal import BASELINES,CURVES,SEARCH,execute
+from .formal import NARRATOR_MODES,execute
+from .agent import ARMS,P0_ARMS
 from .runner import run_lock,verify_servers
 from .transport import Ledger,Limits,digest
 
@@ -58,38 +60,90 @@ def release_owned_services(out):
     except FileNotFoundError:pass
 
 
-def plan(config):
-    stages=[(name,spec['items'],spec['arms']) for name,spec in config['stages'].items()]
-    if [s[0] for s in stages][:2]!=['baseline_smoke','baseline_dev16']:raise ValueError('Baseline stages must run first')
-    if any(spec.get('rollouts')!=1 for spec in config['stages'].values()):raise ValueError('This first development batch uses one rollout')
-    all_jobs=[];rows={};splits={}
-    for stage,_,arms in stages:
-        chosen,split=split_plan(config,stage);splits[stage]=split
+def git_revision(require_clean=False):
+    revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    if require_clean:
+        dirty=subprocess.check_output(['git','status','--porcelain','--untracked-files=normal'],cwd=ROOT,text=True)
+        if dirty.strip():raise ValueError('Freeze a clean Git working tree before live execution')
+    return revision
+
+
+def plan(config,stage=None):
+    if config.get('protocol')!='slm_dev78_v1':raise ValueError('Use the reviewed Dev78 protocol; old campaigns are archived')
+    names=[stage] if stage else list(config['stages']);all_jobs=[];rows={};splits={}
+    revision=git_revision()
+    for name in names:
+        spec=config['stages'][name]
+        chosen,split=split_plan(config,name);splits[name]=split
         for row in chosen:
             rows[str(row['item_id'])]=row
-            for persona in ('neutral','unyielding'):
-                for name in arms:
+            for persona in config['personas']:
+                for arm in spec['arms']:
+                    if arm not in set(ARMS)|set(P0_ARMS):raise ValueError('Unknown arm '+arm)
                     for model in ('buyer','buyer30'):
-                        j=dict(stage=stage,item=str(row['item_id']),persona=persona,rollout=0,arm=name,model=model)
-                        j['job_id']=digest(j)[:20];all_jobs.append(j)
-    sources=source_hashes()
-    for folder in ('Simple_Env/buyer','Simple_Env/environment'):
-        for p in sorted((ROOT/folder).glob('*.py')):sources[str(p.relative_to(ROOT))]=__import__('hashlib').sha256(p.read_bytes()).hexdigest()
-    return dict(schema=1,protocol='rlvr_full_v1',config=config,stages=[s[0] for s in stages],splits=splits,jobs=all_jobs,
-                source_hashes=sources,baseline_notes=dict(og='uniform parameters and shared full-context narrator; not historical OG v2',
-                os='full context adaptation, inherited validator, simulated trajectory temperature 0.2',
-                prompt='RLVR/Direct/CoT without action validator'),
-                fairness='Same scenarios, seller, public information, narrator for A/B, generation ceilings; report all compute.'),rows
+                        for rollout in range(spec['rollouts']):
+                            for mode in (NARRATOR_MODES if name=='narrator' else [config.get('narrator_mode')]):
+                                j=dict(stage=name,item=str(row['item_id']),persona=persona,rollout=rollout,arm=arm,model=model,narrator_mode=mode)
+                                j['job_id']=digest(j)[:20];all_jobs.append(j)
+    all_jobs.sort(key=lambda j:(j['rollout'],j['stage'],j['item'],j['persona'],j['arm'],str(j['narrator_mode']),j['model']))
+    namespace=digest(dict(git_commit=revision,protocol=config['protocol'],narrator=config.get('narrator_mode'),counter_option=config.get('counter_option')))
+    return dict(schema=2,protocol=config['protocol'],git_commit=revision,cache_namespace=namespace,
+                config=config,stages=names,splits=splits,jobs=all_jobs,source_hashes=source_hashes(),
+                fairness='Paired items and rollouts; shared locked narrator except Direct; logical compute reported separately.'),rows
 
 
-def run(config_path,out):
-    out=Path(out).resolve();config=json.loads(Path(config_path).read_text())
+def validate_p0_evidence(evidence,revision,mode):
+    """No inference from elapsed time or a boolean claim of success."""
+    if not isinstance(evidence,dict):raise ValueError('p0_evidence must give narrator/planner/probes paths')
+    for stage in ('narrator','planner'):
+        folder=Path(evidence[stage]);m=json.loads((folder/'manifest.json').read_text())
+        if m.get('git_commit')!=revision or m.get('stages')!=[stage]:raise ValueError('P0 evidence commit/stage mismatch')
+        if stage=='planner' and m['config']['narrator_mode']!=mode:raise ValueError('Planner tested another narrator')
+        for job in m['jobs']:
+            path=folder/'episodes'/f"{job['job_id']}.json"
+            if not path.exists():raise ValueError('Incomplete P0 '+stage)
+            record=json.loads(path.read_text())
+            if record['execution']!='complete' or record.get('campaign_stop_trigger'):raise ValueError('Failed P0 '+stage)
+    probe=json.loads(Path(evidence['probes']).read_text())
+    if probe.get('git_commit')!=revision or not probe.get('complete') or not probe.get('gate_pass'):
+        raise ValueError('Counterfactual probe improvement gate has not passed')
+
+
+def apply_review(config,path,stage):
+    decision=json.loads(Path(path).read_text())
+    if decision.get('git_commit')!=git_revision(require_clean=True):raise ValueError('Review must name the exact clean Git commit')
+    if stage not in decision.get('approved_stages',[]):raise ValueError('This stage has not been approved')
+    if stage!='narrator':
+        mode=decision.get('narrator_mode')
+        if mode not in NARRATOR_MODES:raise ValueError('Review must lock one narrator mode')
+        config=dict(config,narrator_mode=mode)
+    if stage in ('dev16','dev62'):
+        if type(decision.get('counter_option')) is not bool:raise ValueError('Review must lock counter_option after P0')
+        if not decision.get('p0_evidence'):raise ValueError('Review must cite P0 evidence, not assume it passed')
+        validate_p0_evidence(decision['p0_evidence'],decision['git_commit'],config['narrator_mode'])
+        config=dict(config,counter_option=decision['counter_option'])
+    return config
+
+
+def protect_archive(out):
+    old=(ROOT/'runs/slm_harness/rlvr_20261204').resolve();target=Path(out).resolve()
+    if target==old or old in target.parents:raise ValueError('Dev16 archive is read-only')
+
+
+def run(config_path,out,stage,rollouts=1,review=None):
+    protect_archive(out)
+    config=json.loads(Path(config_path).read_text())
+    if not review:raise ValueError("Live execution requires a reviewed decision file")
+    config=apply_review(config,review,stage)
+    if not 1<=rollouts<=config["stages"][stage]["rollouts"]:raise ValueError("Invalid rollout count")
+    out=Path(out).resolve()/stage
     with run_lock(out):
-        manifest,rows=plan(config);immutable_json(out/'manifest.json',manifest)
+        manifest,rows=plan(config,stage);immutable_json(out/'manifest.json',manifest)
+        config=dict(config,git_commit=manifest['git_commit'],cache_namespace=manifest['cache_namespace'])
         deadline=time.monotonic()+1200
         ownership=None
         while time.monotonic()<deadline:
-            p=out/'services/servers.json'
+            p=out.parent/'services/servers.json'
             if p.exists():
                 ownership=json.loads(p.read_text())
                 if ownership.get('status')=='stopped':raise RuntimeError('Owned services stopped during startup')
@@ -100,8 +154,14 @@ def run(config_path,out):
         ledger=Ledger(out/'requests.sqlite',Limits(**config['limits']))
         started=now();stop=False;stop_reasons=[]
         for stage in manifest['stages']:
-            jobs=[j for j in manifest['jobs'] if j['stage']==stage]
+            jobs=[j for j in manifest['jobs'] if j['stage']==stage and j['rollout']<rollouts]
             pending=[]
+            if rollouts>1:
+                for j in jobs:
+                    if j['rollout']!=0:continue
+                    first=out/'episodes'/f"{j['job_id']}.json"
+                    if not first.exists() or json.loads(first.read_text())['execution']!='complete':
+                        raise ValueError('Complete and review rollout 1 before requesting rollout 2')
             for j in jobs:
                 path=out/'episodes'/f"{j['job_id']}.json"
                 if path.exists():
@@ -116,12 +176,12 @@ def run(config_path,out):
                     stage_completed=finished,stage_expected=len(jobs),active_jobs=list(active.values()),reason=reason,pid=os.getpid()))
             with ThreadPoolExecutor(max_workers=2) as pool:
                 def submit(model):
-                    j=next(queues[model],None)
+                    j=None if (out/'STOP').exists() or (out.parent/'STOP').exists() else next(queues[model],None)
                     if j:active[pool.submit(execute,j,rows[j['item']],config,ledger,ownership)]=j
                 for model in queues:submit(model)
                 status('running')
                 while active:
-                    if (out/'STOP').exists():
+                    if (out/'STOP').exists() or (out.parent/'STOP').exists():
                         stop=True
                         if 'user_stop_file' not in stop_reasons:stop_reasons.append('user_stop_file')
                     done,_=wait(active,timeout=15,return_when=FIRST_COMPLETED)
@@ -146,14 +206,22 @@ def run(config_path,out):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--config',required=True);p.add_argument('--out',required=True);p.add_argument('--plan-only',action='store_true');a=p.parse_args()
-    if a.plan_only:
-        m,_=plan(json.loads(Path(a.config).read_text()));print(json.dumps(dict(episodes=len(m['jobs']),stages={s:sum(j['stage']==s for j in m['jobs']) for s in m['stages']}),indent=2));return
-    try:run(a.config,a.out)
+    p=argparse.ArgumentParser()
+    p.add_argument('--config',default='experiments/slm_harness/configs/dev78.json')
+    p.add_argument('--out',default='runs/slm_harness/dev78_20261205')
+    p.add_argument('--stage',required=True,choices=['narrator','planner','dev16','dev62'])
+    p.add_argument('--rollouts',type=int,default=1,help='Cumulative prefix; 2 resumes and adds rollout 2')
+    p.add_argument('--execute',action='store_true');p.add_argument('--plan-only',action='store_true')
+    p.add_argument('--review',help='Explicit review decision tied to the clean commit')
+    a=p.parse_args()
+    if not a.execute or a.plan_only:
+        m,_=plan(json.loads(Path(a.config).read_text()),a.stage)
+        selected=[j for j in m['jobs'] if j['rollout']<a.rollouts]
+        print(json.dumps(dict(git_commit=m['git_commit'],stage=a.stage,episodes=len(selected),full_episodes=len(m['jobs']),gpu_calls=0),indent=2));return
+    try:run(a.config,a.out,a.stage,a.rollouts,a.review)
     except Exception as exc:
-        atomic_json(Path(a.out)/'campaign_failure.json',dict(time=now(),type=type(exc).__name__,error=str(exc)));raise
+        atomic_json(Path(a.out)/a.stage/'campaign_failure.json',dict(time=now(),type=type(exc).__name__,error=str(exc)));raise
     finally:
-        # User can leave KEEP_SERVICES during an explicit audited restart.
         if not (Path(a.out)/'KEEP_SERVICES').exists():release_owned_services(a.out)
 
 

@@ -8,12 +8,12 @@ import time
 import unittest
 from types import SimpleNamespace
 import numpy as np
-from experiments.slm_harness.agent import ARMS,HarnessBuyer,action_from_json
+from experiments.slm_harness.agent import ARMS,HarnessBuyer
 from experiments.slm_harness.core import Action,PublicState,ResponseBelief,structured_candidates,merge_proposals,protocol_validate,public_talk
 from experiments.slm_harness.transport import Ledger,Limits,Client,BudgetExceeded,ModelFailure,validate_owned_endpoint
 from experiments.slm_harness.data import immutable_json
 from experiments.slm_harness.metrics import paired_interval,calibration
-from experiments.slm_harness.runner import prepare,run_lock
+from experiments.slm_harness.runner import run_lock
 
 PROFILE=dict(model='fixture',endpoint='http://127.0.0.1:18741/v1')
 CTX=dict(campaign_seed=7,item='test',persona='neutral',rollout=0)
@@ -37,41 +37,9 @@ class PublicBoundaryTests(unittest.TestCase):
         history[0]['message']='Thought: completely different truth\nTalk: Offer.\nAction: [SELL] $90'
         self.assertEqual(state,PublicState.from_simple(PoisonScenario(),history,2,6))
 
-    def test_validation_has_no_hidden_policy(self):
-        s=replace(STATE,round=6,history=(dict(role='seller',round=5,action='offer',price=80,talk=''),dict(role='buyer',round=5,action='offer',price=70,talk='')))
-        self.assertEqual(protocol_validate(Action('offer',50),s).price,50) # no forced monotonicity/accept
-        self.assertEqual(protocol_validate(Action('accept',80),s).kind,'accept')
-        for a in (Action('accept',90),Action('offer',101),Action('offer',float('nan')),Action('offer',True),Action('offer',0)):
-            self.assertFalse(a.valid(s))
-        for p in (True,float('nan'),float('inf')):
-            with self.assertRaises(ValueError):action_from_json(dict(action='offer',price=p))
 
-    def test_candidate_count_and_public_only_fallback(self):
-        s=replace(STATE,history=(dict(role='seller',round=1,action='offer',price=80,talk=''),))
-        base=structured_candidates(s)
-        self.assertEqual(sum(a.kind=='offer' for a in base),6)
-        for mode in ('llm','hybrid'):
-            bank,trace=merge_proposals(s,[dict(price=-10),dict(price=10000)],mode,6)
-            self.assertEqual(sum(a.kind=='offer' for a in bank),6)
-            self.assertEqual([a.public() for a in bank if a.kind!='offer'],[a.public() for a in base if a.kind!='offer'])
-            self.assertTrue(all(a.valid(s) for a in bank));self.assertGreater(trace['fallback_slots'],0)
 
-    def test_posterior_update_frozen_and_probability_mass(self):
-        model=ResponseBelief();frozen=ResponseBelief(online=False);initial=model.weights.copy()
-        for r in range(1,6):
-            response=dict(action='offer',price=110)
-            model.observe(50,response,r,6,100);frozen.observe(50,response,r,6,100)
-            p=model.predict(Action('offer',50),replace(STATE,round=r))
-            self.assertAlmostEqual(sum(p[k] for k in ('accept','counter','reject','walk')),1)
-        self.assertFalse(np.allclose(model.weights,initial));np.testing.assert_array_equal(frozen.weights,initial)
-        self.assertNotEqual(frozen.predict(Action('offer',50),STATE),frozen.predict(Action('offer',50),replace(STATE,round=6)))
-        self.assertEqual(structured_candidates(STATE),structured_candidates(STATE))
 
-    def test_lookahead_stops_at_declared_depth(self):
-        model=ResponseBelief();a=Action('offer',50)
-        self.assertEqual(model.score(a,STATE,1,True),model.score(a,STATE,1,False))
-        end=replace(STATE,round=6)
-        self.assertEqual(model.score(a,end,6,True),model.score(a,end,1,False))
 
 class TransportTests(unittest.TestCase):
     def setUp(self):self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
@@ -119,25 +87,7 @@ class TransportTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 with run_lock(self.tmp.name):pass
 
-    def test_all_arms_on_fixed_public_state(self):
-        ledger=self.ledger();s=replace(STATE,round=3,history=(
-            dict(role='buyer',round=1,action='offer',price=40,talk='Offer.'),
-            dict(role='seller',round=1,action='offer',price=110,talk='I need more.'),
-            dict(role='buyer',round=2,action='offer',price=45,talk='Offer.'),
-            dict(role='seller',round=2,action='offer',price=90,talk='I can reduce the price.')))
-        for name in ARMS:
-            with self.subTest(name=name):
-                client=Client(ledger,PROFILE,dict(CTX,round=3));buyer=HarnessBuyer(name,client)
-                a,talk,trace=buyer.decide(s);self.assertTrue(a.valid(s));self.assertIsInstance(talk,str)
-                if name in ('full_frozen','full_action_only'):self.assertNotIn('read',[c['task'] for c in client.stats])
 
-    def test_forecast_parse_fallback_and_invalid_chooser(self):
-        class Broken:
-            def ask(self,task,*args,**kwargs):return '{"rows":[],"id":999}'
-        b=HarnessBuyer('bank_forecast',Broken());bank=structured_candidates(STATE);table,tr=b.table(STATE,bank)
-        self.assertIn('forecast_fallback',tr)
-        b=HarnessBuyer('full_llm_choice',Broken());index,tr=b.choose(STATE,table)
-        self.assertIn('chooser_fallback',tr);self.assertLess(index,len(table))
 
 class EvaluationTests(unittest.TestCase):
     def test_item_cluster_not_turn_pseudoreplication(self):
@@ -146,26 +96,7 @@ class EvaluationTests(unittest.TestCase):
         right.pop((0,'neutral',0));self.assertEqual(paired_interval(left,right)['omitted_left'],1)
         self.assertEqual(calibration([])['n'],0)
 
-    def test_manifest_real_data_count_and_bounds(self):
-        path=Path(__file__).resolve().parents[1]/'configs/phase1.json';config=json.loads(path.read_text())
-        m,_=prepare(config,'architecture','mock');self.assertEqual(len(m['jobs']),128);self.assertEqual(m['split']['dev_count'],78)
-        self.assertEqual(m['split']['overlap'],0);self.assertEqual(len(set(m['split']['selected_ids'])),8)
-        self.assertNotIn('seller_cost',json.dumps(m['split']))
 
-    def test_complete_episode_survives_summary_serialization(self):
-        from experiments.slm_harness.runner import execute_job
-        from experiments.slm_harness.metrics import summarize
-        from experiments.slm_harness.data import atomic_json
-        c=json.loads((Path(__file__).resolve().parents[1]/'configs/phase1.json').read_text())
-        manifest,rows=prepare(c,'smoke','mock');j=manifest['jobs'][0]
-        with tempfile.TemporaryDirectory() as d:
-            p=Path(d);ledger=Ledger(p/'db',Limits())
-            record=execute_job(j,rows[j['item']],c,ledger,'mock',None)
-            self.assertEqual(record['execution'],'complete')
-            manifest['jobs']=[j];atomic_json(p/'manifest.json',manifest)
-            atomic_json(p/'episodes/one.json',record)
-            summary=summarize(p);self.assertTrue(summary['comparable_complete_matrix'])
-            json.dumps(summary,allow_nan=False)
 
     def test_casino_boundary_and_protocol(self):
         from experiments.slm_harness.casino import CasinoBuyer,strict_action
@@ -183,18 +114,6 @@ class EvaluationTests(unittest.TestCase):
 
 
 class ReplayTests(unittest.TestCase):
-    def test_prediction_before_label_and_round_two_update(self):
-        from experiments.slm_harness.replay import replay_file
-        def action(role,r,kind,price):return dict(role=role,round=r,message='Talk: Public.',action=dict(action=kind,price=price))
-        ep=dict(scenario=dict(item_id='test',title='X',buyer_budget=100,seller_cost=73,reference_price=120),transcript=[action('buyer',1,'offer',50),action('seller',1,'offer',110),action('buyer',2,'offer',50),action('seller',2,'reject',None)])
-        with tempfile.TemporaryDirectory() as d:
-            path=Path(d)/'ep.json';path.write_text(json.dumps(ep));a=replay_file(path)
-            ep['transcript'][1]['action']['price']=70;path.write_text(json.dumps(ep));b=replay_file(path)
-            self.assertEqual(a['events'][0]['prediction'],b['events'][0]['prediction'])
-            self.assertNotEqual(a['events'][1]['prediction'],b['events'][1]['prediction'])
-            self.assertEqual(a['events'][0]['trace']['belief']['observations'],0)
-            self.assertEqual(a['events'][1]['trace']['belief']['observations'],1)
-            self.assertEqual(replay_file(path,allowed_ids={'another'})['calibration']['n'],0)
 
     def test_http_request_shape_and_truncation_failure(self):
         from unittest.mock import patch

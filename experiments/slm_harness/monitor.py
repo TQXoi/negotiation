@@ -40,9 +40,9 @@ def metrics(records):
 def snapshot(out):
     out=Path(out);stamp=datetime.now(ZoneInfo('Asia/Shanghai'));groups=defaultdict(list);expected=defaultdict(int)
     manifest=json.loads((out/'manifest.json').read_text()) if (out/'manifest.json').exists() else {}
-    for j in manifest.get('jobs',[]):expected[(j['stage'],j['model'],j['persona'],j['arm'])]+=1
+    for j in manifest.get('jobs',[]):expected[(j['stage'],j['model'],j['persona'],j['arm']+('@'+str(j.get('narrator_mode')) if j['stage']=='narrator' else ''))]+=1
     for p in (out/'episodes').glob('*.json'):
-        r=json.loads(p.read_text());j=r['job'];groups[(j['stage'],j['model'],j['persona'],j['arm'])].append(r)
+        r=json.loads(p.read_text());j=r['job'];groups[(j['stage'],j['model'],j['persona'],j['arm']+('@'+str(j.get('narrator_mode')) if j['stage']=='narrator' else ''))].append(r)
     summaries=[]
     for key in sorted(set(expected)|set(groups)):
         stage,model,persona,arm=key
@@ -63,7 +63,9 @@ def snapshot(out):
             if status['state'] not in ('complete','stopped'):status=dict(status,state='process_missing')
     try:gpus=gpu_inventory()
     except Exception as exc:gpus=[dict(error=str(exc))]
-    services=json.loads((out/'services/servers.json').read_text()) if (out/'services/servers.json').exists() else {}
+    service_path=out/'services/servers.json'
+    if not service_path.exists():service_path=out.parent/'services/servers.json'
+    services=json.loads(service_path.read_text()) if service_path.exists() else {}
     request_states={}
     if (out/'requests.sqlite').exists():
         with sqlite3.connect(f'file:{out}/requests.sqlite?mode=ro',uri=True,timeout=30) as db:

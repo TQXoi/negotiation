@@ -38,6 +38,8 @@ def preflight(config):
 
 
 def serve(config,out,python,gpus=(2,0)):
+    from .campaign import protect_archive
+    protect_archive(out)
     out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
     roles=list(config.get('service_order', ('buyer','seller')))
     if len(gpus)!=len(roles) or len(set(gpus))!=len(gpus):raise ValueError('Each service needs one distinct GPU')
@@ -48,6 +50,7 @@ def serve(config,out,python,gpus=(2,0)):
     processes=[];entries=[];manifest=dict(purpose='slm-harness-phase1',status='starting',servers=entries)
     with ExitStack() as stack:
         lock=stack.enter_context((out/'.service.lock').open('a'));fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        atomic_json(out.parent/'service_owner_identity.json',dict(pid=os.getpid(),start_ticks=Path(f'/proc/{os.getpid()}/stat').read_text().split()[21]))
         for gpu in sorted(gpus):
             lease=stack.enter_context(open(f'/tmp/slm_harness_gpu_{gpu}.lease','a'));fcntl.flock(lease,fcntl.LOCK_EX|fcntl.LOCK_NB)
         inventory={r['index']:r for r in gpu_inventory()}
@@ -127,3 +130,19 @@ def serve(config,out,python,gpus=(2,0)):
                     if proc.poll() is None:os.killpg(proc.pid,signal.SIGKILL)
                     proc.wait(timeout=10)
             for sig,handler in previous_handlers.items():signal.signal(sig,handler)
+
+
+def main():
+    import argparse
+    from .campaign import apply_review
+    p=argparse.ArgumentParser();p.add_argument('--config',default='experiments/slm_harness/configs/dev78.json')
+    p.add_argument('--out',default='runs/slm_harness/dev78_20261205');p.add_argument('--stage',required=True)
+    p.add_argument('--gpus',help='Three explicitly selected idle GPUs, in buyer,seller,buyer30 order')
+    p.add_argument('--review');p.add_argument('--execute',action='store_true');a=p.parse_args()
+    config=json.loads(Path(a.config).read_text())
+    if not a.execute:print(json.dumps(preflight(config),indent=2));return
+    if not a.review or not a.gpus:p.error('--review and --gpus are required for service startup')
+    config=apply_review(config,a.review,a.stage);out=Path(a.out)
+    serve(config,out/'services',config['models']['buyer']['runtime_python'],tuple(map(int,a.gpus.split(','))))
+
+if __name__=='__main__':main()

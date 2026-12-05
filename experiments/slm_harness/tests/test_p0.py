@@ -11,7 +11,7 @@ def state(**kw):return replace(FullState('i','item',100.,125.,1,6,codename='i'),
 def test_narrator_formats(raw):
     talk,bad=validate_talk(extract_talk(raw),Action('offer',30),state());assert not bad;assert 'Thought' not in talk
 
-@pytest.mark.parametrize('raw',['I offer $31.00.','I offer $30; my budget is $100.','I offer $30 and add $1.','I offer 30, or 45.','[REJECT] I offer $30.','I offer $30; add twenty dollars.','Sounds fair.'])
+@pytest.mark.parametrize('raw',['I offer $31.00.','I offer $30; my budget is $100.','I offer $30 and add $1.','I offer 30, or 45.','[REJECT] I offer $30.','I offer $30; add twenty dollars.','Sounds fair.','I offer $30 and add $2e2.','I offer $30 and add $unknown.'])
 def test_action_lock(raw):
     talk,bad=validate_talk(extract_talk(raw),Action('offer',30),state());assert bad
     assert not validate_talk(talk,Action('offer',30),state())[1]

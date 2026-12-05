@@ -11,10 +11,17 @@ import os
 import re
 import time
 import urllib.request
-from .agent import Arm, HarnessBuyer, guarded_talk, minimal_talk
+from .agent import Arm, HarnessBuyer, ARMS, P0_ARMS, minimal_talk
 from .core import Action, PublicState, public_talk
 from .data import ROOT
 from .transport import BudgetExceeded, ModelFailure, digest, seed_for, validate_owned_endpoint
+
+# Resolve the local package before legacy environment imports prepend sibling
+# workspaces to sys.path. Never silently run a similarly named external checkout.
+import Simple_Env
+from pathlib import Path
+if Path(Simple_Env.__file__).resolve().parent != ROOT/'Simple_Env':
+    raise ImportError('SLM Harness requires this repository\'s Simple_Env package')
 
 
 @dataclass(frozen=True)
@@ -61,7 +68,7 @@ class FullClient:
         count=int(self.post('/tokenize',token_body)['count'])
         if count>self.ledger.limits.input_tokens_per_call or count+max_tokens>self.profile['max_model_len']:
             raise BudgetExceeded(f'Full prompt {count}+{max_tokens} exceeds context; no truncation permitted')
-        key=digest(dict(endpoint=self.profile['endpoint'],fingerprint=self.server['model_fingerprint'],request=body))
+        key=digest(dict(endpoint=self.profile['endpoint'],fingerprint=self.server['model_fingerprint'],namespace=self.context.get('cache_namespace'),request=body))
         started=time.monotonic()
         response,hit=self.ledger.invoke(key,body,count,max_tokens,lambda:self.post('/v1/chat/completions',body))
         choices=response.get('choices') or []
@@ -92,7 +99,7 @@ class FullClient:
         from .prompts import INSTRUCTIONS
         # Legacy method call sites specify compact caps; the formal profile
         # deliberately overrides them, and records the actual wire parameters.
-        t=1. if task in ('propose','generate','direct','cot','rollout','refine') else 0.
+        t=temperature
         return self.request([dict(role='system',content=INSTRUCTIONS[task]),
             dict(role='user',content=json.dumps(dict(task=task,data=data),ensure_ascii=False))],t,task,slot)
 
@@ -125,6 +132,14 @@ def validate_talk(talk,action,state):
         problems.append('private_or_action_markup')
     # Conservatively check even unprefixed numeric prices; a mention need not use '$'.
     numbers=[float(x.replace(',','')) for x in re.findall(r'(?<![\w.])\d[\d,]*(?:\.\d+)?(?!\w|\.\d)',talk)]
+    # Currency-prefixed scientific notation/unknown units must not evade the scanner.
+    for token in re.findall(r'[$€£¥]\s*([^\s;!?—]+)',talk):
+        token=token.rstrip('.,:)+\"')
+        try:
+            value=float(token.replace(',',''))
+            if not math.isfinite(value):raise ValueError('nonfinite')
+            numbers.append(value)
+        except ValueError:problems.append('unverifiable_currency_amount')
     public=[state.reference]+[r['price'] for r in state.history if r.get('price') is not None]
     target=lambda x:action.price is not None and abs(x-action.price)<=.010000001
     if action.kind in ('offer','accept') and not any(target(x) for x in numbers):problems.append('missing_locked_price')
@@ -140,19 +155,11 @@ def validate_talk(talk,action,state):
     return (minimal_talk(action) if problems else talk),problems
 
 
-BASELINES=('rlvr_untrained','direct_novalidator','cot_novalidator','og_rlvr_shared','boulware_rlvr_shared','os5_full')
-CURVES={f'a_x{x}_b{b}':(x/10,b/10) for x in (3,5) for b in (5,10,20)}
-SEARCH={
-    'b_bank':Arm(), 'b_llm':Arm(candidates='llm'), 'b_hybrid':Arm(candidates='hybrid'),
-    'b_bank_delta':Arm(language='change'),
-    'b_bank_h6':Arm(depth=6,counter_option=True),
-    'b_bank_frozen':Arm(online=False),
-}
-
-
 class FormalHarness(HarnessBuyer):
-    def __init__(self,name,client,narrator_mode="natural_t10"):
-        super().__init__(name,client,SEARCH.get(name,Arm(policy='og')))
+    def __init__(self,name,client,narrator_mode="natural_t10",counter_option=False):
+        arm={**ARMS,**P0_ARMS}[name]
+        if name in ARMS:arm=replace(arm,counter_option=counter_option)
+        super().__init__(name,client,arm)
         if narrator_mode not in NARRATOR_MODES:raise ValueError("Unknown narrator mode")
         self.narrator_mode=narrator_mode
 
@@ -169,14 +176,6 @@ class FormalHarness(HarnessBuyer):
         temperature=.3 if self.narrator_mode=='firm_t03' else 1.
         text=self.client.request([dict(role='user',content=prompt)],temperature,'shared_narrator')
         return validate_talk(extract_talk(text),action,s)
-
-    def decide(self,s):
-        if self.name in SEARCH:return super().decide(s)
-        x,beta=CURVES.get(self.name,(.5,4. if self.name=='boulware_rlvr_shared' else 1.))
-        price=round(s.budget*(x+(1-x)*s.progress**beta),2)
-        action=Action('accept',s.ask,'standing_ask') if s.ask is not None and 0<s.ask<=price else Action('offer',price,'curve')
-        talk,problems=self.render(s,action)
-        return action,talk,dict(arm=self.name,curve=dict(x0=x,beta=beta),locked_action=action.public(),generator_problems=problems)
 
     def act(self,*,scenario,history,round_id,max_turns):
         from experiments.external_comparisons.run_rlvr_negotiation_paper_eval import parse_action
@@ -196,29 +195,17 @@ class RoundBuyer:
         return self.inner.act(**kwargs)
 
 
-def make_buyer(name,client):
-    from Simple_Env.buyer.rlvr_paper_baseline import RLVRPaperUntrainedNoValidatorBuyer,DirectPromptNoValidatorBuyer
-    from Simple_Env.buyer.cot_prompt import CoTPromptBuyer
-    from Simple_Env.buyer.opponent_simulation import OpponentSimulationBuyer
-    from experiments.external_comparisons.run_rlvr_negotiation_paper_eval import format_transcript
-    if name in CURVES or name in SEARCH or name in ('og_rlvr_shared','boulware_rlvr_shared'):return FormalHarness(name,client)
-    kw=dict(client=client,max_tokens=4000,temperature=1.,top_p=1.)
-    if name=='rlvr_untrained':buyer=RLVRPaperUntrainedNoValidatorBuyer(**kw)
-    elif name=='direct_novalidator':buyer=DirectPromptNoValidatorBuyer(**kw)
-    elif name=='cot_novalidator':
-        buyer=CoTPromptBuyer(**kw);buyer.disable_action_validator=True
-    elif name=='os5_full':
-        class FullOS(OpponentSimulationBuyer):
-            def _rollout_prompt(self,scenario,history,round_id,max_turns,candidate):
-                # Preserve OS search, remove its 400-char history/1200-char
-                # candidate truncations and strip the opponent's private Thought.
-                base=super()._rollout_prompt(scenario,[],round_id,max_turns,candidate)
-                base=base.replace('(no dialogue yet)',format_transcript(history,viewer_role='buyer'))
-                base=base.replace(candidate['response'][:1200],candidate['response'])
-                return base+f'\nProduct: {scenario.title}\nDescription: {scenario.description_or_default()}\nFeatures: {scenario.features_or_default()}\n'
-        buyer=FullOS(**kw,candidate_offer_k=5)
-    else:raise ValueError('Unknown formal arm '+name)
-    return RoundBuyer(buyer,client)
+def make_buyer(name,client,narrator_mode='natural_t10',counter_option=False):
+    if name in (set(ARMS)|set(P0_ARMS))-{'direct'}:
+        return FormalHarness(name,client,narrator_mode,counter_option)
+    if name!='direct':raise ValueError('Unknown formal arm '+name)
+    from Simple_Env.buyer.rlvr_paper_baseline import DirectPromptNoValidatorBuyer
+    class DirectBaseline(DirectPromptNoValidatorBuyer):
+        def _buyer_prompt(self,scenario,history,round_id,max_turns,belief=None,plan=None):
+            # The old variant label accidentally selected a schedule-augmented
+            # dispatcher. Lock the actual Direct prompt, independently of labels.
+            return self._paper_buyer_prompt(scenario,history,round_id,max_turns)
+    return RoundBuyer(DirectBaseline(client=client,max_tokens=4000,temperature=1.,top_p=1.),client)
 
 
 class AuditedSeller:
@@ -247,14 +234,14 @@ def scenario_from_row(row):
 def execute(job,row,config,ledger,ownership):
     from experiments.external_comparisons.run_rlvr_negotiation_paper_eval import run_episode
     os.environ['NEGOTIATION_REDACT_PRIVATE_THOUGHT']='1'
-    ctx=dict(campaign_seed=config['campaign_seed'],item=job['item'],persona=job['persona'],rollout=job['rollout'])
+    ctx=dict(campaign_seed=config['campaign_seed'],item=job['item'],persona=job['persona'],rollout=job['rollout'],cache_namespace=config.get('cache_namespace'))
     buyer=FullClient(ledger,config['models'][job['model']],dict(ctx,role='buyer'),ownership)
     seller=FullClient(ledger,config['models']['seller'],dict(ctx,role='seller'),ownership)
     opponent=AuditedSeller(seller,job['persona']);started=time.monotonic()
-    record=dict(job=job,protocol='rlvr_full_v1',result_label='DEVELOPMENT_PROVISIONAL')
+    record=dict(job=job,protocol='slm_dev78_v1',git_commit=config.get('git_commit'),result_label='DEVELOPMENT_PROVISIONAL')
     try:
         ep=run_episode(variant=job['arm'],scenario=scenario_from_row(row),rollout=job['rollout'],
-                       buyer=make_buyer(job['arm'],buyer),seller=opponent,max_turns=6)
+                       buyer=make_buyer(job['arm'],buyer,job.get('narrator_mode',config.get('narrator_mode') or 'natural_t10'),config.get('counter_option',False)),seller=opponent,max_turns=6)
         record.update(execution='complete',episode=asdict(ep))
     except Exception as exc:
         record.update(execution='infrastructure_or_code_error',error_type=type(exc).__name__,error=str(exc))
