@@ -54,107 +54,137 @@ def choose_controls(records,field):
         rule='Exploratory Dev16 shared-control choice; equal model/persona mean reward. Narrator ties: lower fallback, then natural/firm/minimal. Counter option on only if H6+counter mean exceeds H6. No architecture elimination.')
 
 
-def execute(config_path,out,gpus,dashboard_port):
-    from .probes import run as run_probes
+def fusion_health(records):
+    """Dev16 preregistered gates, per AB arm/model; no averaging away a failure."""
+    groups=defaultdict(list)
+    for record in records:
+        j=record['job'];groups[j['arm'],j['model']].append(record)
+    base=groups.get(('a_cap','deterministic_buyer'),[])
+    baseline=sum(r['episode']['reward'] for r in base)/len(base) if base else None
+    proposal=[];forced_walks=0;details={}
+    for (arm,model),rows in groups.items():
+        traces=[t for r in rows for t in r['episode'].get('framework_trace',[])]
+        if arm!='a_cap':forced_walks+=sum(t.get('decision_source') in ('cap_exhausted','protocol_no_feasible_action') for t in traces)
+        if model=='buyer30':proposal.extend(t for t in traces if t.get('proposal_called'))
+        if arm.startswith('ab_'):
+            turns=[t for t in traces if 'material_adjustment' in t]
+            rate=sum(t['material_adjustment'] for t in turns)/len(turns) if turns else 0.
+            reward=sum(r['episode']['reward'] for r in rows)/len(rows)
+            details[arm+'/'+model]=dict(turns=len(turns),material_adjustment_rate=rate,reward=reward,
+                gate_pass=bool(turns and rate>=.30 and baseline is not None and reward>=baseline))
+    failure=sum(bool(t.get('proposal_parse_error')) for t in proposal)/len(proposal) if proposal else None
+    expected={'ab_trust_num/deterministic_buyer'}|{a+'/'+m for a in ('ab_slm_read','ab_slm_read_prop','ab_slm_full') for m in ('buyer','buyer30')}
+    passed=forced_walks==0 and failure is not None and failure<.02 and set(details)==expected and all(d['gate_pass'] for d in details.values())
+    return dict(gate_pass=passed,forced_cap_walks=forced_walks,proposal30_calls=len(proposal),proposal30_failure_rate=failure,
+        a_cap_reward=baseline,arms=details,material_rule='Different action kind OR >= 0.01B price change versus A-cap evaluated at the SAME public state; not a paired trajectory effect.')
+
+
+def validate_dev16_gate(path,revision):
+    if not path:raise ValueError('Completed Dev16 evidence required')
+    records=stage_records(path,'dev16',revision)
+    result=fusion_health(records)
+    if not result['gate_pass']:raise ValueError('Dev16 health gate failed; Dev62 is blocked')
+    return result
+
+
+def offline(out):
+    from .fusion_audit import audit
+    protect_archive(out);out=Path(out);folder=out/'offline';folder.mkdir(parents=True,exist_ok=True)
+    tests=subprocess.run([sys.executable,'-m','pytest','experiments/slm_harness/tests','-q'],capture_output=True,text=True)
+    (folder/'pytest.txt').write_text(tests.stdout+'\n'+tests.stderr)
+    result=audit(folder)
+    result['tests']=dict(passed=tests.returncode==0,returncode=tests.returncode,log=str(folder/'pytest.txt'))
+    result['gate_pass']=result['mechanism_gate_pass'] and result['tests']['passed']
+    atomic_json(folder/'offline_audit.json',result)
+    return result
+
+
+def execute(config_path,out,gpus,dashboard_port,review,selected_stage='dev16'):
+    """Requires a human-supplied exact-commit review; never writes authorization."""
+    from .campaign import apply_review
     from .report import write as write_report
     out=Path(out).resolve();protect_archive(out);revision=git_revision(require_clean=True)
     config_path=Path(config_path).resolve();config=json.loads(config_path.read_text())
-    review=out/'execution_review.json';service=None;dashboard=None;done=threading.Event()
+    if config.get('protocol')!='slm_ab_fusion_v1':raise ValueError('Use archived Git tag to reproduce old pipeline')
+    if not review:raise ValueError('A human-reviewed decision file is required; no experiments authorized by code generation')
+    review=Path(review).resolve();decision=json.loads(review.read_text())
+    apply_review(config,review,selected_stage)  # Check ALL gates before allocating any GPU.
+    service=None;dashboard=None;done=threading.Event()
     def status(state,stage,**extra):
         atomic_json(out/'pipeline_status.json',dict(state=state,stage=stage,pid=os.getpid(),git_commit=revision,**extra))
     def refresh():
         while not done.is_set():
             try:snapshot_campaign(out)
-            except Exception as exc:
-                atomic_json(out/'monitor_error.json',dict(error=str(exc)))
+            except Exception as exc:atomic_json(out/'monitor_error.json',dict(error=str(exc)))
             done.wait(60)
     def check():
         if (out/'STOP').exists():raise RuntimeError('User STOP requested')
         if git_revision(require_clean=True)!=revision:raise RuntimeError('Source changed during evaluation')
-    def stage(name,rollouts=1):
-        check();status('running',name,rollouts=rollouts)
-        run(config_path,out,name,rollouts,review)
-        s=json.loads((out/name/'campaign_status.json').read_text())
-        if s['state']!='complete':raise RuntimeError(f'{name} stopped: {s.get("reason")}')
-    decision=dict(git_commit=revision,approved_stages=['narrator','planner','probes','dev16','dev62'],
-        authorization='User: add B-belief-proposal and complete these variants before selecting architecture or adding language evidence.',
-        narrator_mode=None,counter_option=None,p0_evidence={k:str(out/k) for k in ('narrator','planner')})
-    decision['p0_evidence']['probes']=str(out/'probes/summary.json')
     with run_lock(out):
         immutable_json(out/'pipeline_manifest.json',dict(git_commit=revision,config=config,gpus=gpus,
-            main_episodes=10296,selection_rule='choose_controls in frozen pipeline.py',authorization=decision['authorization']))
-        if review.exists():
-            decision=json.loads(review.read_text())
-            if decision['git_commit']!=revision:raise ValueError('Cannot resume another revision')
-        else:atomic_json(review,decision)
-        status('starting_services','narrator');snapshot_campaign(out)
+            new_episodes=5616,total_records=6084,review=decision))
+        status('starting_services',selected_stage)
         watcher=threading.Thread(target=refresh,daemon=True);watcher.start()
         try:
-            log=(out/'services_supervisor.log').open('ab')
-            service=subprocess.Popen([sys.executable,'-m','experiments.slm_harness.serve','--config',str(config_path),
-                '--out',str(out),'--stage','narrator','--gpus',','.join(map(str,gpus)),
-                '--review',str(review),'--execute'],stdout=log,stderr=subprocess.STDOUT)
-            log.close()
-            dashlog=(out/'dashboard_server.log').open('ab')
-            dashboard=subprocess.Popen([sys.executable,'tools/experiment_dashboard/server.py','--run',str(out),
-                '--port',str(dashboard_port)],stdout=dashlog,stderr=subprocess.STDOUT)
-            dashlog.close()
+            with (out/'services_supervisor.log').open('ab') as log:
+                service=subprocess.Popen([sys.executable,'-m','experiments.slm_harness.serve','--config',str(config_path),
+                    '--out',str(out),'--stage',selected_stage,'--gpus',','.join(map(str,gpus)),
+                    '--review',str(review),'--execute'],stdout=log,stderr=subprocess.STDOUT)
+            with (out/'dashboard_server.log').open('ab') as log:
+                dashboard=subprocess.Popen([sys.executable,'tools/experiment_dashboard/server.py','--run',str(out),
+                    '--port',str(dashboard_port)],stdout=log,stderr=subprocess.STDOUT)
             atomic_json(out/'processes.json',dict(pipeline=os.getpid(),service=service.pid,dashboard=dashboard.pid,dashboard_port=dashboard_port))
-            deadline=time.monotonic()+1000
-            while True:
-                check()
-                if service.poll() is not None:raise RuntimeError('Service startup failed; see services_supervisor.log')
-                p=out/'services/servers.json'
-                if p.exists() and json.loads(p.read_text()).get('status')=='ready':break
-                if time.monotonic()>deadline:raise TimeoutError('Services not ready')
-                time.sleep(2)
-            stage('narrator')
-            choice=choose_controls(stage_records(out,'narrator',revision),'narrator_mode')
-            atomic_json(out/'narrator_choice.json',choice);decision['narrator_mode']=choice['selected'];atomic_json(review,decision)
-            stage('planner')
-            choice=choose_controls(stage_records(out,'planner',revision),'arm')
-            atomic_json(out/'planner_choice.json',choice);decision['counter_option']=choice['selected'];atomic_json(review,decision)
-            check();status('running','probes')
-            run_probes(config_path,out/'narrator',out,review)
-            probe=json.loads((out/'probes/summary.json').read_text())
-            if not probe['complete']:raise RuntimeError('Incomplete probes')
-            for name in ('dev16','dev62'):
+            stages=[selected_stage]
+            # Future automatic continuation only if the human explicitly approved both stages.
+            if selected_stage=='dev16' and 'dev62' in decision.get('approved_stages',[]):stages.append('dev62')
+            for stage in stages:
+                if stage=='dev62':
+                    check();health=validate_dev16_gate(out,revision);atomic_json(out/'dev16_health.json',health)
+                    decision['dev16_evidence']=str(out)
+                    review=out/'effective_review.json';atomic_json(review,decision)
                 for rollout in (1,2):
-                    stage(name,rollout)
+                    check();status('running',stage,rollouts=rollout)
+                    run(config_path,out,stage,rollout,review)
+                    st=json.loads((out/stage/'campaign_status.json').read_text())
+                    if st['state']!='complete':raise RuntimeError(f'{stage} stopped: {st.get("reason")}')
                     write_report(out,out/'report',pdf=False)
-                stage_records(out,name,revision)
-            # PDF-only dependencies may contain a different NumPy: isolate them
-            # from the experiment process and all pinned model runtimes.
+                stage_records(out,stage,revision)
+                if stage=='dev16':atomic_json(out/'dev16_health.json',fusion_health(stage_records(out,stage,revision)))
+            # Keep publication dependencies out of all pinned inference runtimes.
             pdfenv=dict(os.environ,PYTHONPATH='/tmp/bpg_pdf_deps_20261203:'+str(Path.cwd()))
-            result=subprocess.run([sys.executable,'-m','experiments.slm_harness.report','--out',str(out),
+            rendered=subprocess.run([sys.executable,'-m','experiments.slm_harness.report','--out',str(out),
                 '--report-dir',str(out/'report'),'--pdf'],env=pdfenv,capture_output=True,text=True)
-            if result.returncode:
-                atomic_json(out/'report/pdf_pending.json',dict(reason=result.stderr[-4000:],returncode=result.returncode))
-            status('complete','dev62',reason='All eleven variants complete; architecture and language-belief decisions deferred to trajectory review.')
+            if rendered.returncode:
+                atomic_json(out/'report/pdf_pending.json',dict(returncode=rendered.returncode,error=rendered.stderr[-4000:]))
+            status('complete',stages[-1],reason='Only reviewed development stages completed. First128 remains blocked.')
         except BaseException as exc:
-            status('stopped' if (out/'STOP').exists() else 'failed',
-                json.loads((out/'pipeline_status.json').read_text()).get('stage','narrator'),reason=f'{type(exc).__name__}: {exc}')
+            status('stopped' if (out/'STOP').exists() else 'failed',selected_stage,reason=f'{type(exc).__name__}: {exc}')
             raise
         finally:
             done.set();watcher.join(timeout=5)
             if service is not None and service.poll() is None:
                 service.terminate()
                 try:service.wait(timeout=60)
-                except subprocess.TimeoutExpired:pass  # Never kill unrelated processes.
+                except subprocess.TimeoutExpired:pass
             snapshot_campaign(out)
-            # Keep the read-only dashboard available after GPU services are released.
-            if dashboard is not None and dashboard.poll() is not None:
-                atomic_json(out/'dashboard_unavailable.json',dict(returncode=dashboard.returncode))
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--config',default='experiments/slm_harness/configs/dev78.json')
-    p.add_argument('--out',default='runs/slm_harness/dev78_20261205');p.add_argument('--gpus',required=True)
-    p.add_argument('--dashboard-port',type=int,default=18746);p.add_argument('--execute',action='store_true');a=p.parse_args()
-    if not a.execute:p.error('Pipeline requires explicit --execute; use the campaign CLI for offline plans')
+    p=argparse.ArgumentParser();p.add_argument('--config',default='experiments/slm_harness/configs/ab_fusion.json')
+    p.add_argument('--out',default='runs/slm_harness/ab_fusion_20261206');p.add_argument('--gpus')
+    p.add_argument('--stage',choices=['offline','dev16','dev62'],default='offline')
+    p.add_argument('--review');p.add_argument('--dashboard-port',type=int,default=18747);p.add_argument('--execute',action='store_true');a=p.parse_args()
+    protect_archive(a.out)
+    if a.stage=='offline':
+        result=offline(a.out);print(json.dumps(dict(gpu_calls=0,gate_pass=result['gate_pass'],matrix=result['matrix']),indent=2));return
+    if not a.execute:
+        from .campaign import plan
+        m,_=plan(json.loads(Path(a.config).read_text()),a.stage)
+        print(json.dumps(dict(stage=a.stage,records=len(m['jobs']),new=sum(j['arm']!='a_cap' for j in m['jobs']),gpu_calls=0),indent=2));return
+    if not a.gpus or not a.review:p.error('Live execution requires --gpus and --review')
     def stop(signum,frame):raise KeyboardInterrupt('Pipeline interrupted')
     for sig in (signal.SIGINT,signal.SIGTERM):signal.signal(sig,stop)
-    execute(a.config,a.out,tuple(map(int,a.gpus.split(','))),a.dashboard_port)
+    execute(a.config,a.out,tuple(map(int,a.gpus.split(','))),a.dashboard_port,a.review,a.stage)
 
 
 if __name__=='__main__':main()

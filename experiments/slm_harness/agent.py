@@ -4,7 +4,9 @@ Archived methods live in Git tag archive/dev16-rlvr-20261204, not duplicate file
 """
 from dataclasses import asdict, dataclass, replace
 import math
-from .core import Action,ResponseBelief,json_object,merge_proposals,structured_candidates
+from .core import (Action,ResponseBelief,json_object,merge_proposals,structured_candidates,
+                   ABTrustRegionPlanner,feasible_bounds,anchored_candidates,append_proposals,parse_proposals)
+from .verbal import read as read_verbal
 
 
 @dataclass(frozen=True)
@@ -18,6 +20,8 @@ class Arm:
     chooser: str = 'ev'
     k: int = 6
     min_step: float = .01
+    fusion: bool = False
+    reader: str = 'none'
 
 
 BASE=Arm()
@@ -40,6 +44,21 @@ P0_ARMS={
     'p0_h6_counter':replace(BASE,depth=6,counter_option=True),
 }
 
+# Active matrix. Legacy arms remain inspectable/replayable, not scheduled again.
+V3=replace(BASE,fusion=True,reader='regex',counter_option=True)
+TRUST=replace(V3,policy='trust')
+FUSION_ARMS={
+    'a_cap':ARMS['a_cap'],
+    'b_online_v3':V3,
+    'ab_trust_num':TRUST,
+    'direct_guarded':replace(BASE,policy='direct_guarded'),
+    'b_belief_prop_v2':replace(V3,candidates='hybrid',proposal_belief=True),
+    'ab_slm_read':replace(TRUST,reader='slm'),
+    'ab_slm_read_prop':replace(TRUST,reader='slm',candidates='hybrid',proposal_belief=True),
+    'ab_slm_full':replace(TRUST,reader='slm',candidates='hybrid',proposal_belief=True),
+}
+DETERMINISTIC_ARMS={'a_cap','b_online_v3','ab_trust_num'}
+
 
 def minimal_talk(a):
     if a.kind=='offer':return f'I can offer ${a.price:.2f}.'
@@ -49,11 +68,12 @@ def minimal_talk(a):
 
 class HarnessBuyer:
     def __init__(self,name,client,arm=None):
-        self.variant=self.name=name;self.arm=arm or {**ARMS,**P0_ARMS}[name];self.client=client
+        self.variant=self.name=name;self.arm=arm or {**ARMS,**P0_ARMS,**FUSION_ARMS}[name];self.client=client
         self.reset()
 
     def reset(self):
-        self.belief=ResponseBelief(online=self.arm.online);self.seen=0;self.episode_key=None
+        self.belief=ResponseBelief(online=self.arm.online,tempered=self.arm.fusion);self.seen=0;self.episode_key=None
+        self.region=None;self.readings=[]
 
     def update(self,s):
         # run_episode creates one buyer per episode; this also protects reused buyers.
@@ -62,15 +82,21 @@ class HarnessBuyer:
             self.reset()
         self.episode_key=key;self.belief.anchor(s.reference,s.budget)
         previous=current=None
+        self.readings=[]
         for i,row in enumerate(s.history):
             if row['role']=='buyer' and row['action']=='offer':previous,current=current,row['price']
             if i>=self.seen and row['role']=='seller' and current is not None:
-                self.belief.observe(current,row,int(row['round']),s.horizon,s.budget,previous)
+                reading=read_verbal(row.get('talk',''),current,s.reference,self.arm.reader,self.client) if self.arm.reader!='none' else None
+                if reading and reading.get('usable') and reading.get('price_role')=='verbal_counter_ask' and row['action']=='offer' and row.get('price')==reading.get('mentioned_price'):
+                    reading=dict(reading,usable=False,ignored_reason='same_price_already_observed_as_formal_offer')
+                if reading is not None:self.readings.append(dict(history_index=i,**reading))
+                self.belief.observe(current,row,int(row['round']),s.horizon,s.budget,previous,reading)
         self.seen=len(s.history)
-        return dict(belief=self.belief.summary())
+        return dict(belief=self.belief.summary(),verbal_readings=self.readings)
 
     def bank(self,s):
         a=self.arm
+        if a.fusion:return self.fusion_bank(s)
         if a.candidates=='structured':return structured_candidates(s,a.k,a.min_step),{}
         payload=dict(state=s.prompt_view(),k=2)
         if a.proposal_belief:
@@ -87,12 +113,41 @@ class HarnessBuyer:
         trace.update(proposal_belief=payload.get('belief'),proposed_offers=rows,proposal_parse_error=error)
         return bank,trace
 
+    def fusion_bank(self,s):
+        if self.arm.policy=='trust':base,self.region=ABTrustRegionPlanner().bank(s,self.belief)
+        else:
+            lo,hi,hold=feasible_bounds(s)
+            anchors=[(lo,'coverage_low'),(hi,'coverage_high')]
+            if self.belief.last_verbal_ask is not None:anchors.append((self.belief.last_verbal_ask-.01,'verbal_probe'))
+            base=anchored_candidates(s,anchors,lo,hi,hold)
+            self.region=dict(lo_dollar=lo,hi_dollar=hi,cap_hold=hold)
+        trace=dict(region=self.region,proposal_called=False)
+        lo=self.region['lo_dollar'];hi=self.region['hi_dollar']
+        if self.arm.candidates=='structured' or lo>=hi:return base,trace
+        payload=dict(state=s.prompt_view(),k=2,lo_dollar=lo,hi_dollar=hi,
+            rounds_left=s.horizon-s.round+1,existing_grid_offers=[a.price for a in base if a.kind=='offer'],
+            belief=self.belief.proposal_summary(s))
+        payload['belief']['final_quantiles']={f'q{q}':self.belief.quantile(q/100)*s.budget for q in (25,50,80)}
+        prices=[];error=None;parser={}
+        try:
+            raw=self.client.ask('propose_v2',payload,temperature=.7,max_tokens=4000)
+            prices,parser=parse_proposals(raw,getattr(self.client,'last_finish_reason',None))
+        except (ValueError,TypeError,KeyError) as exc:error=str(exc)
+        bank,merge=append_proposals(s,base,prices,lo,hi)
+        trace.update(merge,**parser,proposal_called=True,proposed_offers=prices,proposal_parse_error=error,
+                     proposal_belief=payload['belief'])
+        return bank,trace
+
     def table(self,s,bank):
-        return [dict(id=i,**a.public(),**self.belief.predict(a,s),
+        table=[dict(id=i,**a.public(),**self.belief.predict(a,s),
                      ev=self.belief.score(a,s,self.arm.depth,self.arm.counter_option)) for i,a in enumerate(bank)]
+        if self.arm.policy=='trust':
+            for row,action in zip(table,bank):
+                row['objective'],row['regularization_penalty']=ABTrustRegionPlanner().objective(row['ev'],action,s,self.region)
+        return table
 
     def choose(self,s,table):
-        best=max(range(len(table)),key=lambda i:(table[i]['ev'],-i));trace=dict(deterministic_id=best,chooser_called=False)
+        best=max(range(len(table)),key=lambda i:(table[i].get('objective',table[i]['ev']),-i));trace=dict(deterministic_id=best,chooser_called=False)
         if self.arm.chooser=='llm':
             trace['chooser_called']=True
             try:
@@ -141,7 +196,7 @@ class HarnessBuyer:
     def decide(self,s):
         trace=dict(arm=self.name,factors=asdict(self.arm));policy=self.arm.policy
         if policy in ('og','a_base','a_cap','a_feedback'):action=self.controller(s)
-        elif policy in ('search','residual'):
+        elif policy in ('search','residual','trust'):
             trace.update(self.update(s));bank,extra=self.bank(s);trace.update(extra)
             baseline=self.controller(s,'a_cap') if policy=='residual' else None
             if baseline is not None and baseline.key() not in {x.key() for x in bank}:bank.append(baseline)
@@ -155,9 +210,14 @@ class HarnessBuyer:
                 if not override:chosen=base_id
             action=bank[chosen];trace.update(candidates=table,chosen_id=chosen,prediction=table[chosen],
                                             offer_candidate_count=sum(a.kind=='offer' for a in bank))
+            if policy=='trust':
+                reference=self.controller(s,'a_cap')
+                trace['a_cap_same_state']=reference.public()
+                trace['material_adjustment']=action.kind!=reference.kind or (
+                    action.price is not None and reference.price is not None and abs(action.price-reference.price)>=.01*s.budget-1e-9)
         else:raise ValueError('Direct is implemented by the protocol baseline adapter')
         if not action.valid(s):raise ValueError('Controller produced invalid action')
-        talk,problems=self.render(s,action);trace.update(generator_problems=problems,locked_action=action.public())
+        talk,problems=self.render(s,action);trace.update(generator_problems=problems,locked_action=action.public(),decision_source=action.source)
         return action,talk,trace
 
     def render(self,s,action):

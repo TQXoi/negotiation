@@ -38,6 +38,8 @@ def metrics(records):
 
 
 def snapshot(out):
+    from .campaign import protect_archive
+    protect_archive(out)
     out=Path(out);stamp=datetime.now(ZoneInfo('Asia/Shanghai'));groups=defaultdict(list);expected=defaultdict(int)
     manifest=json.loads((out/'manifest.json').read_text()) if (out/'manifest.json').exists() else {}
     for j in manifest.get('jobs',[]):expected[(j['stage'],j['model'],j['persona'],j['arm']+('@'+str(j.get('narrator_mode')) if j['stage']=='narrator' else ''))]+=1
@@ -110,6 +112,9 @@ def snapshot(out):
 
 def snapshot_campaign(out):
     """Combine stage snapshots for the existing dashboard, preserving their denominators."""
+    from .campaign import protect_archive
+    from .agent import DETERMINISTIC_ARMS
+    protect_archive(out)
     out=Path(out);status=json.loads((out/'pipeline_status.json').read_text())
     manifest=json.loads((out/'pipeline_manifest.json').read_text());config=manifest['config']
     summaries=[];paired=[];requests=defaultdict(int);reports=[];gpus=[];services={}
@@ -120,9 +125,10 @@ def snapshot_campaign(out):
             for key,value in data['requests'].items():requests[key]+=value
             if name==status['stage']:status['active_jobs']=data['status'].get('active_jobs',[])
         else:
-            for model in ('buyer','buyer30'):
+            for model in (('buyer','buyer30','deterministic_buyer') if config.get('protocol')=='slm_ab_fusion_v1' else ('buyer','buyer30')):
                 for persona in config['personas']:
                     for arm in spec['arms']:
+                        if config.get('protocol')=='slm_ab_fusion_v1' and (model=='deterministic_buyer')!=(arm in DETERMINISTIC_ARMS):continue
                         for mode in ('natural_t10','firm_t03','minimal') if name=='narrator' else (None,):
                             summaries.append(dict(stage=name,model=model,persona=persona,
                                 arm=arm+('@'+mode if mode else ''),expected=spec['items']*spec['rollouts'],**metrics([])))
@@ -132,7 +138,7 @@ def snapshot_campaign(out):
     if (out/'services/servers.json').exists():services=json.loads((out/'services/servers.json').read_text())
     stamp=datetime.now(ZoneInfo('Asia/Shanghai'));data=dict(time=stamp.isoformat(timespec='seconds'),status=status,
         gpus=gpus,services=services,requests=dict(requests),results=summaries,paired_results=paired)
-    text='# 十一个方案实验进度\n\n'+data['time']+'\n\n状态：'+status['state']+' / '+status['stage']+'\n\n'+'\n\n'.join(reports)
+    text='# 谈判框架实验进度\n\n'+data['time']+'\n\n状态：'+status['state']+' / '+status['stage']+'\n\n'+'\n\n'.join(reports)
     atomic_json(out/'monitor/latest.json',data);(out/'monitor/latest.md').write_text(text)
     hourly=out/'monitor'/('report_'+stamp.strftime('%Y%m%d_%H')+'.md')
     if not hourly.exists() or status['state'] in ('complete','stopped','failed'):hourly.write_text(text)

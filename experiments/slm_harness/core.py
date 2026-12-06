@@ -138,17 +138,148 @@ def merge_proposals(s,rows,mode='hybrid',k=6,min_step=.01):
 def sigmoid(x):return 1/(1+np.exp(-np.clip(x,-40,40)))
 
 
+def parse_proposals(text,finish_reason=None,legacy=False):
+    """Parse the leading root object. Never search inner objects or guess prices.
+
+    A complete Markdown JSON fence is transport decoration; brace checks apply
+    to its entire payload. Explanatory prose after a complete root is ignored.
+    Legacy object prices are accepted only for replay.
+    """
+    payload=str(text).strip();fenced=False
+    fence=re.match(r'```(?:json)?\s*\n?(.*?)\n?```',payload,re.S|re.I)
+    if fence:payload=fence.group(1).strip();fenced=True
+    repaired=False
+    trailing=False
+    try:
+        value,end=json.JSONDecoder().raw_decode(payload)
+        trailing=bool(payload[end:].strip())
+    except ValueError:
+        stack=[];quoted=False;escape=False;invalid=False
+        for char in payload:
+            if quoted:
+                if escape:escape=False
+                elif char=='\\':escape=True
+                elif char=='"':quoted=False
+            elif char=='"':quoted=True
+            elif char in '{[':stack.append(char)
+            elif char in '}]':
+                if not stack or stack.pop()!=('{' if char=='}' else '['):invalid=True;break
+        if finish_reason!='stop' or not payload.startswith('{') or invalid or quoted or stack!=['{']:
+            raise ValueError('proposal_json_incomplete_or_invalid')
+        value=json.loads(payload+'}');repaired=True
+    if not isinstance(value,dict) or not isinstance(value.get('offers'),list):raise ValueError('proposal_schema')
+    prices=[]
+    for price in value['offers']:
+        if legacy and isinstance(price,dict):price=price.get('price')
+        if type(price) not in (int,float) or not math.isfinite(price) or price<=0:raise ValueError('illegal_proposal_number')
+        prices.append(float(price))
+    # Same k=2 contract as the old merger: extra well-formed proposals are ignored,
+    # after validating EVERY supplied number. Do not turn old valid JSON into a failure.
+    return prices[:2],dict(repaired_outer_brace=repaired,unwrapped_json_fence=fenced,
+                           ignored_extra_proposals=max(0,len(prices)-2),ignored_trailing_prose=trailing)
+
+
+def feasible_bounds(s,cap=.94,lower=None,min_step=.01):
+    """Reserve cents for future offers; HOLD safely if history spent the reserve.
+
+    The horizon guarantee assumes a fixed/nondecreasing cap and no new ask.
+    A new standing ask may remove offers, but opens a legal ACCEPT instead.
+    """
+    step=math.ceil(min_step*s.budget*100-1e-9)/100
+    lo=.30*s.budget if s.last_offer is None else s.last_offer+step
+    if lower is not None:lo=max(lo,lower)
+    hi=cap*s.budget-(s.horizon-s.round)*step
+    if s.ask is not None:hi=min(hi,s.ask-.01)
+    lo=math.ceil(lo*100-1e-9)/100;hi=math.floor(hi*100+1e-9)/100
+    hold=False
+    if lo>hi and s.last_offer is not None and (s.ask is None or s.ask>s.budget):
+        if 0<s.last_offer<=s.budget:lo=hi=round(s.last_offer,2);hold=True
+    return lo,hi,hold
+
+
+def anchored_candidates(s,anchors,lo,hi,hold=False,accept_limit=None,k=6):
+    offers=[]
+    if lo<=hi:
+        for x,source in anchors+[(float(x),'coverage_fill') for x in np.linspace(lo,hi,2*k)]:
+            a=Action('offer',round(min(hi,max(lo,x)),2),'cap_hold' if hold else source)
+            if a.valid(s) and a.key() not in {v.key() for v in offers}:offers.append(a)
+            if len(offers)==k:break
+    limit=s.budget if accept_limit is None else accept_limit
+    if s.ask is not None and 0<s.ask<=min(limit,s.budget):offers.append(Action('accept',s.ask,'standing_ask'))
+    if not offers:
+        # Do not bypass a configured terminal ACCEPT limit with a fallback.
+        if s.last_offer is not None and 0<s.last_offer<=s.budget and (s.ask is None or s.last_offer<s.ask):
+            offers.append(Action('offer',s.last_offer,'cap_hold'))
+        else:offers.append(Action('walk',None,'protocol_no_feasible_action'))
+    return offers
+
+
+def append_proposals(s,base,prices,lo,hi):
+    result=list(base);invalid=duplicates=0
+    for price in prices[:2]:
+        if type(price) not in (int,float) or not math.isfinite(price) or not lo<=price<=hi:
+            invalid+=1;continue
+        a=Action('offer',round(price,2),'slm_proposal')
+        if not a.valid(s) or not lo<=a.price<=hi:invalid+=1;continue
+        if a.key() in {v.key() for v in result}:duplicates+=1
+        else:result.append(a)
+    return result,dict(invalid_proposals=invalid,duplicate_proposals=duplicates,projected_proposals=0,
+                       structural_offers_retained=sum(a.kind=='offer' for a in base))
+
+
+class ABTrustRegionPlanner:
+    """Structural constants are preregistered assumptions, not fitted parameters."""
+    regularization=.35
+    confidence_threshold=.15
+
+    def bank(self,s,belief):
+        center=(.30+.62*s.progress)*s.budget;uncertainty=belief.uncertainty();confidence=1-uncertainty
+        qs={f'q{int(q*100)}':belief.quantile(q) for q in (.25,.35,.50,.55,.75,.80)}
+        sellers=[r for r in s.history if r['role']=='seller']
+        asks=[r['price'] for r in sellers if r['action']=='offer' and r.get('price') is not None]
+        concession=len(asks)>1 and asks[-2]-asks[-1]>=.03*s.budget
+        verbal=belief.last_verbal_ask
+        low_verbal=verbal is not None and verbal<center
+        lower=center
+        if (concession or low_verbal) and qs['q50']<center/s.budget:lower-=confidence*.16*s.budget
+        firm=len(sellers)>=2 and all(r['action']=='reject' for r in sellers[-2:])
+        feasible_ask=any(p is not None and 0<p<=s.budget for p in (s.ask,verbal))
+        unlock=s.round>=4 and qs['q50']>=.86 and (firm or feasible_ask)
+        strength=float(np.clip((confidence-self.confidence_threshold)/(1-self.confidence_threshold),0,1)) if unlock else 0.
+        cap=.92+strength*max(0,min(.96,qs['q75'])-.92)
+        lo,hi,hold=feasible_bounds(s,cap,lower)
+        anchors=[(center,'skeleton'),(qs['q35']*s.budget,'belief_q35'),(qs['q55']*s.budget,'belief_q55')]
+        if verbal is not None:anchors.append((verbal-.01,'verbal_probe'))
+        anchors.extend([(lo,'coverage_low'),(hi,'coverage_high')])
+        bank=anchored_candidates(s,anchors,lo,hi,hold,.98*s.budget if s.round==s.horizon else cap*s.budget)
+        return bank,dict(lo_dollar=lo,hi_dollar=hi,cap_hold=hold,center=center,cap_fraction=cap,
+                         uncertainty=uncertainty,confidence=confidence,unlock_strength=strength,quantiles=qs)
+
+    def objective(self,ev,action,s,region):
+        penalty=0. if action.price is None else self.regularization*region['uncertainty']*((action.price-region['center'])/s.budget)**2
+        return ev-penalty,penalty
+
+
 class ResponseBelief:
     """Within-episode public response model. All constants are declared, unfitted assumptions.
 
     A reference-price anchor is a structural prior, not an external cost prior.
     Non-walk likelihood updates the joint patience posterior on every response.
     """
-    def __init__(self,online=True,language='none',hazard='dynamic'):
+    def __init__(self,online=True,language='none',hazard='dynamic',tempered=False):
         grid=[x for x in itertools.product((.5,.7,.9,1.1,1.3,1.6),(.3,.5,.7,.9,1.1),(.5,1.,2.),(.5,1.,2.)) if x[1]<=x[0]]
         self.grid=np.asarray(grid);self.weights=np.full(len(grid),1/len(grid))
         self.initial=self.weights.copy();self.online=online;self.hazard=hazard
         self.alpha=self.beta=1.5;self.observations=0;self.anchored=False
+        # Declared structural constants, never fitted on replay outcomes.
+        self.tempered=tempered;self.refusal_surprise=0.;self.gamma=2.
+        self.last_verbal_ask=None;self.verbal_observations=0
+
+    def readiness(self,r,T):
+        if not self.tempered:return 1.
+        early=.25 if r==1 else .5 if r==2 else 1.
+        release=.5 if r==T else 1.
+        return float(np.clip(early*math.exp(-self.gamma*release*self.refusal_surprise),.10,1.))
 
     @property
     def rho(self):return self.alpha/(self.alpha+self.beta)
@@ -164,7 +295,7 @@ class ResponseBelief:
 
     def per_particle(self,x,r,T,previous):
         x=np.asarray(x)[...,None];threshold=self.aspiration(r,T);u=(r-1)/max(1,T-1)
-        accept=sigmoid((x-threshold)/.065)
+        accept=sigmoid((x-threshold)/.065)*self.readiness(r,T)
         no_move=False if previous is None else x-np.asarray(previous)[...,None]<.01-1e-9
         hazard=np.clip(self.grid[:,3]*(.015+.10*u*u+.10*np.asarray(no_move)+.18*np.clip(threshold-x,0,.8)),.005,.65)
         rem=1-accept;walk=rem*hazard;counter=(rem-walk)*self.rho;reject=(rem-walk)*(1-self.rho)
@@ -175,6 +306,7 @@ class ResponseBelief:
         probs,mean=self.per_particle(offer/budget,r,T,previous/budget if previous is not None else None)
         outcome={'offer':'counter','walk_away':'walk'}.get(response['action'],response['action'])
         if outcome not in probs:return
+        predicted_before=float(self.weights@probs['accept'])
         likelihood=probs[outcome].copy();price=response.get('price')
         if outcome=='counter' and isinstance(price,(int,float)) and math.isfinite(price):
             likelihood*=np.exp(-.5*((price/budget-mean)/.18)**2)+1e-6
@@ -184,6 +316,31 @@ class ResponseBelief:
         self.weights*=np.maximum(likelihood,1e-12);self.weights/=self.weights.sum();self.observations+=1
         if outcome=='counter':self.alpha+=1
         elif outcome=='reject':self.beta+=1
+        if self.tempered and outcome!='accept':self.refusal_surprise+=predicted_before
+        if reading:self.observe_verbal(reading,r,T,budget)
+
+    def observe_verbal(self,reading,r,T,budget):
+        """Validated public claims are noisy evidence, never a private cost floor."""
+        if not self.online or not reading.get('usable'):return
+        price=reading.get('mentioned_price');role=reading.get('price_role')
+        if role=='verbal_counter_ask':
+            self.last_verbal_ask=price
+            # One-sided soft upper bound: all lower aspirations remain plausible.
+            likelihood=np.exp(-.5*(np.maximum(0,self.aspiration(r,T)-price/budget)/.25)**2)
+        elif role=='floor_claim':
+            # An inflated claim: broad, weak mixture; no hard lower bound.
+            likelihood=.8+.2*np.exp(-.5*((self.grid[:,1]-(price/budget-.15))/.35)**2)
+        else:return
+        self.weights*=np.maximum(likelihood,1e-12);self.weights/=self.weights.sum()
+        self.verbal_observations+=1
+
+    def quantile(self,q):
+        order=np.argsort(self.grid[:,1]);i=min(int(np.searchsorted(np.cumsum(self.weights[order]),q)),len(order)-1)
+        return float(self.grid[order[i],1])
+
+    def uncertainty(self):
+        entropy=lambda w:float(-np.sum(w*np.log(np.maximum(w,1e-15))))
+        return float(np.clip(entropy(self.weights)/max(entropy(self.initial),1e-12),0,1))
 
     def predict(self,a,s):
         if a.kind=='accept':return dict(accept=1.,counter=0.,reject=0.,walk=0.,counter_mean=None)
@@ -224,7 +381,9 @@ class ResponseBelief:
     def summary(self):
         return dict(observations=self.observations,rho=self.rho,alpha=self.alpha,beta=self.beta,
                     entropy=float(-np.sum(self.weights*np.log(np.maximum(self.weights,1e-15)))),
-                    aspiration_end=float(self.weights@self.grid[:,1]),patience_multiplier=float(self.weights@self.grid[:,3]))
+                    aspiration_end=float(self.weights@self.grid[:,1]),patience_multiplier=float(self.weights@self.grid[:,3]),
+                    tempered=self.tempered,refusal_surprise=self.refusal_surprise,
+                    verbal_observations=self.verbal_observations,last_verbal_ask=self.last_verbal_ask)
 
     def proposal_summary(self,s):
         """Read-only posterior summaries in dollars; no language extraction or private labels."""

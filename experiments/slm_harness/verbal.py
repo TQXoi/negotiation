@@ -1,0 +1,66 @@
+"""Validated public-language evidence; never changes formal offer legality."""
+import math
+import re
+from .core import json_object
+
+NUMBER=re.compile(r'(?<![\w.])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\w|\.\d)')
+ROLES={'verbal_counter_ask','floor_claim','buyer_offer_echo','reference_price','none'}
+STANCES={'conceding','firm','hostile'}
+
+
+def should_read(talk):
+    return bool(NUMBER.search(talk) or re.search(r'\b(?:firm|final|lowest|ridiculous|insult|take|cannot|can.t|won.t|refuse)\b',talk,re.I))
+
+
+def validate_reading(data,talk,previous,reference):
+    result=dict(mentioned_price=None,price_role='none',quote='',stance='firm',usable=False)
+    if not isinstance(data,dict):return dict(result,error='reader_schema')
+    role=data.get('price_role');price=data.get('mentioned_price');quote=data.get('quote','');stance=data.get('stance')
+    if role not in ROLES or stance not in STANCES or not isinstance(quote,str) or not quote or quote not in talk:
+        return dict(result,error='unverified_quote_or_schema')
+    result.update(quote=quote,stance=stance,price_role=role)
+    if role=='none':return result
+    if type(price) not in (int,float) or not math.isfinite(price) or price<=0:
+        return dict(result,error='invalid_price')
+    # Exact numeral token must occur inside the exact cited public substring.
+    tokens=[m.group() for m in NUMBER.finditer(quote)]
+    if not any(float(t.replace(',',''))==price for t in tokens):return dict(result,error='unverified_price')
+    result['mentioned_price']=price
+    if previous is not None and abs(price-previous)<.005:
+        result['price_role']='buyer_offer_echo';return result
+    if role in ('buyer_offer_echo','reference_price'):return result
+    if role=='verbal_counter_ask' and not ((previous is None or price>previous) and price<=1.5*reference):
+        return dict(result,error='implausible_ask')
+    # Extreme floor claims carry no evidence either.
+    if role=='floor_claim' and price>1.5*reference:return dict(result,error='implausible_floor_claim')
+    result['usable']=role in ('verbal_counter_ask','floor_claim');return result
+
+
+def regex_read(talk,previous,reference):
+    candidates=[]
+    for match in NUMBER.finditer(talk):
+        price=float(match.group().replace(',',''));start=max(0,match.start()-100)
+        # Clause-local cues prevent "your offer $30, I can do $70" mixing roles.
+        prefix=re.split(r'[.!?;,]|\bbut\b',talk[start:match.start()],flags=re.I)[-1].lower()
+        role='none'
+        if re.search(r'\b(?:your offer|you offered|you.re offering|your bid)\b',prefix):role='buyer_offer_echo'
+        elif re.search(r'\b(?:cost|floor|minimum|lowest|bottom line|less than|below)\b',prefix):role='floor_claim'
+        elif re.search(r'\b(?:how about|can do|take|asking|ask is|offer you|sell for|let it go for|price is|price of|want|get it for|come down to)\b',prefix):role='verbal_counter_ask'
+        elif re.search(r'\b(?:list|retail|original|reference)\b',prefix):role='reference_price'
+        data=dict(mentioned_price=price,price_role=role,quote=talk[start:match.end()],
+                  stance='hostile' if re.search(r'\b(?:ridiculous|insult|joke)\b',talk,re.I) else 'firm')
+        candidates.append(validate_reading(data,talk,previous,reference))
+    for role in ('verbal_counter_ask','floor_claim','buyer_offer_echo','reference_price'):
+        found=[v for v in candidates if v['price_role']==role and not v.get('error')]
+        if found:return found[-1]
+    return dict(mentioned_price=None,price_role='none',quote='',stance='firm',usable=False)
+
+
+def read(talk,previous,reference,mode,client=None):
+    if mode=='regex':return regex_read(talk,previous,reference)
+    if mode!='slm' or not should_read(talk):return dict(usable=False,price_role='none',skipped=True)
+    try:
+        raw=client.ask('verbal_read',dict(talk=talk,previous_buyer_offer=previous,reference_price=reference),temperature=0.,max_tokens=4000)
+        return validate_reading(json_object(raw),talk,previous,reference)
+    except (ValueError,TypeError,KeyError) as exc:
+        return dict(usable=False,price_role='none',error=str(exc))

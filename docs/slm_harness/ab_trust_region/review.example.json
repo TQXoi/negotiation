@@ -1,0 +1,7 @@
+{
+  "git_commit": "REPLACE_AFTER_HUMAN_REVIEW",
+  "approved_stages": [],
+  "offline_evidence": "runs/slm_harness/ab_fusion_20261206/offline/offline_audit.json",
+  "dev16_evidence": "runs/slm_harness/ab_fusion_20261206",
+  "note": "Template only, not authorization. Current calibration gate has failed."
+}

@@ -13,7 +13,7 @@ import subprocess
 import time
 from .data import ROOT,atomic_json,immutable_json,source_hashes,split_plan
 from .formal import NARRATOR_MODES,execute
-from .agent import ARMS,P0_ARMS
+from .agent import ARMS,P0_ARMS,FUSION_ARMS,DETERMINISTIC_ARMS
 from .runner import run_lock,verify_servers
 from .transport import Ledger,Limits,digest
 
@@ -22,7 +22,7 @@ def now():return datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(timespec='sec
 
 
 def model_queues(jobs):
-    return {m:iter([j for j in jobs if j['model']==m]) for m in ('buyer','buyer30')}
+    return {m:iter([j for j in jobs if j['model']==m]) for m in dict.fromkeys(j['model'] for j in jobs)}
 
 
 def classify_record(record):
@@ -69,7 +69,8 @@ def git_revision(require_clean=False):
 
 
 def plan(config,stage=None):
-    if config.get('protocol')!='slm_dev78_v1':raise ValueError('Use the reviewed Dev78 protocol; old campaigns are archived')
+    if config.get('protocol') not in ('slm_dev78_v1','slm_ab_fusion_v1'):raise ValueError('Unknown formal protocol')
+    fusion=config['protocol']=='slm_ab_fusion_v1'
     names=[stage] if stage else list(config['stages']);all_jobs=[];rows={};splits={}
     revision=git_revision()
     for name in names:
@@ -79,16 +80,18 @@ def plan(config,stage=None):
             rows[str(row['item_id'])]=row
             for persona in config['personas']:
                 for arm in spec['arms']:
-                    if arm not in set(ARMS)|set(P0_ARMS):raise ValueError('Unknown arm '+arm)
-                    for model in ('buyer','buyer30'):
+                    if arm not in (FUSION_ARMS if fusion else set(ARMS)|set(P0_ARMS)):raise ValueError('Unknown arm '+arm)
+                    models=('deterministic_buyer',) if fusion and arm in DETERMINISTIC_ARMS else ('buyer','buyer30')
+                    for model in models:
                         for rollout in range(spec['rollouts']):
-                            for mode in (NARRATOR_MODES if name=='narrator' else [config.get('narrator_mode')]):
+                            modes=['natural_v2' if arm=='ab_slm_full' else 'minimal'] if fusion else (NARRATOR_MODES if name=='narrator' else [config.get('narrator_mode')])
+                            for mode in modes:
                                 j=dict(stage=name,item=str(row['item_id']),persona=persona,rollout=rollout,arm=arm,model=model,narrator_mode=mode)
                                 j['job_id']=digest(j)[:20];all_jobs.append(j)
     # Complete Direct then OG before the harness arms within each rollout.
-    order={name:i for i,name in enumerate([*ARMS,*P0_ARMS])}
+    order={name:i for i,name in enumerate(FUSION_ARMS if fusion else [*ARMS,*P0_ARMS])}
     all_jobs.sort(key=lambda j:(j['rollout'],j['stage'],order[j['arm']],j['item'],j['persona'],str(j['narrator_mode']),j['model']))
-    namespace=digest(dict(git_commit=revision,protocol=config['protocol'],narrator=config.get('narrator_mode'),counter_option=config.get('counter_option')))
+    namespace=digest(dict(git_commit=revision,protocol=config['protocol'],configuration=config))
     return dict(schema=2,protocol=config['protocol'],git_commit=revision,cache_namespace=namespace,
                 config=config,stages=names,splits=splits,jobs=all_jobs,source_hashes=source_hashes(),
                 fairness='Paired items and rollouts; shared locked narrator except Direct; logical compute reported separately.'),rows
@@ -120,6 +123,13 @@ def apply_review(config,path,stage):
     decision=json.loads(Path(path).read_text())
     if decision.get('git_commit')!=git_revision(require_clean=True):raise ValueError('Review must name the exact clean Git commit')
     if stage not in decision.get('approved_stages',[]):raise ValueError('This stage has not been approved')
+    if config.get('protocol')=='slm_ab_fusion_v1':
+        from .fusion_audit import validate_offline_gate
+        validate_offline_gate(decision.get('offline_evidence'),decision['git_commit'])
+        if stage=='dev62':
+            from .pipeline import validate_dev16_gate
+            validate_dev16_gate(decision.get('dev16_evidence'),decision['git_commit'])
+        return config
     if stage!='narrator':
         mode=decision.get('narrator_mode')
         if mode not in NARRATOR_MODES:raise ValueError('Review must lock one narrator mode')
@@ -133,8 +143,10 @@ def apply_review(config,path,stage):
 
 
 def protect_archive(out):
-    old=(ROOT/'runs/slm_harness/rlvr_20261204').resolve();target=Path(out).resolve()
-    if target==old or old in target.parents:raise ValueError('Dev16 archive is read-only')
+    target=Path(out).resolve()
+    for name in ('rlvr_20261204','dev78_20261205'):
+        old=(ROOT/'runs/slm_harness'/name).resolve()
+        if target==old or old in target.parents:raise ValueError('Historical archive is read-only')
 
 
 def run(config_path,out,stage,rollouts=1,review=None):
@@ -184,7 +196,11 @@ def run(config_path,out,stage,rollouts=1,review=None):
             with ThreadPoolExecutor(max_workers=2) as pool:
                 def submit(model):
                     j=None if (out/'STOP').exists() or (out.parent/'STOP').exists() else next(queues[model],None)
-                    if j:active[pool.submit(execute,j,rows[j['item']],config,ledger,ownership)]=j
+                    if j:
+                        if config.get('protocol')=='slm_ab_fusion_v1' and j['arm']=='a_cap':
+                            from .fusion_audit import reuse_a_cap
+                            active[pool.submit(reuse_a_cap,j,config)]=j
+                        else:active[pool.submit(execute,j,rows[j['item']],config,ledger,ownership)]=j
                 for model in queues:submit(model)
                 status('running')
                 while active:
@@ -214,13 +230,14 @@ def run(config_path,out,stage,rollouts=1,review=None):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--config',default='experiments/slm_harness/configs/dev78.json')
-    p.add_argument('--out',default='runs/slm_harness/dev78_20261205')
+    p.add_argument('--config',default='experiments/slm_harness/configs/ab_fusion.json')
+    p.add_argument('--out',default='runs/slm_harness/ab_fusion_20261206')
     p.add_argument('--stage',required=True,choices=['narrator','planner','dev16','dev62'])
     p.add_argument('--rollouts',type=int,default=1,help='Cumulative prefix; 2 resumes and adds rollout 2')
     p.add_argument('--execute',action='store_true');p.add_argument('--plan-only',action='store_true')
     p.add_argument('--review',help='Explicit review decision tied to the clean commit')
     a=p.parse_args()
+    protect_archive(a.out)
     if not a.execute or a.plan_only:
         m,_=plan(json.loads(Path(a.config).read_text()),a.stage)
         selected=[j for j in m['jobs'] if j['rollout']<a.rollouts]

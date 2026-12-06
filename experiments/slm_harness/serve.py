@@ -143,8 +143,8 @@ def serve(config,out,python,gpus=(2,0)):
 def main():
     import argparse
     from .campaign import apply_review
-    p=argparse.ArgumentParser();p.add_argument('--config',default='experiments/slm_harness/configs/dev78.json')
-    p.add_argument('--out',default='runs/slm_harness/dev78_20261205');p.add_argument('--stage',required=True)
+    p=argparse.ArgumentParser();p.add_argument('--config',default='experiments/slm_harness/configs/ab_fusion.json')
+    p.add_argument('--out',default='runs/slm_harness/ab_fusion_20261206');p.add_argument('--stage',required=True)
     p.add_argument('--gpus',help='Three explicitly selected idle GPUs, in buyer,seller,buyer30 order')
     p.add_argument('--review');p.add_argument('--execute',action='store_true');a=p.parse_args()
     config=json.loads(Path(a.config).read_text())

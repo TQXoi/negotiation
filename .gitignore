@@ -138,3 +138,6 @@ CaSiNo_Env/data/casino/casino_train.json
 /docs/reports/**/results.json
 /docs/reports/**/pdf_validation.json
 /docs/reports/slm_harness_dev78/
+
+# Pre-existing generated Dev78 report bundle remains local and unchanged.
+/docs/reports/2026-12-06_slm_harness_dev78/

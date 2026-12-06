@@ -110,6 +110,13 @@ def plot_results(result,dest):
 
 
 def write(out,destination,pdf=False):
+    from .campaign import protect_archive
+    protect_archive(destination)
+    for stage in ('dev16','dev62'):
+        manifest=Path(out)/stage/'manifest.json'
+        if manifest.exists() and json.loads(manifest.read_text()).get('protocol')=='slm_ab_fusion_v1':
+            from .fusion_report import write as write_fusion
+            return write_fusion(out,destination,pdf)
     result=summarize(out);dest=Path(destination);dest.mkdir(parents=True,exist_ok=True);atomic_json(dest/'results.json',result)
     plot_results(result,dest)
     lines=['# SLM Harness Dev62 / Dev78 评测报告','',result['note'],'','只有实际落盘的记录会进入表格；缺失单元不填零。First-128 未参与本阶段。','']
@@ -130,19 +137,23 @@ def write(out,destination,pdf=False):
     lines+=['## P0 话术与单因素实验',''];table(result['p0'],['stage','model','persona','arm','narrator_mode','completed','reward','deal_rate','narrator_fallback_rate'])
     lines+=['## 解释边界','','四分类探针与逐响应原始/监管日志请对照 probes/summary.json 与 responses/。探针 regret 只衡量即时接受收益，不代表整局多步策略最优性。分品类、分成本带统计保存在 results.json 的 diagnostics。正式选型需人工结合完整 Dev62 配对区间审阅；程序不会自动批准 First-128。']
     source=dest/'REPORT_CN.md';source.write_text('\n'.join(lines)+'\n')
-    if pdf:
-        from markdown_it import MarkdownIt
-        from weasyprint import HTML
-        import pymupdf
-        rendered=MarkdownIt('commonmark').enable('table').render(source.read_text())
-        font=Path('/tmp/bpg-NotoSansCJKsc-Regular.otf')
-        css='@page {size:A4 landscape;margin:15mm;}body{font-family:sans-serif;font-size:9pt;} table{border-collapse:collapse;width:100%;font-size:7pt;}td,th{border:1px solid #ccc;padding:4px;overflow-wrap:anywhere;}thead{display:table-header-group}tr{break-inside:avoid}h2{break-before:page}'
-        if font.exists():css+=f'@font-face{{font-family:CJK;src:url("{font.as_uri()}")}}body{{font-family:CJK}}'
-        path=dest/'REPORT_CN.pdf';HTML(string='<style>'+css+'</style>'+rendered,base_url=str(dest.resolve())).write_pdf(path)
-        doc=pymupdf.open(path);text=''.join(p.get_text() for p in doc)
-        if not text.strip():raise ValueError('Empty PDF')
-        atomic_json(dest/'pdf_validation.json',dict(pages=len(doc),text_characters=len(text),bytes=path.stat().st_size))
+    if pdf:export_pdf(source,dest/'REPORT_CN.pdf')
     return result
+
+
+def export_pdf(source,path):
+    from markdown_it import MarkdownIt
+    from weasyprint import HTML
+    import pymupdf
+    source=Path(source);path=Path(path)
+    rendered=MarkdownIt('commonmark').enable('table').render(source.read_text())
+    font=Path('/tmp/bpg-NotoSansCJKsc-Regular.otf')
+    css='@page {size:A4 landscape;margin:15mm;}body{font-family:sans-serif;font-size:10pt;line-height:1.5;}img{max-width:100%}table{border-collapse:collapse;width:100%;font-size:7pt;}td,th{border:1px solid #ccc;padding:4px;overflow-wrap:anywhere;}thead{display:table-header-group}tr{break-inside:avoid}h1,h2,h3{break-after:avoid}h2{margin-top:8mm;}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8pt;}'
+    if font.exists():css+=f'@font-face{{font-family:CJK;src:url("{font.as_uri()}")}}body{{font-family:CJK}}'
+    HTML(string='<style>'+css+'</style>'+rendered,base_url=str(source.parent.resolve())).write_pdf(path)
+    doc=pymupdf.open(path);text=''.join(page.get_text() for page in doc)
+    if not text.strip():raise ValueError('Empty PDF')
+    atomic_json(path.parent/'pdf_validation.json',dict(pages=len(doc),text_characters=len(text),bytes=path.stat().st_size))
 
 
 def main():
