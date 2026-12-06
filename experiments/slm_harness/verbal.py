@@ -37,8 +37,9 @@ def validate_reading(data,talk,previous,reference):
     if price not in public_numbers or not any(float(t.replace(',',''))==price for t in tokens):return dict(result,error='unverified_price')
     result['mentioned_price']=price
     if previous is not None and abs(price-previous)<.005:
-        result['price_role']='buyer_offer_echo';return result
-    if role in ('buyer_offer_echo','reference_price'):return result
+        result['price_role']='buyer_offer_echo';result['stance_usable']=True;return result
+    if role in ('buyer_offer_echo','reference_price'):
+        result['stance_usable']=True;return result
     if role=='verbal_counter_ask' and not ((previous is None or price>previous) and price<=1.5*reference):
         return dict(result,error='implausible_ask')
     # Extreme floor claims carry no evidence either.

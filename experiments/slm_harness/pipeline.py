@@ -91,7 +91,7 @@ def fusion_health(records):
             reward=sum(r['episode']['reward'] for r in rows)/len(rows)
             details[arm+'/'+model]=dict(turns_r2plus=len(turns),material_adjustment_rate_r2plus=rate,
                 adjustment_counts_r2plus=directions,adjustment_rates_r2plus={d:n/len(turns) if turns else 0. for d,n in directions.items()},
-                reward=reward,activity_pass=bool(turns and rate>=.25),reward_pass=baseline is not None and reward>=baseline)
+                reward=reward,activity_pass=bool(turns and rate>=.15),reward_pass=baseline is not None and reward>=baseline)
     failure=sum(bool(t.get('proposal_parse_error')) for t in proposal)/len(proposal) if proposal else None
     narrator_pass=len(narrators)==2 and all(v['fallback_rate'] is not None and v['fallback_rate']<=.35 for v in narrators.values())
     engineering=forced_walks==0 and failure is not None and failure<.02 and narrator_pass

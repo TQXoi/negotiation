@@ -74,7 +74,7 @@ insulting/regex预测接受率 <6%：True。
 |A-cap复用|468对验证，0买方新调用|
 |旧Dev78归档|15675文件；unchanged=True；大小/纳秒mtime核对，非全目录内容hash|
 |新矩阵|5616记录，468复用，5148新局待审批|
-|pytest|129项通过；passed=True，returncode=0；日志见offline/pytest.txt|
+|pytest|138项通过；passed=True，returncode=0；日志见offline/pytest.txt|
 
 测试覆盖受控JSON恢复、无价格立场、同价SELL保留立场、无重复更新、全状态reset、过期口头价、R1锚定、顺风下调、解锁续演、规格/预算安全、裸DEAL/Markdown恢复、12槽与R2+健康门禁、全八臂假客户端环境集成。
 
@@ -103,6 +103,8 @@ insulting/regex预测接受率 <6%：True。
 ## Belief：价格和立场是两类证据
 
 `verbal.py` 按句号、逗号、冒号、破折号和 but 分句。先判买方报价复述，再判明确反价，随后底价声称和参考价；支持 meet at / aim for / accept / settle for 等常见表达。没有数字时也可提取 hostile/conceding，其他为 firm。引文必须是公开 Talk 的非空原文子串；金额必须在引文中出现且不是百分比。SLM 路径也会读取这些立场词，失败只丢弃，不切换 regex。
+
+本轮补充审阅修正（基于8997446）：经原文与数值验证的买方报价复述和参考价，仍保留 `stance_usable=True`，价格 `usable=False`；Dev16核心槽R2+活跃度门槛按操作者要求从25%改为15%，避免稳健贴近骨架被误拦截，其他门禁保持原要求。
 
 `usable` 只代表价格证据可用，`stance_usable` 代表立场可用。同价正式 SELL 已经更新过价格时，仅关闭 `usable`，保留立场。这避免价格重复加权，也避免把有效敌意信号一起丢弃。
 
@@ -171,7 +173,7 @@ readiness = clip(early * exp(-2 * release * refusal_surprise) * stance_term, .03
 
 当前同版源码离线结果：历史最大误差0；R2+ insulting预测4.0585%，实际1.5152%，Brier .670159→.566604，即时regret .006186不变；neutral/begging的Brier同样降低、regret不变。**离线 gate_pass=true**。这不意味着已完全校准，更不证明整局收益变好；三次/动作探针不足以估计多步regret。完整双口径三模型表见配套 REPORT_CN.md 与最新 offline_audit.json。
 
-未来 Dev16：非A-cap被迫退出为0；30B提议解析失败率<2%；报告 natural_v2 与 verbal_slm 失败率，任一自然表达槽回退率>35%即拦截。R2+ 上四个核心槽（AB-action、AB-num、SLM-read9B/30B）各自实质偏离率≥25%，并报告上下调与动作类型变化占比。四个核心槽至少一个reward≥A-cap即可通过收益底线；全部12槽必须有相同任务键且完整完成。高层proposal/full单臂低分不会单独拖死门禁，但不能隐藏或自动剪枝。
+未来 Dev16：非A-cap被迫退出为0；30B提议解析失败率<2%；报告 natural_v2 与 verbal_slm 失败率，任一自然表达槽回退率>35%即拦截。R2+ 上四个核心槽（AB-action、AB-num、SLM-read9B/30B）各自实质偏离率≥15%，并报告上下调与动作类型变化占比。四个核心槽至少一个reward≥A-cap即可通过收益底线；全部12槽必须有相同任务键且完整完成。高层proposal/full单臂低分不会单独拖死门禁，但不能隐藏或自动剪枝。
 
 Dev16完成后停下，操作者审阅实际结果再单独批准Dev62；即使旧审批文件同时列了两阶段，pipeline也不自动串行推进，不生成替代人工决策的effective_review。真正剪枝会改变配置和审计条件，需另一次明确审阅，本轮不替用户选。
 

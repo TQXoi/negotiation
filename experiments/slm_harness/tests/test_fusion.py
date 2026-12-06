@@ -280,6 +280,44 @@ def test_regex_em_dash_counter_ask_and_hostile_stance():
     assert not r['stance_usable']
 
 
+@pytest.mark.parametrize('role,price,previous,expected',[
+    ('verbal_counter_ask',30,30,'buyer_offer_echo'),
+    ('buyer_offer_echo',30,25,'buyer_offer_echo'),
+    ('reference_price',125,30,'reference_price'),
+])
+@pytest.mark.parametrize('stance,cue',[('hostile','Ridiculous'),('conceding','I can work with you')])
+def test_slm_echo_and_reference_preserve_stance_without_price_evidence(role,price,previous,expected,stance,cue):
+    from experiments.slm_harness.verbal import read
+    talk=f'{cue}. You mentioned ${price}.'
+    data=dict(price_role=role,mentioned_price=price,quote=talk,stance=stance)
+    class Client:
+        def ask(self,*args,**kwargs):return json.dumps(data)
+    result=read(talk,previous,125,'slm',Client())
+    assert not result.get('error') and result['price_role']==expected
+    assert result['stance']==stance and result['stance_usable'] and not result['usable']
+    belief=ResponseBelief(tempered=True)
+    belief.observe_verbal(result,2,6,100)
+    assert belief.hostile_count==int(stance=='hostile')
+    assert belief.conceding_count==int(stance=='conceding')
+    assert belief.last_verbal_ask is None and belief.verbal_observations==0
+
+
+@pytest.mark.parametrize('adjusted,passed',[(14,False),(15,True),(20,True)])
+def test_core_activity_gate_uses_fifteen_percent_r2plus(adjusted,passed):
+    from experiments.slm_harness.pipeline import fusion_health
+    records=health_records()
+    row=next(r for r in records if r['job']['arm']=='ab_trust_num')
+    row['episode']['framework_trace']=[dict(round=2,material_adjustment=i<adjusted,
+        adjustment_direction='lower' if i<adjusted else 'same') for i in range(100)]
+    # Forced R1 anchoring must not change the R2+ denominator.
+    row['episode']['framework_trace'].append(dict(round=1,material_adjustment=False,adjustment_direction='same'))
+    result=fusion_health(records)
+    arm=result['arms']['ab_trust_num/deterministic_buyer']
+    assert arm['material_adjustment_rate_r2plus']==pytest.approx(adjusted/100)
+    assert arm['activity_pass'] is passed and result['activity_gate_pass'] is passed
+    assert result['gate_pass'] is passed
+
+
 def test_hostile_stance_reduces_readiness_without_hurting_neutral():
     neutral=ResponseBelief(tempered=True);hostile=ResponseBelief(tempered=True)
     for b in (neutral,hostile):b.anchor(125,100)

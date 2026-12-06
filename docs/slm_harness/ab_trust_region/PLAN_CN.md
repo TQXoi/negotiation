@@ -14,6 +14,8 @@
 
 `verbal.py` 按句号、逗号、冒号、破折号和 but 分句。先判买方报价复述，再判明确反价，随后底价声称和参考价；支持 meet at / aim for / accept / settle for 等常见表达。没有数字时也可提取 hostile/conceding，其他为 firm。引文必须是公开 Talk 的非空原文子串；金额必须在引文中出现且不是百分比。SLM 路径也会读取这些立场词，失败只丢弃，不切换 regex。
 
+本轮补充审阅修正（基于8997446）：经原文与数值验证的买方报价复述和参考价，仍保留 `stance_usable=True`，价格 `usable=False`；Dev16核心槽R2+活跃度门槛按操作者要求从25%改为15%，避免稳健贴近骨架被误拦截，其他门禁保持原要求。
+
 `usable` 只代表价格证据可用，`stance_usable` 代表立场可用。同价正式 SELL 已经更新过价格时，仅关闭 `usable`，保留立场。这避免价格重复加权，也避免把有效敌意信号一起丢弃。
 
 终局阈值网格从 `.3/.5/.7/.9/1.1` 改为 `.3,.4,.5,.6,.7,.8,.9,1.0,1.1`，保留 `end<=start`，共 378 粒子。公开 L/B 的锚定仍是结构 prior。对固定 probe 的 baseline 从冻结 `3741d8f` 加载原预测器，并核验源码 SHA256；不能用新网格冒充历史 baseline。
@@ -81,7 +83,7 @@ readiness = clip(early * exp(-2 * release * refusal_surprise) * stance_term, .03
 
 当前同版源码离线结果：历史最大误差0；R2+ insulting预测4.0585%，实际1.5152%，Brier .670159→.566604，即时regret .006186不变；neutral/begging的Brier同样降低、regret不变。**离线 gate_pass=true**。这不意味着已完全校准，更不证明整局收益变好；三次/动作探针不足以估计多步regret。完整双口径三模型表见配套 REPORT_CN.md 与最新 offline_audit.json。
 
-未来 Dev16：非A-cap被迫退出为0；30B提议解析失败率<2%；报告 natural_v2 与 verbal_slm 失败率，任一自然表达槽回退率>35%即拦截。R2+ 上四个核心槽（AB-action、AB-num、SLM-read9B/30B）各自实质偏离率≥25%，并报告上下调与动作类型变化占比。四个核心槽至少一个reward≥A-cap即可通过收益底线；全部12槽必须有相同任务键且完整完成。高层proposal/full单臂低分不会单独拖死门禁，但不能隐藏或自动剪枝。
+未来 Dev16：非A-cap被迫退出为0；30B提议解析失败率<2%；报告 natural_v2 与 verbal_slm 失败率，任一自然表达槽回退率>35%即拦截。R2+ 上四个核心槽（AB-action、AB-num、SLM-read9B/30B）各自实质偏离率≥15%，并报告上下调与动作类型变化占比。四个核心槽至少一个reward≥A-cap即可通过收益底线；全部12槽必须有相同任务键且完整完成。高层proposal/full单臂低分不会单独拖死门禁，但不能隐藏或自动剪枝。
 
 Dev16完成后停下，操作者审阅实际结果再单独批准Dev62；即使旧审批文件同时列了两阶段，pipeline也不自动串行推进，不生成替代人工决策的effective_review。真正剪枝会改变配置和审计条件，需另一次明确审阅，本轮不替用户选。
 
