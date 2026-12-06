@@ -1,3 +1,5 @@
+> 当前接口版本已更新为 parser_v3：参见 [接口修复与回放报告](PARSER_V3_REVIEW_CN.md)。本文下方保留 AB 机制设计；旧 `ab_fusion_20261206` 已冻结只读，新离线与重跑输出为 `runs/slm_harness/ab_fusion_v2_20261206/`。所有结构常数、八臂十二槽、商品与 rollout 设置保持不变。
+
 # AB-TrustRegion：2026-12-06 审阅后的机制修复与八臂计划
 
 状态：仅完成代码和零 GPU 离线复验，未启动任何模型服务或 Dev16/Dev62/First-128 推理。最新要求原文保存在 [REVIEW_INSTRUCTIONS_20261206.md](REVIEW_INSTRUCTIONS_20261206.md)，最初建议在 `USER_REQUEST.md`。本次从 `feat/ab-trust-region` 的 `93a990d` 原地修改；旧 Dev78、`active_code/` 与 SimpleEnv 历史数据保持只读。

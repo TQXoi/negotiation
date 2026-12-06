@@ -144,7 +144,7 @@ def apply_review(config,path,stage):
 
 def protect_archive(out):
     target=Path(out).resolve()
-    for name in ('rlvr_20261204','dev78_20261205'):
+    for name in ('rlvr_20261204','dev78_20261205','ab_fusion_20261206'):
         old=(ROOT/'runs/slm_harness'/name).resolve()
         if target==old or old in target.parents:raise ValueError('Historical archive is read-only')
 
@@ -231,7 +231,7 @@ def run(config_path,out,stage,rollouts=1,review=None):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--config',default='experiments/slm_harness/configs/ab_fusion.json')
-    p.add_argument('--out',default='runs/slm_harness/ab_fusion_20261206')
+    p.add_argument('--out',default='runs/slm_harness/ab_fusion_v2_20261206')
     p.add_argument('--stage',required=True,choices=['narrator','planner','dev16','dev62'])
     p.add_argument('--rollouts',type=int,default=1,help='Cumulative prefix; 2 resumes and adds rollout 2')
     p.add_argument('--execute',action='store_true');p.add_argument('--plan-only',action='store_true')

@@ -112,5 +112,5 @@
   "narrator_mode": "minimal",
   "counter_option": true,
   "archive": "runs/slm_harness/dev78_20261205",
-  "mechanism_revision": "review_20261206_stance_bidirectional_v2"
+  "mechanism_revision": "review_20261206_parser_v3"
 }

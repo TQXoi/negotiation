@@ -20,15 +20,29 @@ def should_read(talk):
                 or re.search(r'\b(?:firm|final|lowest|take|cannot|can.t|won.t|refuse)\b',talk,re.I))
 
 
+def normalize_quote_text(s):
+    """Only typography and whitespace equivalence; never fuzzy/semantic matching."""
+    return re.sub(r'\s+',' ',s.translate(str.maketrans({
+        '\u2019':"'",'\u2018':"'",'\u201c':'"','\u201d':'"',
+        '\u2014':'-','\u2013':'-','\u2026':'...'}))).strip()
+
+
 def validate_reading(data,talk,previous,reference):
     result=dict(mentioned_price=None,price_role='none',quote='',stance='firm',usable=False,stance_usable=False)
-    if not isinstance(data,dict):return dict(result,error='reader_schema')
+    if not isinstance(data,dict):return dict(result,error='unverified_quote_or_schema')
     role=data.get('price_role');price=data.get('mentioned_price');quote=data.get('quote','');stance=data.get('stance')
-    if role not in ROLES or stance not in STANCES or not isinstance(quote,str) or not quote or quote not in talk:
+    if not isinstance(stance,str) or stance not in STANCES or not isinstance(quote,str) or not normalize_quote_text(quote) or normalize_quote_text(quote) not in normalize_quote_text(talk):
         return dict(result,error='unverified_quote_or_schema')
-    result.update(quote=quote,stance=stance,price_role=role)
-    if role=='none':
-        result['stance_usable']=True;return result
+    # Once public stance evidence is verified, a bad price must not erase it.
+    result.update(quote=quote,stance=stance,stance_usable=True)
+    valid_role=isinstance(role,str) and role in ROLES
+    if price is None:
+        if valid_role:result['price_role']=role
+        else:result['price_note']='coerced_non_price_role'
+        return result
+    if not valid_role:return dict(result,error='invalid_price_role')
+    result['price_role']=role
+    if role=='none':return result
     if type(price) not in (int,float) or not math.isfinite(price) or price<=0:
         return dict(result,error='invalid_price')
     # Exact numeral token must occur inside the exact cited public substring.
@@ -36,14 +50,15 @@ def validate_reading(data,talk,previous,reference):
     public_numbers=[float(m.group().replace(',','')) for m in price_tokens(talk)]
     if price not in public_numbers or not any(float(t.replace(',',''))==price for t in tokens):return dict(result,error='unverified_price')
     result['mentioned_price']=price
-    if previous is not None and abs(price-previous)<.005:
-        result['price_role']='buyer_offer_echo';result['stance_usable']=True;return result
-    if role in ('buyer_offer_echo','reference_price'):
-        result['stance_usable']=True;return result
+    is_exact_echo=previous is not None and abs(price-previous)<.005
+    is_rounded_echo=previous is not None and price<=previous and (abs(price-math.floor(previous))<.005 or abs(price-round(previous))<.005)
+    if (is_exact_echo or is_rounded_echo) and role in ('verbal_counter_ask','floor_claim','buyer_offer_echo'):
+        result['price_role']='buyer_offer_echo';return result
+    if role in ('buyer_offer_echo','reference_price'):return result
     if role=='verbal_counter_ask' and not ((previous is None or price>previous) and price<=1.5*reference):
-        return dict(result,error='implausible_ask')
+        return dict(result,mentioned_price=None,error='implausible_ask')
     # Extreme floor claims carry no evidence either.
-    if role=='floor_claim' and price>1.5*reference:return dict(result,error='implausible_floor_claim')
+    if role=='floor_claim' and price>1.5*reference:return dict(result,mentioned_price=None,error='implausible_floor_claim')
     result['usable']=result['stance_usable']=role in ('verbal_counter_ask','floor_claim');return result
 
 

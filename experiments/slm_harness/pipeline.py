@@ -200,7 +200,7 @@ def execute(config_path,out,gpus,dashboard_port,review,selected_stage='dev16'):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--config',default='experiments/slm_harness/configs/ab_fusion.json')
-    p.add_argument('--out',default='runs/slm_harness/ab_fusion_20261206');p.add_argument('--gpus')
+    p.add_argument('--out',default='runs/slm_harness/ab_fusion_v2_20261206');p.add_argument('--gpus')
     p.add_argument('--stage',choices=['offline','dev16','dev62'],default='offline')
     p.add_argument('--review');p.add_argument('--dashboard-port',type=int,default=18747);p.add_argument('--execute',action='store_true');a=p.parse_args()
     protect_archive(a.out)

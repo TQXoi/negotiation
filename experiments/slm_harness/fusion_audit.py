@@ -224,20 +224,128 @@ def archive_unchanged(inventory_path):
     return dict(unchanged=not changed,files=len(now),changed=changed,method='size and nanosecond mtime against pre-edit inventory; not a full content hash')
 
 
+PARSER_BASELINE='e5c6887ee1e8e21fc6908c470d68f5ee97ebaa1b'
+DEV16_ARCHIVE=ROOT/'runs/slm_harness/ab_fusion_20261206'
+
+
+@lru_cache(maxsize=2)
+def frozen_parser_module(name):
+    """Exact reviewed v2 code, used only as a read-only replay comparator."""
+    path=f'experiments/slm_harness/{name}.py'
+    source=subprocess.check_output(['git','show',PARSER_BASELINE+':'+path],cwd=ROOT)
+    manifest=json.loads((DEV16_ARCHIVE/'dev16/manifest.json').read_text())
+    if manifest['git_commit']!=PARSER_BASELINE or hashlib.sha256(source).hexdigest()!=manifest['source_hashes'][path]:
+        raise ValueError('Frozen parser source mismatch')
+    module=types.ModuleType('experiments.slm_harness._frozen_parser_v2_'+name)
+    module.__package__='experiments.slm_harness';sys.modules[module.__name__]=module
+    exec(compile(source,PARSER_BASELINE+'/'+path,'exec'),module.__dict__)
+    return module
+
+
+def dev16_parser_replay():
+    """Replay saved responses, never regenerate text or infer counterfactual rewards.
+
+    Readers are counted once per unique database request (707/708). Narrators
+    use every original full-arm turn (463/model), including cache hits.
+    """
+    from .verbal import validate_reading
+    from .formal import extract_talk,validate_talk
+    old_read=frozen_parser_module('verbal').validate_reading
+    old_talk=frozen_parser_module('formal').validate_talk
+    folder=DEV16_ARCHIVE/'dev16';manifest=json.loads((folder/'manifest.json').read_text())
+    model_names={manifest['config']['models'][r]['model']:r for r in ('buyer','buyer30')}
+    counts={r:{v:Counter() for v in ('before','after')} for r in model_names.values()}
+    errors={r:{v:Counter() for v in ('before','after')} for r in model_names.values()}
+    safety=[];reader_failures=[];narrators={r:Counter() for r in model_names.values()};narrator_errors={r:Counter() for r in model_names.values()}
+    unsafe=[];narrator_failures=[];reader_keys=set();episode_reader_keys=set();narrator_keys=set()
+    def evaluate(fn,data,payload):
+        try:return fn(json_object(data),payload['talk'],payload['previous_buyer_offer'],payload['reference_price'])
+        except (ValueError,TypeError,KeyError) as exc:return dict(usable=False,stance_usable=False,error='reader_parse_failure')
+    with sqlite3.connect(f'file:{folder.resolve()}/requests.sqlite?mode=ro&immutable=1',uri=True) as conn:
+        for key,body,response in conn.execute("select key,body,response from requests where status='done'"):
+            body=json.loads(body)
+            if body.get('model') not in model_names:continue
+            try:task=json.loads(body['messages'][-1]['content'])
+            except (ValueError,TypeError):continue
+            if not isinstance(task,dict) or task.get('task')!='verbal_read':continue
+            reader_keys.add(key);role=model_names[body['model']];payload=task['data']
+            raw=json.loads(response)['choices'][0]['message'].get('content') or ''
+            before=evaluate(old_read,raw,payload);after=evaluate(validate_reading,raw,payload)
+            for name,result in (('before',before),('after',after)):
+                c=counts[role][name];c['total']+=1;c['passed']+=not bool(result.get('error'))
+                c['stance_usable']+=bool(result.get('stance_usable'));c['price_usable']+=bool(result.get('usable'))
+                if result.get('error'):errors[role][name][result['error']]+=1
+            if before.get('error') in ('unverified_price','implausible_floor_claim','invalid_price'):
+                safety.append(dict(key=key,model=role,old_error=before['error'],blocked=not after.get('usable'),new_error=after.get('error')))
+            if after.get('error'):reader_failures.append(dict(key=key,model=role,error=after['error'],stance_usable=after['stance_usable']))
+        files=sorted((folder/'episodes').glob('*.json'))
+        if len(files)!=len(manifest['jobs']) or len(files)!=1152:raise ValueError('Dev16 replay episode count mismatch')
+        expected={j['job_id']:j for j in manifest['jobs']}
+        for path in files:
+            record=json.loads(path.read_text());j=record['job']
+            if j!=expected[path.stem] or record['execution']!='complete':raise ValueError('Invalid frozen episode')
+            episode_reader_keys.update(c['key'] for c in record['buyer_calls'] if c['task']=='verbal_read')
+            if j['arm']!='ab_slm_full':continue
+            role=j['model'];traces={t['public_state']['round']:t for t in record['episode']['framework_trace']}
+            for call in record['buyer_calls']:
+                if call['task']!='shared_narrator':continue
+                key=call['key'];narrator_keys.add(key)
+                response=conn.execute("select response from requests where key=? and status='done'",(key,)).fetchone()
+                if response is None:raise ValueError('Missing narrator response')
+                raw=json.loads(response[0])['choices'][0]['message'].get('content') or ''
+                trace=traces[call['round']];state=FullState(**trace['public_state']);a=trace['locked_action'];action=Action(a['action'],a['price'])
+                talk=extract_talk(raw);_,before=old_talk(talk,action,state,natural_v2=True);_,after=validate_talk(talk,action,state,natural_v2=True)
+                if before!=trace['generator_problems']:raise ValueError('Frozen narrator replay mismatch')
+                c=narrators[role];c['total']+=1;c['before_fallbacks']+=bool(before);c['after_fallbacks']+=bool(after)
+                narrator_errors[role].update(after)
+                if any(x in before for x in ('natural_v2_extra_amount','budget_amount')):
+                    unsafe.append(dict(key=key,job_id=j['job_id'],before=before,after=after,blocked=bool(after)))
+                if after:narrator_failures.append(dict(key=key,job_id=j['job_id'],model=role,problems=after))
+    if reader_keys!=episode_reader_keys:raise ValueError('Reader request/episode coverage mismatch')
+    reader_summary={}
+    for role,versions in counts.items():
+        reader_summary[role]={}
+        for name,c in versions.items():
+            reader_summary[role][name]=dict(c,pass_rate=c['passed']/c['total'],stance_usable_rate=c['stance_usable']/c['total'],errors=dict(errors[role][name]))
+    for c in narrators.values():
+        c['before_fallback_rate']=c['before_fallbacks']/c['total'];c['after_fallback_rate']=c['after_fallbacks']/c['total']
+    complete=counts['buyer']['after']['total']==707 and counts['buyer30']['after']['total']==708 and all(c['total']==463 for c in narrators.values())
+    reader_gate=all(v['after']['pass_rate']>=.95 and v['after']['stance_usable_rate']>=.99 for v in reader_summary.values())
+    price_gate=bool(safety) and all(x['blocked'] for x in safety)
+    monetary_gate=bool(unsafe) and all(x['blocked'] for x in unsafe)
+    narrator_gate=narrators['buyer30']['after_fallback_rate']==0. and monetary_gate
+    return dict(baseline_commit=PARSER_BASELINE,archive=str(DEV16_ARCHIVE),complete=complete,
+        readers=reader_summary,narrators=narrators,narrator_errors=narrator_errors,
+        reader_gate_pass=reader_gate,narrator_gate_pass=narrator_gate,
+        price_safety=dict(gate_pass=price_gate,cases=len(safety),checks=safety),
+        monetary_safety=dict(gate_pass=monetary_gate,cases=len(unsafe),checks=unsafe),
+        remaining_reader_errors=reader_failures,remaining_narrator_errors=narrator_failures,
+        unique_reader_requests=len(reader_keys),unique_narrator_requests=len(narrator_keys),
+        gate_pass=bool(complete and reader_gate and narrator_gate and price_gate),
+        limitation='Fixed raw-response replay only; new narrator prompt is not executed. No repaired-policy reward is inferred. No model calls or parameter fitting.')
+
+
 def audit(destination,root=ARCHIVE):
     from .campaign import git_revision,plan,protect_archive
     protect_archive(destination);dest=Path(destination)
     config=json.loads((ROOT/'experiments/slm_harness/configs/ab_fusion.json').read_text());manifest,_=plan(config)
+    baseline_config=json.loads(subprocess.check_output(['git','show',PARSER_BASELINE+':experiments/slm_harness/configs/ab_fusion.json'],cwd=ROOT))
+    invariants=dict(core_unchanged=sha(ROOT/'experiments/slm_harness/core.py')==hashlib.sha256(subprocess.check_output(
+        ['git','show',PARSER_BASELINE+':experiments/slm_harness/core.py'],cwd=ROOT)).hexdigest(),
+        config_only_revision_changed={k:v for k,v in config.items() if k!='mechanism_revision'}=={k:v for k,v in baseline_config.items() if k!='mechanism_revision'},
+        revision=config.get('mechanism_revision'))
+    invariants['gate_pass']=invariants['core_unchanged'] and invariants['config_only_revision_changed'] and invariants['revision']=='review_20261206_parser_v3'
     config['git_commit']=manifest['git_commit'];reuse=[]
     for job in manifest['jobs']:
         if job['arm']=='a_cap':reuse.append(reuse_a_cap(job,config)['reuse'])
-    result=dict(protocol=config['protocol'],git_commit=git_revision(),source_hashes=source_hashes(),gpu_calls=0,
+    result=dict(protocol=config['protocol'],git_commit=git_revision(),source_hashes=source_hashes(),gpu_calls=0,parser_v3_invariants=invariants,
         parser=proposal_replay(root),parser_dev16_supplement=proposal_replay(root,('dev16',)),probes=probe_replay(root),language=language_audit(root),
-        trust_region_checks=trust_region_checks(),
+        trust_region_checks=trust_region_checks(),dev16_parser_replay=dev16_parser_replay(),
+        dev16_archive_integrity=archive_unchanged(ROOT/'local_artifacts/ab_trust_region/parser_v3/dev16_archive_inventory.json'),
         canonical_reuse=dict(verified=len(reuse),duplicate_trajectories_checked=len(reuse),new_model_calls=0),
         archive_integrity=archive_unchanged(ROOT/'local_artifacts/ab_trust_region/archive_inventory.json'),
         matrix=dict(records=len(manifest['jobs']),reused=len(reuse),new=len(manifest['jobs'])-len(reuse)))
-    result['mechanism_gate_pass']=result['parser']['gate_pass'] and result['probes']['gate_pass'] and result['trust_region_checks']['gate_pass'] and result['archive_integrity']['unchanged']
+    result['mechanism_gate_pass']=result['parser']['gate_pass'] and result['probes']['gate_pass'] and result['trust_region_checks']['gate_pass'] and result['archive_integrity']['unchanged'] and result['dev16_archive_integrity']['unchanged'] and result['dev16_parser_replay']['gate_pass'] and result['parser_v3_invariants']['gate_pass']
     atomic_json(dest/'offline_audit.json',result);return result
 
 
@@ -251,6 +359,6 @@ def validate_offline_gate(path,revision):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--out',default='runs/slm_harness/ab_fusion_20261206/offline');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--out',default='runs/slm_harness/ab_fusion_v2_20261206/offline');args=parser.parse_args()
     result=audit(args.out)
     print(json.dumps({k:result[k] for k in ('gpu_calls','matrix','canonical_reuse','mechanism_gate_pass')},indent=2))

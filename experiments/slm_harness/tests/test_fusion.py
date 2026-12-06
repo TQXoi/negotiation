@@ -435,3 +435,90 @@ def test_guard_direct_bare_deal_and_markdown_action():
         a,t=guard_direct(parse_action('buyer',raw),state());assert a.action=='walk_away'
         a,t=guard_direct(parse_action('buyer',raw),replace(s,budget=60));assert a.action=='walk_away'
     a,_=guard_direct(parse_action('buyer','**Action**: BUY $60'),s);assert a.action=='offer' and a.price==60
+
+
+def test_parser_v3_quote_typography_is_not_fuzzy_matching():
+    from experiments.slm_harness.verbal import normalize_quote_text
+    talk='  “That’s ridiculous”—I’ll accept $65…\n  that is firm. '
+    quote='"That\'s ridiculous"-I\'ll accept $65... that is firm.'
+    assert normalize_quote_text('‘x’ “y” — – …\t\n z ')=="'x' \"y\" - - ... z"
+    data=dict(mentioned_price=65,price_role='verbal_counter_ask',quote=quote,stance='hostile')
+    r=validate_reading(data,talk,50,100)
+    assert r['usable'] and r['stance_usable'] and r['quote']==quote
+    for bad in (quote.replace('ridiculous','Ridiculous'),quote.replace('ridiculous','absurd'),
+                quote.replace('$65','$66'),quote.replace('ridiculous','ridiculus'),
+                quote.replace('I\'ll accept','accept'),quote.replace('"-','"--'),' \n\t'):
+        r=validate_reading(dict(data,quote=bad),talk,50,100)
+        assert r['error']=='unverified_quote_or_schema' and not r['stance_usable'] and not r['usable']
+
+
+@pytest.mark.parametrize('role',['floor_claim','hostile','buyer_offer_echo','reference_price',[]])
+def test_parser_v3_qualitative_stance_without_price(role):
+    talk='That’s less than half my cost.'
+    r=validate_reading(dict(mentioned_price=None,price_role=role,quote="That's less than half my cost.",stance='hostile'),talk,30,100)
+    assert not r.get('error') and r['stance_usable'] and not r['usable'] and r['mentioned_price'] is None
+    if role=='hostile' or role==[]:assert r['price_role']=='none' and r['price_note']=='coerced_non_price_role'
+    b=ResponseBelief(tempered=True);b.observe_verbal(r,2,6,100)
+    assert b.hostile_count==1 and b.last_verbal_ask is None
+
+
+@pytest.mark.parametrize('price,role,talk,error',[
+    (40000,'floor_claim','A 40,000 BTU stove.','implausible_floor_claim'),
+    (65,'verbal_counter_ask','I can do $60.','unverified_price'),
+    (65,'verbal_counter_ask','65 percent is ridiculous.','unverified_price'),
+    (65,'verbal_counter_ask','65% is ridiculous.','unverified_price'),
+    (50,'verbal_counter_ask','I can do $50.','implausible_ask'),
+    (65,'hostile','I can do $65.','invalid_price_role'),
+    (65,[],'I can do $65.','invalid_price_role'),
+    (True,'floor_claim','A 1 dollar offer.','invalid_price'),
+    (float('nan'),'floor_claim','My cost is high.','invalid_price'),
+    (float('inf'),'floor_claim','My cost is high.','invalid_price'),
+    (-5,'floor_claim','My cost is -5.','invalid_price'),
+])
+def test_parser_v3_bad_prices_preserve_stance_but_never_anchor(price,role,talk,error):
+    r=validate_reading(dict(mentioned_price=price,price_role=role,quote=talk,stance='hostile'),talk,55,100)
+    assert r['error']==error and r['stance_usable'] and not r['usable'] and r['mentioned_price'] is None
+    b=ResponseBelief(tempered=True);b.observe_verbal(r,2,6,100)
+    assert b.hostile_count==1 and b.last_verbal_ask is None and b.verbal_observations==0
+
+
+@pytest.mark.parametrize('previous,price,expected',[(135.68,135,'buyer_offer_echo'),(135.30,135,'buyer_offer_echo'),
+    (175.35,175,'buyer_offer_echo'),(243.70,243,'buyer_offer_echo'),(135.68,136,'verbal_counter_ask'),(135.68,140,'verbal_counter_ask')])
+def test_parser_v3_rounded_echo_does_not_swallow_higher_counter(previous,price,expected):
+    talk=f'Oh, ${price}? That’s cute.'
+    r=validate_reading(dict(mentioned_price=price,price_role='verbal_counter_ask',quote=talk,stance='hostile'),talk,previous,300)
+    assert not r.get('error') and r['stance_usable'] and r['price_role']==expected
+    assert r['usable']==(expected=='verbal_counter_ask')
+    ref=validate_reading(dict(mentioned_price=price,price_role='reference_price',quote=talk,stance='hostile'),talk,previous,300)
+    assert ref['price_role']=='reference_price' and not ref['usable']
+
+
+def test_parser_v3_none_role_ignores_numeric_claim():
+    r=validate_reading(dict(mentioned_price=40000,price_role='none',quote='40,000 BTU is serious.',stance='firm'),'40,000 BTU is serious.',30,100)
+    assert not r.get('error') and r['stance_usable'] and not r['usable'] and r['mentioned_price'] is None
+
+
+def test_parser_v3_narrator_comma_description_and_money_boundaries():
+    from experiments.slm_harness.formal import validate_talk
+    s=state(title='Cricut Explore 3',features='5 modes',description='A 30-hour battery with 1,080 pixels; suggested price $399.')
+    action=Action('offer',76.56)
+    for talk in ("$76.56 for the Cricut Explore 3, one unit – that's my final offer.",
+                 'I offer $76.56 for this 30-hour battery.', 'I offer $76.56 for this 1,080 pixel model.'):
+        out,problems=validate_talk(talk,action,s,natural_v2=True);assert out==talk and not problems
+    for extra in ('$399','$96','5 bucks','100','30 dollars','76.56 cents'):
+        _,problems=validate_talk('I offer $76.56; '+extra+'.',action,s,natural_v2=True);assert problems,extra
+    class Client:
+        def request(self,messages,*args):
+            assert 'Mention ONLY the single locked dollar price if present; never repeat the list price or previous offers.' in messages[0]['content']
+            return json.dumps(dict(talk='I offer $76.56 for this 30-hour battery.'))
+    assert not make_buyer('ab_slm_full',Client()).render(s,action)[1]
+
+
+def test_parser_v3_archives_and_matrix_are_preserved(tmp_path):
+    for path in ('runs/slm_harness/ab_fusion_20261206','runs/slm_harness/ab_fusion_20261206/offline'):
+        with pytest.raises(ValueError,match='read-only'):protect_archive(path)
+    protect_archive('runs/slm_harness/ab_fusion_v2_20261206')
+    config=json.loads(Path('experiments/slm_harness/configs/ab_fusion.json').read_text())
+    assert config['mechanism_revision']=='review_20261206_parser_v3'
+    manifest,_=plan(config)
+    assert len(manifest['jobs'])==5616 and sum(j['arm']=='a_cap' for j in manifest['jobs'])==468
