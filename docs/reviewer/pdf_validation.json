@@ -1,0 +1,208 @@
+{
+  "pages": 28,
+  "bytes": 769007,
+  "text_chars": 29994,
+  "headings": [
+    {
+      "page": 1,
+      "headings": [
+        "从 BPG 到零外部先验 SLM Harness"
+      ],
+      "chars": 300
+    },
+    {
+      "page": 2,
+      "headings": [
+        "01　先定位仓库，再判断证据"
+      ],
+      "chars": 1085
+    },
+    {
+      "page": 3,
+      "headings": [
+        "02　研究问题与目标 story"
+      ],
+      "chars": 797
+    },
+    {
+      "page": 4,
+      "headings": [
+        "03　一次谈判如何经过 B、P、G"
+      ],
+      "chars": 846
+    },
+    {
+      "page": 5,
+      "headings": [
+        "04　环境地图：名字相近，任务并不相同"
+      ],
+      "chars": 1020
+    },
+    {
+      "page": 6,
+      "headings": [
+        "05　930、128、802、78、16、62 的关系"
+      ],
+      "chars": 1014
+    },
+    {
+      "page": 7,
+      "headings": [
+        "06　固定协议与指标，才能解释差异"
+      ],
+      "chars": 1048
+    },
+    {
+      "page": 8,
+      "headings": [
+        "07　历史 SimpleEnv：Z3、F3、L3 到底证明了什么"
+      ],
+      "chars": 951
+    },
+    {
+      "page": 9,
+      "headings": [
+        "08　AgenticPay：收益小、环境依赖强"
+      ],
+      "chars": 1049
+    },
+    {
+      "page": 10,
+      "headings": [
+        "09　其他环境：已有信号与明确反例"
+      ],
+      "chars": 1128
+    },
+    {
+      "page": 11,
+      "headings": [
+        "10　两个原始疑问：消融与前沿模型"
+      ],
+      "chars": 1041
+    },
+    {
+      "page": 12,
+      "headings": [
+        "11　第一次 Dev16：发现缺陷，而非测出上限"
+      ],
+      "chars": 1112
+    },
+    {
+      "page": 13,
+      "headings": [
+        "12　已完成 Dev78：11 个方案的真实定义"
+      ],
+      "chars": 1359
+    },
+    {
+      "page": 14,
+      "headings": [
+        "13　Dev62 主结果：固定 A 仍是强对照"
+      ],
+      "chars": 846
+    },
+    {
+      "page": 15,
+      "headings": [
+        "14　Dev62 × neutral：看收益，也看交易机会"
+      ],
+      "chars": 953
+    },
+    {
+      "page": 16,
+      "headings": [
+        "15　Dev62 × begging：同一协议下的行为变化"
+      ],
+      "chars": 1084
+    },
+    {
+      "page": 17,
+      "headings": [
+        "16　Dev62 × insulting：响应模型仍容易过度乐观"
+      ],
+      "chars": 1121
+    },
+    {
+      "page": 18,
+      "headings": [
+        "17　从已完成结果可以、不能得出什么"
+      ],
+      "chars": 1139
+    },
+    {
+      "page": 19,
+      "headings": [
+        "18　新 AB-TrustRegion：用信念调节固定节奏"
+      ],
+      "chars": 992
+    },
+    {
+      "page": 20,
+      "headings": [
+        "19　接口与语言证据：本轮具体修复"
+      ],
+      "chars": 947
+    },
+    {
+      "page": 21,
+      "headings": [
+        "20　当前离线检查：修复有效，机制门禁仍失败"
+      ],
+      "chars": 919
+    },
+    {
+      "page": 22,
+      "headings": [
+        "21　待测八臂：每个对照回答一个问题"
+      ],
+      "chars": 1045
+    },
+    {
+      "page": 23,
+      "headings": [
+        "22　Baseline、模型与 benchmark 的下一步优先级"
+      ],
+      "chars": 1095
+    },
+    {
+      "page": 24,
+      "headings": [
+        "23　当前代码：从哪一层开始读和修改"
+      ],
+      "chars": 1201
+    },
+    {
+      "page": 25,
+      "headings": [
+        "24　历史实现与各环境的代码地图"
+      ],
+      "chars": 1962
+    },
+    {
+      "page": 26,
+      "headings": [
+        "25　从 Git 接手：复现边界与运行资源"
+      ],
+      "chars": 1219
+    },
+    {
+      "page": 27,
+      "headings": [
+        "26　外部 reviewer 的实际工作流"
+      ],
+      "chars": 1227
+    },
+    {
+      "page": 28,
+      "headings": [
+        "27　证据索引、构建方式与未解决问题"
+      ],
+      "chars": 1467
+    }
+  ],
+  "code_snapshot": "8890c7f0cc81107bf4c0654c9c7a657c0cfe9b38",
+  "model_calls": 0,
+  "off_page_text_blocks": [],
+  "hyperlinks": 23,
+  "note": "Text extraction and required-string checks; inspect rendered representative pages for layout."
+}
