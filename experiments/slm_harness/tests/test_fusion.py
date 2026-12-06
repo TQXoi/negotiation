@@ -50,6 +50,11 @@ def test_headroom_survives_greedy_upper_edge_and_hold():
     s=state(round=3,history=(dict(role='buyer',round=2,action='offer',price=94,talk=''),))
     lo,hi,hold=feasible_bounds(s);assert (lo,hi,hold)==(94,94,True)
     assert anchored_candidates(s,[],lo,hi,hold)==[Action('offer',94,'cap_hold')]
+    # If a previously unlocked cap contracts, accepting a cheaper formal ask
+    # remains better than an artificial exit. A verbal ask never qualifies.
+    h=s.history+(dict(role='seller',round=2,action='offer',price=93,talk=''),)
+    contracted=replace(s,history=h);lo,hi,hold=feasible_bounds(contracted,cap=.92)
+    assert anchored_candidates(contracted,[],lo,hi,hold,accept_limit=92)==[Action('accept',93,'improved_standing_ask')]
 
 
 def test_append_preserves_all_anchors_without_clipping_invalid_proposals():

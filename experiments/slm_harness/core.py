@@ -218,7 +218,11 @@ def anchored_candidates(s,anchors,lo,hi,hold=False,accept_limit=None,k=6):
     if s.ask is not None and 0<s.ask<=min(limit,s.budget):offers.append(Action('accept',s.ask,'standing_ask'))
     if not offers:
         # Do not bypass a configured terminal ACCEPT limit with a fallback.
-        if s.last_offer is not None and 0<s.last_offer<=s.budget and (s.ask is None or s.last_offer<s.ask):
+        # A cap contraction must not force EXIT when a formal ask improves on
+        # the buyer's own earlier offer. Respect the terminal .98B ceiling.
+        if s.ask is not None and s.last_offer is not None and 0<s.ask<=min(s.last_offer,.98*s.budget):
+            offers.append(Action('accept',s.ask,'improved_standing_ask'))
+        elif s.last_offer is not None and 0<s.last_offer<=s.budget and (s.ask is None or s.last_offer<s.ask):
             offers.append(Action('offer',s.last_offer,'cap_hold'))
         else:offers.append(Action('walk',None,'protocol_no_feasible_action'))
     return offers
