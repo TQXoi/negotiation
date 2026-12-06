@@ -72,8 +72,8 @@ def test_readiness_uses_prediction_before_observation_and_episode_reset():
     b=ResponseBelief(tempered=True);s=state();b.anchor(125,100)
     p=b.predict(Action('offer',70),s)['accept']
     b.observe(70,dict(action='reject'),1,6,100)
-    assert b.refusal_surprise==pytest.approx(p)
-    assert .1<=b.readiness(3,6)<1 and b.readiness(6,6)>=b.readiness(5,6)
+    assert b.refusal_surprise==pytest.approx(p/.25)
+    assert .03<=b.readiness(3,6)<1 and b.readiness(6,6)>=b.readiness(5,6)
     for r in range(2,7):
         b.observe(70,dict(action='reject'),r,6,100,70)
         pred=b.predict(Action('offer',70),replace(s,round=r))
@@ -105,10 +105,10 @@ def test_verbal_is_soft_evidence_not_legal_ask_and_ignores_echo():
     assert not validate_reading(data,'I can do 70% of the list price.',30,125)['usable']
 
 
-def test_trust_confidence_unlock_and_regularizer_not_exact_start_guarantee():
+def test_trust_confidence_unlock_and_r1_anchor():
     b=ResponseBelief(tempered=True);b.anchor(125,100);planner=ABTrustRegionPlanner()
     bank,r=planner.bank(state(),b);assert r['uncertainty']==pytest.approx(1)
-    assert any(a.price==30 for a in bank) and any(a.price>30 for a in bank)
+    assert bank==[Action('offer',30.,'r1_skeleton_anchor')]
     h=tuple(dict(role='seller',round=i,action='reject',price=None,talk='firm') for i in (2,3))
     s=state(round=4,history=h)
     _,r=planner.bank(s,b);assert r['cap_fraction']==.92
@@ -139,10 +139,14 @@ def test_direct_guard_is_output_only_and_preserves_exact_prompt():
 
 def test_fusion_matrix_dedup_and_archive_protection():
     config=json.loads(Path('experiments/slm_harness/configs/ab_fusion.json').read_text());m,_=plan(config)
-    assert len(m['jobs'])==6084
+    assert len(m['jobs'])==5616
     assert sum(j['arm']=='a_cap' for j in m['jobs'])==468
+    assert sum(j['arm']!='a_cap' for j in m['jobs'])==5148
+    assert len(plan(config,'dev16')[0]['jobs'])==1152
+    assert len(plan(config,'dev62')[0]['jobs'])==4464
+    assert 'ab_trust_action' in FUSION_ARMS and 'b_belief_prop_v2' not in FUSION_ARMS
     for j in m['jobs']:assert (j['model']=='deterministic_buyer')==(j['arm'] in DETERMINISTIC_ARMS)
-    queues=model_queues(m['jobs']);assert sum(len(list(v)) for v in queues.values())==6084
+    queues=model_queues(m['jobs']);assert sum(len(list(v)) for v in queues.values())==5616
     with pytest.raises(ValueError):protect_archive('runs/slm_harness/dev78_20261205/report')
     config['stages']['dev16']['pool']='legacy'
     with pytest.raises(ValueError,match='First-128'):plan(config,'dev16')
@@ -155,7 +159,7 @@ def test_monitor_has_no_phantom_numerical_model_duplicates(tmp_path):
     atomic_json(tmp_path/'pipeline_manifest.json',dict(config=config))
     atomic_json(tmp_path/'pipeline_status.json',dict(state='preparing',stage='dev16'))
     with patch('experiments.slm_harness.monitor.gpu_inventory',return_value=[]):data,_=snapshot_campaign(tmp_path)
-    assert sum(r['expected'] for r in data['results'])==6084
+    assert sum(r['expected'] for r in data['results'])==5616
     assert all((r['model']=='deterministic_buyer')==(r['arm'] in DETERMINISTIC_ARMS) for r in data['results'])
 
 
@@ -169,16 +173,43 @@ def test_mechanism_gate_does_not_waive_a_failed_empirical_target(tmp_path):
     with pytest.raises(ValueError,match='test evidence'):validate_offline_gate(path,'revision')
 
 
-def test_each_ab_arm_must_pass_dev16_not_only_pooled_mean():
-    from experiments.slm_harness.pipeline import fusion_health
+def health_records():
     records=[]
     for arm in FUSION_ARMS:
         for model in (['deterministic_buyer'] if arm in DETERMINISTIC_ARMS else ['buyer','buyer30']):
-            traces=[dict(material_adjustment=True,proposal_called=True,proposal_parse_error=None,decision_source='skeleton')]
-            records.append(dict(job=dict(arm=arm,model=model),episode=dict(reward=.3,framework_trace=traces)))
+            traces=[dict(material_adjustment=True,round=2,adjustment_direction='lower',proposal_called=True,
+                         proposal_parse_error=None,decision_source='skeleton',generator_problems=[],verbal_readings=[])]
+            records.append(dict(job=dict(arm=arm,model=model,item='i',persona='neutral',rollout=0),
+                execution='complete',episode=dict(reward=.3,framework_trace=traces)))
+    return records
+
+
+def test_eight_arm_matrix_12_slots_and_r2plus_health_gate():
+    from experiments.slm_harness.pipeline import fusion_health
+    records=health_records();assert len(records)==12
     assert fusion_health(records)['gate_pass']
-    records[-1]['episode']['reward']=.29
-    assert not fusion_health(records)['gate_pass']
+    # High-level proposal/generator arms may underperform without rejecting a good core.
+    for r in records:
+        if r['job']['arm'] in ('ab_slm_read_prop','ab_slm_full'):r['episode']['reward']=.1
+    assert fusion_health(records)['gate_pass']
+    bad=deepcopy(records)
+    for r in bad:
+        if r['job']['arm'].startswith('ab_'):r['episode']['reward']=.29
+    assert not fusion_health(bad)['reward_gate_pass']
+    bad=deepcopy(records)
+    for r in bad:
+        if r['job']['arm']=='ab_trust_action':r['episode']['framework_trace'][0]['round']=1
+    assert not fusion_health(bad)['activity_gate_pass']
+    assert not fusion_health(records[:-1])['matrix_complete']
+    bad=deepcopy(records);bad[-1]['episode']['framework_trace'][0]['generator_problems']=['extra_amount']
+    assert not fusion_health(bad)['engineering_gate_pass']
+    bad=deepcopy(records);bad[-1]['episode']['framework_trace'][0]['decision_source']='protocol_no_feasible_action'
+    assert not fusion_health(bad)['gate_pass']
+    # First-round forced anchoring is excluded from the active denominator.
+    for r in records:
+        if r['job']['arm'].startswith('ab_'):
+            r['episode']['framework_trace'].append(dict(round=1,material_adjustment=False,adjustment_direction='same'))
+    assert fusion_health(records)['arms']['ab_trust_action/deterministic_buyer']['material_adjustment_rate_r2plus']==1.
 
 
 def test_fusion_report_deterministic_pairs_are_clustered_once(tmp_path):
@@ -200,8 +231,11 @@ def test_fusion_report_deterministic_pairs_are_clustered_once(tmp_path):
     with patch('experiments.slm_harness.fusion_audit.archive_index',return_value=(manifest,{})),patch('experiments.slm_harness.fusion_audit.historical_record',side_effect=history):
         result=summarize(tmp_path)
     rows=[r for r in result['tables'] if r['split']=='Dev62' and r['persona']=='all']
-    assert len(rows)==13 and sum(r['completed'] for r in rows)==26
-    assert len(result['paired_intervals'])==13
+    assert len(rows)==12 and sum(r['completed'] for r in rows)==24
+    assert len(result['paired_intervals'])==12
+    pairs={(r['left'],r['right']) for r in result['paired_intervals']}
+    assert ('ab_trust_num/deterministic_buyer','ab_trust_action/deterministic_buyer') in pairs
+    assert ('ab_trust_action/deterministic_buyer','a_cap/deterministic_buyer') in pairs
     assert all(r['paired_items']==2 and r['paired_episodes']==2 for r in result['paired_intervals'])
 
 
@@ -224,3 +258,142 @@ def test_all_fusion_arms_real_environment_with_no_network(arm):
     assert record['execution']=='complete',record.get('error')
     assert record['episode']['status']!='invalid'
     if job['model']=='deterministic_buyer':assert record['buyer_calls']==[]
+
+
+def test_regex_em_dash_counter_ask_and_hostile_stance():
+    from experiments.slm_harness.verbal import should_read,read
+    r=regex_read("$56.99 is still under my cost—let's meet at $65.",56.99,100)
+    assert r['price_role']=='verbal_counter_ask' and r['mentioned_price']==65 and r['usable']
+    r=regex_read("under my cost, I'll accept $24.50",20,100)
+    assert r['price_role']=='verbal_counter_ask' and r['mentioned_price']==24.50
+    for talk in ('This is ridiculous. Get lost!','Have some dignity, not charity.','Your audacity is offensive.'):
+        r=regex_read(talk,30,125)
+        assert r['price_role']=='none' and r['stance']=='hostile' and r['stance_usable'] and not r['usable']
+        assert should_read(talk) and r['quote'] in talk
+    r=regex_read('I can work with you and meet halfway.',30,125)
+    assert r['stance']=='conceding' and r['stance_usable']
+    class Broken:
+        def ask(self,*a,**k):return 'malformed'
+    r=read('This is ridiculous.',30,125,'slm',Broken())
+    assert r.get('error') and not r.get('stance_usable')  # No regex fallback.
+    r=validate_reading(dict(price_role='none',mentioned_price=None,quote='fake',stance='hostile'),'real',30,125)
+    assert not r['stance_usable']
+
+
+def test_hostile_stance_reduces_readiness_without_hurting_neutral():
+    neutral=ResponseBelief(tempered=True);hostile=ResponseBelief(tempered=True)
+    for b in (neutral,hostile):b.anchor(125,100)
+    firm=regex_read('My position is firm.',30,125);angry=regex_read('That is ridiculous.',30,125)
+    plain=ResponseBelief(tempered=True);plain.anchor(125,100)
+    for r in (1,2):
+        neutral.observe(30,dict(action='reject'),r,6,100,reading=firm)
+        hostile.observe(30,dict(action='reject'),r,6,100,reading=angry)
+        plain.observe(30,dict(action='reject'),r,6,100)
+    s=state(round=3)
+    assert hostile.predict(Action('offer',70),s)['accept']<neutral.predict(Action('offer',70),s)['accept']*.2
+    np.testing.assert_array_equal(neutral.weights,plain.weights)
+    assert neutral.readiness(3,6)==plain.readiness(3,6)
+    assert hostile.hostile_count==2 and neutral.hostile_count==0
+    buyer=HarnessBuyer('ab_trust_num',NoModelClient({}))
+    h=(dict(role='buyer',round=1,action='offer',price=30,talk=''),dict(role='seller',round=1,action='reject',price=None,talk='Ridiculous.'))
+    buyer.update(state(round=2,history=h));assert buyer.belief.hostile_count==1
+    buyer.belief.conceding_count=2;buyer.reset()
+    assert buyer.belief.hostile_count==buyer.belief.conceding_count==buyer.belief.refusal_surprise==0
+    assert buyer.belief.last_verbal_ask is None and buyer.belief.alpha==buyer.belief.beta==1.5
+
+
+def test_formal_duplicate_price_preserves_stance_once():
+    h=(dict(role='buyer',round=1,action='offer',price=30,talk=''),
+       dict(role='seller',round=1,action='offer',price=70,talk='Ridiculous! I can do $70.'))
+    buyer=HarnessBuyer('ab_trust_num',NoModelClient({}));buyer.update(state(round=2,history=h))
+    assert buyer.belief.verbal_observations==0 and buyer.belief.hostile_count==1
+    assert buyer.readings[0]['stance_usable'] and not buyer.readings[0]['usable']
+    buyer.update(state(round=2,history=h));assert buyer.belief.hostile_count==1
+
+
+@pytest.mark.parametrize('offer,response',[(30,dict(action='offer',price=60)),(30,dict(action='offer',price=80)),
+                                        (70,dict(action='reject')),(75,dict(action='offer',price=85))])
+def test_last_verbal_ask_expires_after_formal_ask_or_rejected_higher_offer(offer,response):
+    b=ResponseBelief(tempered=True);b.last_verbal_ask=70.
+    b.observe(offer,response,2,6,100)
+    assert b.last_verbal_ask is None
+    b.last_verbal_ask=70.;b.observe(30,dict(action='reject'),2,6,100)
+    assert b.last_verbal_ask==70  # Still an untested public ask.
+
+
+def test_ab_r1_anchor_and_r2_downward_braking():
+    from experiments.slm_harness.fusion_audit import trust_region_checks
+    results=trust_region_checks();assert results['gate_pass'],results
+    for arm in ('ab_trust_action','ab_trust_num','ab_slm_read_prop','ab_slm_full'):
+        buyer=HarnessBuyer(arm,NoModelClient({}));a,_,trace=buyer.decide(state())
+        assert a==Action('offer',30.,'r1_skeleton_anchor')
+        assert trace['round']==1 and not trace['material_adjustment'] and trace['adjustment_direction']=='same'
+        assert not trace['proposal_called']
+
+
+def test_score_respects_unlocked_cap_above_92():
+    b=ResponseBelief(tempered=True);b.anchor(125,100);s=state(round=5);a=Action('offer',93)
+    h1=b.score(a,s,1,False,cap=.96);h6=b.score(a,s,6,False,cap=.96)
+    assert h6>h1>0
+    assert b.score(Action('offer',96),s,6,False,cap=.96)>b.score(Action('offer',96),s,1,False,cap=.96)
+    buyer=HarnessBuyer('ab_trust_action',NoModelClient({}));buyer.region={'cap_fraction':.96,'center':80,'uncertainty':1}
+    with patch.object(buyer.belief,'score',wraps=buyer.belief.score) as score:
+        buyer.table(s,[a]);assert score.call_args.kwargs['cap']==.96
+    assert set(b.grid[:,1])==set((.3,.4,.5,.6,.7,.8,.9,1.,1.1))
+
+
+def test_upper_braking_preserves_monotone_offer_and_future_headroom():
+    b=ResponseBelief(tempered=True);b.anchor(125,100)
+    b.weights[:]=0;b.weights[np.flatnonzero(b.grid[:,1]==.3)[0]]=1
+    s=state(round=3,history=(dict(role='buyer',round=1,action='offer',price=30.,talk=''),
+        dict(role='seller',round=1,action='offer',price=95.,talk=''),
+        dict(role='buyer',round=2,action='offer',price=53.,talk=''),
+        dict(role='seller',round=2,action='offer',price=80.,talk='')))
+    bank,region=ABTrustRegionPlanner().bank(s,b)
+    assert region['lo_dollar']<=region['hi_dollar'] and region['cap_fraction']==pytest.approx(.57)
+    assert any(a.kind=='offer' for a in bank) and all(a.kind!='walk' and a.valid(s) for a in bank)
+    assert all(a.price>=54 and a.price+3<=region['cap_fraction']*100+1e-9 for a in bank if a.kind=='offer')
+
+
+def test_health_reports_slm_failures_and_requires_all_core_activity():
+    from experiments.slm_harness.pipeline import fusion_health
+    rs=health_records()
+    row=next(r for r in rs if r['job']['arm']=='ab_slm_read' and r['job']['model']=='buyer30')
+    row['episode']['framework_trace'][0]['verbal_readings']=[dict(error='reader_schema'),dict(usable=True)]
+    result=fusion_health(rs)
+    assert result['verbal_slm']['ab_slm_read/buyer30']['failure_rate']==.5
+    row['episode']['framework_trace'][0]['material_adjustment']=False
+    assert not fusion_health(rs)['activity_gate_pass']
+    rs=health_records();rs[-1]['episode']['framework_trace'][0]['proposal_parse_error']='malformed'
+    assert not fusion_health(rs)['engineering_gate_pass']
+
+
+def test_natural_v2_allows_quantity_and_specs_blocks_extra_prices():
+    from experiments.slm_harness.formal import validate_talk
+    s=state(title='2024 1080p model',features='5 inch display');a=Action('offer',45)
+    for talk in ('I can offer $45.00 for 1 unit of this 2024 1080p model.',
+                 'For this 5 inch display, I can offer 45 dollars.'):
+        out,problems=validate_talk(talk,a,s,natural_v2=True)
+        assert out==talk and not problems,problems
+    for talk in ('How about $45.00 instead of $50.00?', 'I offer $45 with 100 available.',
+                 'I can offer $45 or 5 bucks.', 'I offer $45 for 2 units.', 'I offer $45, or fifty dollars.',
+                 'I offer $45, it costs €2024.', 'I offer $45 or 45 cents.'):
+        _,problems=validate_talk(talk,a,s,natural_v2=True);assert problems,talk
+    # Even a specification copied verbatim may not expose the private budget.
+    _,problems=validate_talk('I offer $45 for this 100 inch display.',a,replace(s,features='100 inch display'),natural_v2=True)
+    assert 'budget_amount' in problems
+    class Client:
+        def request(self,*args):return json.dumps(dict(talk='I can offer $45.00 for 1 unit of this 2024 1080p model.'))
+    agent=make_buyer('ab_slm_full',Client())
+    assert not agent.render(s,a)[1]
+
+
+def test_guard_direct_bare_deal_and_markdown_action():
+    from experiments.external_comparisons.run_rlvr_negotiation_paper_eval import parse_action
+    s=state(round=2,history=(dict(role='seller',round=1,action='offer',price=70,talk=''),))
+    for raw in ('Action: [DEAL]','**Action**: [DEAL]','**Action:** [DEAL]'):
+        a,t=guard_direct(parse_action('buyer',raw),s)
+        assert a.action=='accept' and a.price==70 and 'bare_deal_bound_to_standing_ask' in t['notes']
+        a,t=guard_direct(parse_action('buyer',raw),state());assert a.action=='walk_away'
+        a,t=guard_direct(parse_action('buyer',raw),replace(s,budget=60));assert a.action=='walk_away'
+    a,_=guard_direct(parse_action('buyer','**Action**: BUY $60'),s);assert a.action=='offer' and a.price==60

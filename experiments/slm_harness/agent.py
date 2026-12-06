@@ -50,14 +50,14 @@ TRUST=replace(V3,policy='trust')
 FUSION_ARMS={
     'a_cap':ARMS['a_cap'],
     'b_online_v3':V3,
+    'ab_trust_action':replace(TRUST,reader='none'),
     'ab_trust_num':TRUST,
     'direct_guarded':replace(BASE,policy='direct_guarded'),
-    'b_belief_prop_v2':replace(V3,candidates='hybrid',proposal_belief=True),
     'ab_slm_read':replace(TRUST,reader='slm'),
     'ab_slm_read_prop':replace(TRUST,reader='slm',candidates='hybrid',proposal_belief=True),
     'ab_slm_full':replace(TRUST,reader='slm',candidates='hybrid',proposal_belief=True),
 }
-DETERMINISTIC_ARMS={'a_cap','b_online_v3','ab_trust_num'}
+DETERMINISTIC_ARMS={'a_cap','b_online_v3','ab_trust_action','ab_trust_num'}
 
 
 def minimal_talk(a):
@@ -139,8 +139,9 @@ class HarnessBuyer:
         return bank,trace
 
     def table(self,s,bank):
+        cap=(self.region or {}).get('cap_fraction',.92) if self.arm.policy=='trust' else .94 if self.name=='b_online_v3' else .92
         table=[dict(id=i,**a.public(),**self.belief.predict(a,s),
-                     ev=self.belief.score(a,s,self.arm.depth,self.arm.counter_option)) for i,a in enumerate(bank)]
+                     ev=self.belief.score(a,s,self.arm.depth,self.arm.counter_option,cap=cap)) for i,a in enumerate(bank)]
         if self.arm.policy=='trust':
             for row,action in zip(table,bank):
                 row['objective'],row['regularization_penalty']=ABTrustRegionPlanner().objective(row['ev'],action,s,self.region)
@@ -215,6 +216,10 @@ class HarnessBuyer:
                 trace['a_cap_same_state']=reference.public()
                 trace['material_adjustment']=action.kind!=reference.kind or (
                     action.price is not None and reference.price is not None and abs(action.price-reference.price)>=.01*s.budget-1e-9)
+                trace['round']=s.round
+                trace['adjustment_direction']=('kind_change' if action.kind!=reference.kind else
+                    'lower' if action.price is not None and reference.price is not None and action.price<reference.price-.005 else
+                    'higher' if action.price is not None and reference.price is not None and action.price>reference.price+.005 else 'same')
         else:raise ValueError('Direct is implemented by the protocol baseline adapter')
         if not action.valid(s):raise ValueError('Controller produced invalid action')
         talk,problems=self.render(s,action);trace.update(generator_problems=problems,locked_action=action.public(),decision_source=action.source)

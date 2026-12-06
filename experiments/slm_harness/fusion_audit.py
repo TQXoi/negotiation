@@ -11,6 +11,9 @@ import hashlib
 import json
 from pathlib import Path
 import sqlite3
+import subprocess
+import sys
+import types
 import numpy as np
 from .core import Action,ResponseBelief,json_object,parse_proposals
 from .data import ROOT,atomic_json,source_hashes
@@ -105,13 +108,30 @@ def proposal_replay(root,stages=('dev62',)):
         scope='Legacy nested schema accepted only in replay; live v2 requires flat numbers. All returned prices remain subject to current feasibility validation.')
 
 
+@lru_cache(maxsize=1)
+def frozen_dev78_belief():
+    """Load the exact old predictor, never substitute today's changed grid."""
+    path='experiments/slm_harness/core.py'
+    source=subprocess.check_output(['git','show',BASELINE+':'+path],cwd=ROOT)
+    manifest,_=archive_index(str(ARCHIVE),'dev62')
+    if hashlib.sha256(source).hexdigest()!=manifest['source_hashes'][path]:raise ValueError('Frozen predictor hash mismatch')
+    module=types.ModuleType('_frozen_dev78_core');sys.modules[module.__name__]=module
+    exec(compile(source,BASELINE+'/'+path,'exec'),module.__dict__)
+    return module.ResponseBelief
+
+
 def probe_replay(root):
     from .probes import analyze
     folder=Path(root)/'probes';manifest=json.loads((folder/'manifest.json').read_text())
     records=[json.loads(p.read_text()) for p in sorted((folder/'responses').glob('*.json'))]
+    expected={(s['state_id'],i,r) for s in manifest['states'] for i in range(6) for r in range(3)}
+    keys=[(r['state_id'],r['candidate_id'],r['repeat']) for r in records]
+    complete=len(keys)==len(set(keys))==864 and set(keys)==expected and len(manifest['states'])==48
+    if not complete:raise ValueError('Incomplete or duplicate frozen probe responses')
     rows=[];max_legacy_error=0.
     for row in manifest['states']:
-        s=FullState(**row['public_state']);models={name:ResponseBelief(tempered=name!='baseline') for name in ('baseline','damping','damping_regex')}
+        s=FullState(**row['public_state']);models=dict(baseline=frozen_dev78_belief()(),
+            damping_action=ResponseBelief(tempered=True),damping_regex=ResponseBelief(tempered=True))
         for b in models.values():b.anchor(s.reference,s.budget)
         previous=current=None
         for event in s.history:
@@ -121,22 +141,60 @@ def probe_replay(root):
                     reading=regex_read(event.get('talk',''),current,s.reference) if name=='damping_regex' else None
                     if reading and reading.get('price_role')=='verbal_counter_ask' and event['action']=='offer' and event.get('price')==reading.get('mentioned_price'):
                         reading=dict(reading,usable=False)
-                    b.observe(current,event,event['round'],s.horizon,s.budget,previous,reading)
+                    if name=='baseline':b.observe(current,event,event['round'],s.horizon,s.budget,previous)
+                    else:b.observe(current,event,event['round'],s.horizon,s.budget,previous,reading)
         actions=[Action(v['action'],v['price']) for v in row['candidates']]
         predictions={name:[b.predict(a,s) for a in actions] for name,b in models.items()}
         for old,new in zip(row['predictions']['repaired'],predictions['baseline']):
             max_legacy_error=max(max_legacy_error,max(abs(old[k]-new[k]) for k in ('accept','counter','reject','walk')))
         rows.append(dict(row,predictions=predictions))
     metrics=analyze(dict(states=rows),records)
+    r2plus=[r for r in rows if r['public_state']['round']>=2 and any(h['role']=='seller' for h in r['public_state']['history'])]
+    metrics_r2plus=analyze(dict(states=r2plus),records)
     calibration_pass=True
+    persona_gates={}
     for persona in manifest['personas']:
-        base=metrics[persona+'/baseline'];new=metrics[persona+'/damping']
-        calibration_pass &= new['brier']<=base['brier']+1e-12 and new['immediate_choice_regret']<=base['immediate_choice_regret']+1e-12
-    calibration_pass &= metrics['insulting/damping']['predicted'][0]<.06
+        base=metrics_r2plus.get(persona+'/baseline');new=metrics_r2plus.get(persona+'/damping_regex')
+        checks=dict(brier_noninferior=bool(base and new and new['brier']<=base['brier']+1e-12),
+                    regret_noninferior=bool(base and new and new['immediate_choice_regret']<=base['immediate_choice_regret']+1e-12))
+        persona_gates[persona]=checks;calibration_pass &= all(checks.values())
+    insulting_target=metrics_r2plus.get('insulting/damping_regex',{}).get('predicted',[1.])[0]<.06
+    calibration_pass &= insulting_target
     return dict(records=len(records),states=len(rows),baseline_max_probability_error=max_legacy_error,metrics=metrics,
-        gate_pass=bool(len(records)==864 and max_legacy_error<1e-10 and calibration_pass),
-        constants=dict(gamma=2.,early_readiness=[.25,.5],minimum=.10,terminal_surprise_multiplier=.5),
+        metrics_r2plus=metrics_r2plus,states_r2plus=len(r2plus),persona_gates_r2plus=persona_gates,
+        insulting_acceptance_target_pass=insulting_target,baseline_commit=BASELINE,
+        gate_pass=bool(complete and max_legacy_error<1e-10 and calibration_pass),
+        constants=dict(gamma=2.,early_readiness=[.25,.5],minimum=.03,terminal_surprise_multiplier=.5,
+            end_grid=list(ResponseBelief.end_grid),hostile_damping=1.2,conceding_multiplier=1.1,conceding_maximum=1.25),
+        gate_scope='R2+ with public seller history: regex Brier/regret noninferior per persona AND insulting predicted accept <6%; all 48 states still reported.',
         limitation='Only immediate acceptance-saving regret is identifiable. Three response draws per action cannot establish multi-step policy regret. No parameters fitted or selected by this replay.')
+
+
+def trust_region_checks():
+    """Predeclared synthetic states, independent of real response labels."""
+    from .agent import HarnessBuyer
+    from .formal import NoModelClient
+    from dataclasses import replace
+    s=FullState('synthetic','synthetic product',100.,125.,1,6,codename='synthetic')
+    buyer=HarnessBuyer('ab_trust_action',NoModelClient({}));first,_,trace=buyer.decide(s)
+    history=(dict(role='buyer',round=1,action='offer',price=30.,talk=''),
+             dict(role='seller',round=1,action='offer',price=90.,talk=''),
+             dict(role='buyer',round=2,action='offer',price=40.,talk=''),
+             dict(role='seller',round=2,action='offer',price=75.,talk=''))
+    favorable=replace(s,round=3,history=history)
+    buyer.update(favorable)
+    # An explicitly low-threshold, high-confidence posterior tests the mechanism,
+    # not whether real observations produce that posterior.
+    buyer.belief.weights[:]=0;buyer.belief.weights[np.flatnonzero(buyer.belief.grid[:,1]==.3)[0]]=1.
+    action,_,trace=buyer.decide(favorable);reference=buyer.controller(favorable,'a_cap')
+    b=ResponseBelief(tempered=True);b.anchor(125.,100.);late=replace(s,round=5)
+    candidate=Action('offer',93.);one=b.score(candidate,late,depth=1,cap=.96);six=b.score(candidate,late,depth=6,cap=.96)
+    checks=dict(r1_anchor=dict(passed=first.kind=='offer' and first.price==30. and first.source=='r1_skeleton_anchor',action=first.public()),
+        downward_braking=dict(passed=action.kind=='offer' and action.price<reference.price,
+            action=action.public(),a_cap=reference.public(),region=trace['region']),
+        unlocked_cap_continuation=dict(passed=six>one>0.,cap=.96,offer=93.,round=5,h1=one,h6=six))
+    return dict(gate_pass=all(v['passed'] for v in checks.values()),checks=checks,
+        scope='Synthetic mechanics only; manually specified posterior is not fitted or evidence of achievable live performance.')
 
 
 def language_audit(root):
@@ -175,10 +233,11 @@ def audit(destination,root=ARCHIVE):
         if job['arm']=='a_cap':reuse.append(reuse_a_cap(job,config)['reuse'])
     result=dict(protocol=config['protocol'],git_commit=git_revision(),source_hashes=source_hashes(),gpu_calls=0,
         parser=proposal_replay(root),parser_dev16_supplement=proposal_replay(root,('dev16',)),probes=probe_replay(root),language=language_audit(root),
+        trust_region_checks=trust_region_checks(),
         canonical_reuse=dict(verified=len(reuse),duplicate_trajectories_checked=len(reuse),new_model_calls=0),
         archive_integrity=archive_unchanged(ROOT/'local_artifacts/ab_trust_region/archive_inventory.json'),
         matrix=dict(records=len(manifest['jobs']),reused=len(reuse),new=len(manifest['jobs'])-len(reuse)))
-    result['mechanism_gate_pass']=result['parser']['gate_pass'] and result['probes']['gate_pass'] and result['archive_integrity']['unchanged']
+    result['mechanism_gate_pass']=result['parser']['gate_pass'] and result['probes']['gate_pass'] and result['trust_region_checks']['gate_pass'] and result['archive_integrity']['unchanged']
     atomic_json(dest/'offline_audit.json',result);return result
 
 

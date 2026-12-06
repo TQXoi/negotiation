@@ -83,9 +83,9 @@
       "arms": [
         "a_cap",
         "b_online_v3",
+        "ab_trust_action",
         "ab_trust_num",
         "direct_guarded",
-        "b_belief_prop_v2",
         "ab_slm_read",
         "ab_slm_read_prop",
         "ab_slm_full"
@@ -98,9 +98,9 @@
       "arms": [
         "a_cap",
         "b_online_v3",
+        "ab_trust_action",
         "ab_trust_num",
         "direct_guarded",
-        "b_belief_prop_v2",
         "ab_slm_read",
         "ab_slm_read_prop",
         "ab_slm_full"
@@ -111,5 +111,6 @@
   "train_pool": "Simple_Env/research_splits/amazonhistoryprice_train802_first128complement_budget0.8.jsonl",
   "narrator_mode": "minimal",
   "counter_option": true,
-  "archive": "runs/slm_harness/dev78_20261205"
+  "archive": "runs/slm_harness/dev78_20261205",
+  "mechanism_revision": "review_20261206_stance_bidirectional_v2"
 }

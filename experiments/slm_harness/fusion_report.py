@@ -59,11 +59,12 @@ def summarize(out):
         for r in combined:
             j=r['job'];maps[j['arm'],j['model']][j['item'],j['persona'],j['rollout']]=r['episode']['reward']
         pairs=[(('b_online_v3','deterministic_buyer'),('b_repaired_h6','deterministic_buyer'),'historical bundled repairs'),
-               (('ab_trust_num','deterministic_buyer'),('a_cap','deterministic_buyer'),'verified historical A-cap'),
-               (('ab_trust_num','deterministic_buyer'),('b_online_v3','deterministic_buyer'),'current paired')]
+               (('ab_trust_action','deterministic_buyer'),('a_cap','deterministic_buyer'),'action-only AB vs verified historical A-cap'),
+               (('ab_trust_action','deterministic_buyer'),('b_online_v3','deterministic_buyer'),'bundled architecture contrast; B also uses regex'),
+               (('ab_trust_num','deterministic_buyer'),('ab_trust_action','deterministic_buyer'),'regex price and stance increment')]
         for model in ('buyer','buyer30'):
             pairs += [((a,model),(b,'deterministic_buyer' if b in DETERMINISTIC_ARMS else model),label) for a,b,label in [
-                ('direct_guarded','direct','historical Direct'),('b_belief_prop_v2','b_online_v3','current proposal increment'),
+                ('direct_guarded','direct','historical Direct'),
                 ('ab_slm_read','ab_trust_num','SLM reader replaces regex'),('ab_slm_read_prop','ab_slm_read','proposal increment'),
                 ('ab_slm_full','ab_slm_read_prop','generator increment')]]
         for left,right,label in pairs:
@@ -71,7 +72,7 @@ def summarize(out):
             intervals.append(dict(split=split,left='/'.join(left),right='/'.join(right),comparison=label,
                 **paired_interval(maps[left],maps[right],seed=20261206,draws=10000)))
     return dict(tables=tables,paired_intervals=intervals,diagnostics=diagnostics,historical_reference_commit=BASELINE,
-        note='Dev62 主比较；Dev78 合并仅作探索。确定性臂只计一次。历史 Direct/B 对照不是本轮重跑；B-v3 同时改变余量、阻尼和正则读取，不能归因为某一个组件。全部 CI 按商品聚类、10,000 次、未做多重比较校正。未完成矩阵不输出配对结论。')
+        note='Dev62 主比较；Dev78 合并仅作探索。确定性臂只计一次。历史 Direct/B 对照不是本轮重跑；B-v3 包含多项修复，不能单独归因。AB-action vs B-v3 同时改变规划与有无 regex，不是单因素融合消融；AB-num vs AB-action 才隔离 regex 价格+立场。全部 CI 按商品聚类、10,000 次、未做多重比较校正。未完成矩阵不输出配对结论。')
 
 
 def write(out,destination,pdf=False):

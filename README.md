@@ -13,7 +13,7 @@ Belief–Planner–Generator 谈判研究：各环境实现、baseline、当前 
 
 `Simple_Env/`、`AgenticPay_Env/`、`CaSiNo_Env/`、`NegotiationArena/`、`ANL_Env/` 保持原 import 路径；共用组件在 `framework/`，当前实验入口在 `tools/`，离线测试在 `tests/`。历史冗余源码已归档到 Git 标签 `archive/dev16-rlvr-20261204` 并从工作区移除；运行结果、数据与权重保留原路径。
 
-当前 SLM Harness 主线在 `experiments/slm_harness/`，分支 `feat/ab-trust-region`。旧 Dev78 十一臂已完成；新 AB-TrustRegion 八臂尚未开始整局实验，离线机制门禁未通过。先读 [新设计与审核计划](docs/slm_harness/ab_trust_region/PLAN_CN.md)，旧阶段说明保留在 [代码与审核指南](docs/slm_harness/REVIEW_CN.md)。
+当前 SLM Harness 主线在 `experiments/slm_harness/`，分支 `feat/ab-trust-region`。旧 Dev78 十一臂已完成；12月6日审阅后的新 AB-TrustRegion 八臂已通过离线复验，尚未开始整局实验，等待审阅放行。先读 [新设计与审核计划](docs/slm_harness/ab_trust_region/PLAN_CN.md) 和 [新版离线报告](docs/reports/2026-12-06_ab_trust_region_dev78/REPORT_CN.md)。根 `report.pdf` 保留 `8890c7f` 的背景交接快照，具体新实现以本次修订为准。
 
 本地主 Git 根目录为 `/work5/qixint/negotiation_final`；`active_code/` 是旧生成的发布副本，当前审查应针对外层主仓库。远端配置本身不保证 GitHub 已包含最新研究分支。Git 不包含模型权重、账号、全部数据或原始调用日志；固定上游源码/依赖和缺失实验数据的范围详见指南。
 

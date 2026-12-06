@@ -23,6 +23,9 @@ def sha(path):
 def main():
     analysis = json.loads(ANALYSIS.read_text())
     audit = json.loads(AUDIT.read_text())
+    assert audit['git_commit']=='8890c7f0cc81107bf4c0654c9c7a657c0cfe9b38', (
+        'This collector belongs to the 8890c7f handoff snapshot. The current audit has moved on; '
+        'do not relabel new results as historical evidence. Rebuild the old PDF from its committed evidence.json.')
     source_drift = [name for name, digest in audit['source_hashes'].items()
                     if not (ROOT/name).exists() or sha(ROOT/name) != digest]
     assert not source_drift, source_drift

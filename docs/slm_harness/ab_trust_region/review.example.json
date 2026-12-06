@@ -3,5 +3,5 @@
   "approved_stages": [],
   "offline_evidence": "runs/slm_harness/ab_fusion_20261206/offline/offline_audit.json",
   "dev16_evidence": "runs/slm_harness/ab_fusion_20261206",
-  "note": "Template only, not authorization. Current calibration gate has failed."
+  "note": "Template only, not authorization. Inspect the latest exact-commit offline evidence. Dev16 and Dev62 require separate operator review; no stage is approved here."
 }
