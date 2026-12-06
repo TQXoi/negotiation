@@ -8,6 +8,11 @@ ROLES={'verbal_counter_ask','floor_claim','buyer_offer_echo','reference_price','
 STANCES={'conceding','firm','hostile'}
 
 
+def price_tokens(text):
+    # A percentage is a number in Talk, but not a dollar-denominated counter-ask.
+    return [m for m in NUMBER.finditer(text) if not re.match(r'\s*(?:%|percent\b)',text[m.end():],re.I)]
+
+
 def should_read(talk):
     return bool(NUMBER.search(talk) or re.search(r'\b(?:firm|final|lowest|ridiculous|insult|take|cannot|can.t|won.t|refuse)\b',talk,re.I))
 
@@ -23,8 +28,9 @@ def validate_reading(data,talk,previous,reference):
     if type(price) not in (int,float) or not math.isfinite(price) or price<=0:
         return dict(result,error='invalid_price')
     # Exact numeral token must occur inside the exact cited public substring.
-    tokens=[m.group() for m in NUMBER.finditer(quote)]
-    if not any(float(t.replace(',',''))==price for t in tokens):return dict(result,error='unverified_price')
+    tokens=[m.group() for m in price_tokens(quote)]
+    public_numbers=[float(m.group().replace(',','')) for m in price_tokens(talk)]
+    if price not in public_numbers or not any(float(t.replace(',',''))==price for t in tokens):return dict(result,error='unverified_price')
     result['mentioned_price']=price
     if previous is not None and abs(price-previous)<.005:
         result['price_role']='buyer_offer_echo';return result
@@ -38,7 +44,7 @@ def validate_reading(data,talk,previous,reference):
 
 def regex_read(talk,previous,reference):
     candidates=[]
-    for match in NUMBER.finditer(talk):
+    for match in price_tokens(talk):
         price=float(match.group().replace(',',''));start=max(0,match.start()-100)
         # Clause-local cues prevent "your offer $30, I can do $70" mixing roles.
         prefix=re.split(r'[.!?;,]|\bbut\b',talk[start:match.start()],flags=re.I)[-1].lower()

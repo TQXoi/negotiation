@@ -1,3 +1,5 @@
+> 当前待审阅版本：`feat/ab-trust-region`。新的八方案、13 个模型/数值槽位及代码阅读指南见 [AB-TrustRegion 计划](../../docs/slm_harness/ab_trust_region/PLAN_CN.md)，离线结果见 [审阅报告](../../docs/reports/2026-12-06_ab_trust_region_dev78/REPORT_CN.md)。旧 Dev78 十一方案冻结在 `archive/dev78-20261206`；下文历史阶段说明不构成新实验授权。新入口 `python -m experiments.slm_harness.pipeline --stage offline`，新配置 `configs/ab_fusion.json`。当前接受率门禁未通过，尚未启动新对局。
+
 # SLM Harness：P0 与 Dev62/78 代码入口
 
 当前状态：**用户已授权加入 B-belief-proposal 并完整测试十一种方案。实时进度见新跑场 pipeline_status.json；最后再根据轨迹选择架构。**

@@ -58,6 +58,9 @@ def test_append_preserves_all_anchors_without_clipping_invalid_proposals():
     assert len(bank)==8 and bank[:6]==base and info['structural_offers_retained']==6
     bank,info=append_proposals(s,base,[0,100000],lo,hi)
     assert bank==base and info['invalid_proposals']==2
+    # Pure B with no extra evidence must retain full uniform six-point coverage.
+    bank,_=HarnessBuyer('b_online_v3',NoModelClient({})).bank(s)
+    assert sorted(a.price for a in bank)==[30,41.8,53.6,65.4,77.2,89]
 
 
 def test_readiness_uses_prediction_before_observation_and_episode_reset():
@@ -92,6 +95,9 @@ def test_verbal_is_soft_evidence_not_legal_ask_and_ignores_echo():
     data=dict(mentioned_price=80,price_role='verbal_counter_ask',quote='I can do $70',stance='firm')
     assert not validate_reading(data,talk,30,125)['usable']
     data.update(mentioned_price=70,quote='fabricated $70');assert not validate_reading(data,talk,30,125)['usable']
+    assert not regex_read('I can do 70% of the list price.',30,125)['usable']
+    data.update(mentioned_price=70,quote='70')
+    assert not validate_reading(data,'I can do 70% of the list price.',30,125)['usable']
 
 
 def test_trust_confidence_unlock_and_regularizer_not_exact_start_guarantee():

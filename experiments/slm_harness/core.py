@@ -200,10 +200,20 @@ def feasible_bounds(s,cap=.94,lower=None,min_step=.01):
 def anchored_candidates(s,anchors,lo,hi,hold=False,accept_limit=None,k=6):
     offers=[]
     if lo<=hi:
-        for x,source in anchors+[(float(x),'coverage_fill') for x in np.linspace(lo,hi,2*k)]:
+        for x,source in anchors:
             a=Action('offer',round(min(hi,max(lo,x)),2),'cap_hold' if hold else source)
             if a.valid(s) and a.key() not in {v.key() for v in offers}:offers.append(a)
             if len(offers)==k:break
+        # Fill uncovered grid points by distance, not left-to-right over a dense
+        # grid (which would silently concentrate all spare slots at low prices).
+        grid=sorted(set(round(float(x),2) for x in np.linspace(lo,hi,k)))
+        while len(offers)<k:
+            unused=[x for x in grid if ('offer',x) not in {a.key() for a in offers}]
+            if not unused:break
+            price=max(unused,key=lambda x:(min(abs(x-a.price) for a in offers) if offers else 0,-x))
+            candidate=Action('offer',price,'cap_hold' if hold else 'coverage_fill')
+            if not candidate.valid(s):break
+            offers.append(candidate)
     limit=s.budget if accept_limit is None else accept_limit
     if s.ask is not None and 0<s.ask<=min(limit,s.budget):offers.append(Action('accept',s.ask,'standing_ask'))
     if not offers:
