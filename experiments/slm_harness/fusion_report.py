@@ -77,6 +77,10 @@ def summarize(out):
 
 def write(out,destination,pdf=False):
     from .report import export_pdf
+    manifest=Path(out)/'dev62/manifest.json'
+    if manifest.exists() and json.loads(manifest.read_text()).get('protocol')=='slm_ab_unified_v1':
+        from .unified_report import write as write_unified
+        return write_unified(out,destination,pdf)
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt

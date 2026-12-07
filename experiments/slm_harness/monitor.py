@@ -113,10 +113,11 @@ def snapshot(out):
 def snapshot_campaign(out):
     """Combine stage snapshots for the existing dashboard, preserving their denominators."""
     from .campaign import protect_archive
-    from .agent import DETERMINISTIC_ARMS
+    from .agent import protocol_arms
     protect_archive(out)
     out=Path(out);status=json.loads((out/'pipeline_status.json').read_text())
     manifest=json.loads((out/'pipeline_manifest.json').read_text());config=manifest['config']
+    _,deterministic=protocol_arms(config.get('protocol'))
     summaries=[];paired=[];requests=defaultdict(int);reports=[];gpus=[];services={}
     for name,spec in config['stages'].items():
         if (out/name/'manifest.json').exists():
@@ -125,10 +126,10 @@ def snapshot_campaign(out):
             for key,value in data['requests'].items():requests[key]+=value
             if name==status['stage']:status['active_jobs']=data['status'].get('active_jobs',[])
         else:
-            for model in (('buyer','buyer30','deterministic_buyer') if config.get('protocol')=='slm_ab_fusion_v1' else ('buyer','buyer30')):
+            for model in (('buyer','buyer30','deterministic_buyer') if config.get('protocol') in ('slm_ab_fusion_v1','slm_ab_unified_v1') else ('buyer','buyer30')):
                 for persona in config['personas']:
                     for arm in spec['arms']:
-                        if config.get('protocol')=='slm_ab_fusion_v1' and (model=='deterministic_buyer')!=(arm in DETERMINISTIC_ARMS):continue
+                        if config.get('protocol') in ('slm_ab_fusion_v1','slm_ab_unified_v1') and (model=='deterministic_buyer')!=(arm in deterministic):continue
                         for mode in ('natural_t10','firm_t03','minimal') if name=='narrator' else (None,):
                             summaries.append(dict(stage=name,model=model,persona=persona,
                                 arm=arm+('@'+mode if mode else ''),expected=spec['items']*spec['rollouts'],**metrics([])))

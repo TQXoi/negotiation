@@ -5,7 +5,7 @@ Archived methods live in Git tag archive/dev16-rlvr-20261204, not duplicate file
 from dataclasses import asdict, dataclass, replace
 import math
 from .core import (Action,ResponseBelief,json_object,merge_proposals,structured_candidates,
-                   ABTrustRegionPlanner,feasible_bounds,anchored_candidates,append_proposals,parse_proposals)
+                   ABTrustRegionPlanner,UtilityTrustRegionPlanner,feasible_bounds,anchored_candidates,append_proposals,parse_proposals)
 from .verbal import read as read_verbal
 
 
@@ -59,6 +59,22 @@ FUSION_ARMS={
 }
 DETERMINISTIC_ARMS={'a_cap','b_online_v3','ab_trust_action','ab_trust_num'}
 
+UNIFIED_BASE=replace(BASE,policy='utility_trust',fusion=True,reader='none',counter_option=True)
+UNIFIED_ARMS={
+    'direct_guarded':replace(BASE,policy='direct_guarded'),
+    'ab_unified_action':UNIFIED_BASE,
+    'ab_unified_regex':replace(UNIFIED_BASE,reader='regex'),
+    'ab_unified_read':replace(UNIFIED_BASE,reader='slm_v2'),
+    'ab_unified_read_gen':replace(UNIFIED_BASE,reader='slm_v2'),
+}
+UNIFIED_DETERMINISTIC_ARMS={'ab_unified_action','ab_unified_regex'}
+
+
+def protocol_arms(protocol):
+    if protocol=='slm_ab_unified_v1':return UNIFIED_ARMS,UNIFIED_DETERMINISTIC_ARMS
+    if protocol=='slm_ab_fusion_v1':return FUSION_ARMS,DETERMINISTIC_ARMS
+    return {**ARMS,**P0_ARMS},set()
+
 
 def minimal_talk(a):
     if a.kind=='offer':return f'I can offer ${a.price:.2f}.'
@@ -68,7 +84,7 @@ def minimal_talk(a):
 
 class HarnessBuyer:
     def __init__(self,name,client,arm=None):
-        self.variant=self.name=name;self.arm=arm or {**ARMS,**P0_ARMS,**FUSION_ARMS}[name];self.client=client
+        self.variant=self.name=name;self.arm=arm or {**ARMS,**P0_ARMS,**FUSION_ARMS,**UNIFIED_ARMS}[name];self.client=client
         self.reset()
 
     def reset(self):
@@ -114,7 +130,8 @@ class HarnessBuyer:
         return bank,trace
 
     def fusion_bank(self,s):
-        if self.arm.policy=='trust':base,self.region=ABTrustRegionPlanner().bank(s,self.belief)
+        if self.arm.policy=='utility_trust':base,self.region=UtilityTrustRegionPlanner().bank(s,self.belief)
+        elif self.arm.policy=='trust':base,self.region=ABTrustRegionPlanner().bank(s,self.belief)
         else:
             lo,hi,hold=feasible_bounds(s)
             anchors=[(lo,'coverage_low'),(hi,'coverage_high')]
@@ -139,12 +156,15 @@ class HarnessBuyer:
         return bank,trace
 
     def table(self,s,bank):
-        cap=(self.region or {}).get('cap_fraction',.92) if self.arm.policy=='trust' else .94 if self.name=='b_online_v3' else .92
+        cap=(self.region or {}).get('cap_fraction',.96 if self.arm.policy=='utility_trust' else .92) if self.arm.policy in ('trust','utility_trust') else .94 if self.name=='b_online_v3' else .92
         table=[dict(id=i,**a.public(),**self.belief.predict(a,s),
                      ev=self.belief.score(a,s,self.arm.depth,self.arm.counter_option,cap=cap)) for i,a in enumerate(bank)]
         if self.arm.policy=='trust':
             for row,action in zip(table,bank):
                 row['objective'],row['regularization_penalty']=ABTrustRegionPlanner().objective(row['ev'],action,s,self.region)
+        if self.arm.policy=='utility_trust':
+            for row,action in zip(table,bank):
+                row['objective'],row['regularization_penalty']=UtilityTrustRegionPlanner().objective(row['ev'],action,s,self.region)
         return table
 
     def choose(self,s,table):
@@ -197,7 +217,7 @@ class HarnessBuyer:
     def decide(self,s):
         trace=dict(arm=self.name,factors=asdict(self.arm));policy=self.arm.policy
         if policy in ('og','a_base','a_cap','a_feedback'):action=self.controller(s)
-        elif policy in ('search','residual','trust'):
+        elif policy in ('search','residual','trust','utility_trust'):
             trace.update(self.update(s));bank,extra=self.bank(s);trace.update(extra)
             baseline=self.controller(s,'a_cap') if policy=='residual' else None
             if baseline is not None and baseline.key() not in {x.key() for x in bank}:bank.append(baseline)
@@ -211,7 +231,7 @@ class HarnessBuyer:
                 if not override:chosen=base_id
             action=bank[chosen];trace.update(candidates=table,chosen_id=chosen,prediction=table[chosen],
                                             offer_candidate_count=sum(a.kind=='offer' for a in bank))
-            if policy=='trust':
+            if policy in ('trust','utility_trust'):
                 reference=self.controller(s,'a_cap')
                 trace['a_cap_same_state']=reference.public()
                 trace['material_adjustment']=action.kind!=reference.kind or (

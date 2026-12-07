@@ -114,7 +114,7 @@ def write(out,destination,pdf=False):
     protect_archive(destination)
     for stage in ('dev16','dev62'):
         manifest=Path(out)/stage/'manifest.json'
-        if manifest.exists() and json.loads(manifest.read_text()).get('protocol')=='slm_ab_fusion_v1':
+        if manifest.exists() and json.loads(manifest.read_text()).get('protocol') in ('slm_ab_fusion_v1','slm_ab_unified_v1'):
             from .fusion_report import write as write_fusion
             return write_fusion(out,destination,pdf)
     result=summarize(out);dest=Path(destination);dest.mkdir(parents=True,exist_ok=True);atomic_json(dest/'results.json',result)

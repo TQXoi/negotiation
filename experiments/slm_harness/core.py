@@ -297,6 +297,52 @@ class ABTrustRegionPlanner:
         return ev-penalty,penalty
 
 
+def self_utility(action,s,batna=0.):
+    """Own utility only; seller cost is deliberately unavailable here."""
+    if action.kind=='walk':return batna
+    if action.kind in ('offer','accept'):
+        return max(0.,(s.budget-action.price)/s.budget)
+    raise ValueError('Unsupported utility action')
+
+
+class UtilityTrustRegionPlanner:
+    """Uncertainty-weighted utility regularization, with protocol safety bounds.
+
+    This is not a KL trust region: uncertainty is normalized posterior entropy.
+    The anchor and candidate adapter below remain the specified price adapter;
+    a future multi-issue adapter must supply its own utility and candidates.
+    """
+    regularization=1.0
+
+    @staticmethod
+    def u_anchor(s):return .70-.62*s.progress
+
+    def bank(self,s,belief):
+        anchor=self.u_anchor(s);uncertainty=belief.uncertainty()
+        price=round((1-anchor)*s.budget,2)
+        region=dict(u_anchor=anchor,uncertainty=uncertainty,cap_fraction=.96)
+        if belief.observations==0 and s.ask is None:
+            # Nearest representable legal cent for sub-cent rounding edges.
+            price=min(math.floor(s.budget*100+1e-9)/100,max(.01,price))
+            action=Action('offer',price,'r1_utility_anchor')
+            if not action.valid(s):raise ValueError('Budget has no legal positive cent offer')
+            return [action],dict(region,lo_dollar=price,hi_dollar=price,cap_hold=False)
+        lo,hi,hold=feasible_bounds(s,cap=.96)
+        anchors=[((1-anchor)*s.budget,'utility_anchor'),
+                 (belief.quantile(.35)*s.budget,'belief_q35'),
+                 (belief.quantile(.55)*s.budget,'belief_q55')]
+        if belief.last_verbal_ask is not None:anchors.append((belief.last_verbal_ask-.01,'verbal_probe'))
+        anchors.extend([(lo,'coverage_low'),(hi,'coverage_high')])
+        bank=anchored_candidates(s,anchors,lo,hi,hold,
+            accept_limit=(.98 if s.round==s.horizon else .96)*s.budget,k=6)
+        return bank,dict(region,lo_dollar=lo,hi_dollar=hi,cap_hold=hold)
+
+    def objective(self,ev,action,s,region):
+        penalty=(self.regularization*region['uncertainty']*
+                 (self_utility(action,s)-region['u_anchor'])**2) if action.kind=='offer' else 0.
+        return ev-penalty,penalty
+
+
 class ResponseBelief:
     """Within-episode public response model. All constants are declared, unfitted assumptions.
 

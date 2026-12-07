@@ -517,7 +517,8 @@ def test_parser_v3_narrator_comma_description_and_money_boundaries():
 def test_parser_v3_archives_and_matrix_are_preserved(tmp_path):
     for path in ('runs/slm_harness/ab_fusion_20261206','runs/slm_harness/ab_fusion_20261206/offline'):
         with pytest.raises(ValueError,match='read-only'):protect_archive(path)
-    protect_archive('runs/slm_harness/ab_fusion_v2_20261206')
+    with pytest.raises(ValueError,match='read-only'):
+        protect_archive('runs/slm_harness/ab_fusion_v2_20261206')
     config=json.loads(Path('experiments/slm_harness/configs/ab_fusion.json').read_text())
     assert config['mechanism_revision']=='review_20261206_parser_v3'
     manifest,_=plan(config)

@@ -93,9 +93,9 @@ def regex_read(talk,previous,reference):
 
 def read(talk,previous,reference,mode,client=None):
     if mode=='regex':return regex_read(talk,previous,reference)
-    if mode!='slm' or not should_read(talk):return dict(usable=False,price_role='none',skipped=True)
+    if mode not in ('slm','slm_v2') or not should_read(talk):return dict(usable=False,price_role='none',skipped=True)
     try:
-        raw=client.ask('verbal_read',dict(talk=talk,previous_buyer_offer=previous,reference_price=reference),temperature=0.,max_tokens=4000)
+        raw=client.ask('verbal_read_v2' if mode=='slm_v2' else 'verbal_read',dict(talk=talk,previous_buyer_offer=previous,reference_price=reference),temperature=0.,max_tokens=4000)
         return validate_reading(json_object(raw),talk,previous,reference)
     except (ValueError,TypeError,KeyError) as exc:
         return dict(usable=False,price_role='none',error=str(exc))

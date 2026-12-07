@@ -13,7 +13,7 @@ import subprocess
 import time
 from .data import ROOT,atomic_json,immutable_json,source_hashes,split_plan
 from .formal import NARRATOR_MODES,execute
-from .agent import ARMS,P0_ARMS,FUSION_ARMS,DETERMINISTIC_ARMS
+from .agent import ARMS,P0_ARMS,FUSION_ARMS,DETERMINISTIC_ARMS,protocol_arms
 from .runner import run_lock,verify_servers
 from .transport import Ledger,Limits,digest
 
@@ -69,8 +69,11 @@ def git_revision(require_clean=False):
 
 
 def plan(config,stage=None):
-    if config.get('protocol') not in ('slm_dev78_v1','slm_ab_fusion_v1'):raise ValueError('Unknown formal protocol')
-    fusion=config['protocol']=='slm_ab_fusion_v1'
+    if config.get('protocol') not in ('slm_dev78_v1','slm_ab_fusion_v1','slm_ab_unified_v1'):raise ValueError('Unknown formal protocol')
+    fusion=config['protocol'] in ('slm_ab_fusion_v1','slm_ab_unified_v1')
+    arms,deterministic=protocol_arms(config['protocol'])
+    if config['protocol']=='slm_ab_unified_v1' and (set(config['stages'])!={'dev62'} or stage not in (None,'dev62')):
+        raise ValueError('Unified stage A permits only Dev62')
     names=[stage] if stage else list(config['stages']);all_jobs=[];rows={};splits={}
     revision=git_revision()
     for name in names:
@@ -80,16 +83,16 @@ def plan(config,stage=None):
             rows[str(row['item_id'])]=row
             for persona in config['personas']:
                 for arm in spec['arms']:
-                    if arm not in (FUSION_ARMS if fusion else set(ARMS)|set(P0_ARMS)):raise ValueError('Unknown arm '+arm)
-                    models=('deterministic_buyer',) if fusion and arm in DETERMINISTIC_ARMS else ('buyer','buyer30')
+                    if arm not in arms:raise ValueError('Unknown arm '+arm)
+                    models=('deterministic_buyer',) if fusion and arm in deterministic else ('buyer','buyer30')
                     for model in models:
                         for rollout in range(spec['rollouts']):
-                            modes=['natural_v2' if arm=='ab_slm_full' else 'minimal'] if fusion else (NARRATOR_MODES if name=='narrator' else [config.get('narrator_mode')])
+                            modes=['natural_v3' if arm=='ab_unified_read_gen' else 'natural_v2' if arm=='ab_slm_full' else 'minimal'] if fusion else (NARRATOR_MODES if name=='narrator' else [config.get('narrator_mode')])
                             for mode in modes:
                                 j=dict(stage=name,item=str(row['item_id']),persona=persona,rollout=rollout,arm=arm,model=model,narrator_mode=mode)
                                 j['job_id']=digest(j)[:20];all_jobs.append(j)
     # Complete Direct then OG before the harness arms within each rollout.
-    order={name:i for i,name in enumerate(FUSION_ARMS if fusion else [*ARMS,*P0_ARMS])}
+    order={name:i for i,name in enumerate(arms if fusion else [*ARMS,*P0_ARMS])}
     all_jobs.sort(key=lambda j:(j['rollout'],j['stage'],order[j['arm']],j['item'],j['persona'],str(j['narrator_mode']),j['model']))
     namespace=digest(dict(git_commit=revision,protocol=config['protocol'],configuration=config))
     return dict(schema=2,protocol=config['protocol'],git_commit=revision,cache_namespace=namespace,
@@ -123,6 +126,11 @@ def apply_review(config,path,stage):
     decision=json.loads(Path(path).read_text())
     if decision.get('git_commit')!=git_revision(require_clean=True):raise ValueError('Review must name the exact clean Git commit')
     if stage not in decision.get('approved_stages',[]):raise ValueError('This stage has not been approved')
+    if config.get('protocol')=='slm_ab_unified_v1':
+        from .unified_audit import validate_offline_gate
+        validate_offline_gate(decision.get('offline_evidence'),decision['git_commit'],config)
+        if stage!='dev62':raise ValueError('Unified stage A permits only Dev62')
+        return config
     if config.get('protocol')=='slm_ab_fusion_v1':
         from .fusion_audit import validate_offline_gate
         validate_offline_gate(decision.get('offline_evidence'),decision['git_commit'])
@@ -144,7 +152,7 @@ def apply_review(config,path,stage):
 
 def protect_archive(out):
     target=Path(out).resolve()
-    for name in ('rlvr_20261204','dev78_20261205','ab_fusion_20261206'):
+    for name in ('rlvr_20261204','dev78_20261205','ab_fusion_20261206','ab_fusion_v2_20261206'):
         old=(ROOT/'runs/slm_harness'/name).resolve()
         if target==old or old in target.parents:raise ValueError('Historical archive is read-only')
 

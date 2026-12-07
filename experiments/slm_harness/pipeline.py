@@ -114,12 +114,18 @@ def validate_dev16_gate(path,revision):
     return result
 
 
-def offline(out):
+def offline(out,config_path=None):
     from .fusion_audit import audit
     protect_archive(out);out=Path(out);folder=out/'offline';folder.mkdir(parents=True,exist_ok=True)
     tests=subprocess.run([sys.executable,'-m','pytest','experiments/slm_harness/tests','-q'],capture_output=True,text=True)
     (folder/'pytest.txt').write_text(tests.stdout+'\n'+tests.stderr)
-    result=audit(folder)
+    config=json.loads(Path(config_path).read_text()) if config_path else {}
+    if config.get('protocol')=='slm_ab_unified_v1':
+        from .unified_audit import audit as unified_audit
+        from unittest.mock import patch
+        with patch('experiments.slm_harness.formal.FullClient.post',side_effect=RuntimeError('Offline audit prohibits model transport')):
+            result=unified_audit(folder,config)
+    else:result=audit(folder)
     passed=re.search(r'(\d+) passed',tests.stdout)
     result['tests']=dict(passed=tests.returncode==0,returncode=tests.returncode,
         passed_count=int(passed[1]) if passed else 0,log=str(folder/'pytest.txt'))
@@ -134,7 +140,7 @@ def execute(config_path,out,gpus,dashboard_port,review,selected_stage='dev16'):
     from .report import write as write_report
     out=Path(out).resolve();protect_archive(out);revision=git_revision(require_clean=True)
     config_path=Path(config_path).resolve();config=json.loads(config_path.read_text())
-    if config.get('protocol')!='slm_ab_fusion_v1':raise ValueError('Use archived Git tag to reproduce old pipeline')
+    if config.get('protocol') not in ('slm_ab_fusion_v1','slm_ab_unified_v1'):raise ValueError('Use archived Git tag to reproduce old pipeline')
     if not review:raise ValueError('A human-reviewed decision file is required; no experiments authorized by code generation')
     review=Path(review).resolve();decision=json.loads(review.read_text())
     apply_review(config,review,selected_stage)  # Check ALL gates before allocating any GPU.
@@ -150,8 +156,11 @@ def execute(config_path,out,gpus,dashboard_port,review,selected_stage='dev16'):
         if (out/'STOP').exists():raise RuntimeError('User STOP requested')
         if git_revision(require_clean=True)!=revision:raise RuntimeError('Source changed during evaluation')
     with run_lock(out):
+        from .campaign import plan
+        planned,_=plan(config)
+        total=len(planned['jobs']);reused=sum(j['arm']=='a_cap' for j in planned['jobs'])
         immutable_json(out/'pipeline_manifest.json',dict(git_commit=revision,config=config,gpus=gpus,
-            new_episodes=5148,total_records=5616))
+            new_episodes=total-reused,total_records=total))
         # Copy the supplied stage authorization; never synthesize a next-stage review.
         immutable_json(out/(selected_stage+'_review_snapshot.json'),decision)
         status('starting_services',selected_stage)
@@ -169,7 +178,7 @@ def execute(config_path,out,gpus,dashboard_port,review,selected_stage='dev16'):
             # Stop after Dev16 even if an old review lists both stages. The new
             # protocol requires a separate operator review of all twelve slots.
             for stage in stages:
-                if stage=='dev62':
+                if stage=='dev62' and config['protocol']=='slm_ab_fusion_v1':
                     check();health=validate_dev16_gate(out,revision);atomic_json(out/'dev16_health.json',health)
                 for rollout in (1,2):
                     check();status('running',stage,rollouts=rollout)
@@ -177,7 +186,12 @@ def execute(config_path,out,gpus,dashboard_port,review,selected_stage='dev16'):
                     st=json.loads((out/stage/'campaign_status.json').read_text())
                     if st['state']!='complete':raise RuntimeError(f'{stage} stopped: {st.get("reason")}')
                     write_report(out,out/'report',pdf=False)
-                stage_records(out,stage,revision)
+                completed=stage_records(out,stage,revision)
+                if config['protocol']=='slm_ab_unified_v1':
+                    from .unified_audit import live_health
+                    health=live_health(completed)
+                    atomic_json(out/'dev62_health.json',health)
+                    if not health['gate_pass']:raise RuntimeError('Unified engineering health failed')
                 if stage=='dev16':atomic_json(out/'dev16_health.json',fusion_health(stage_records(out,stage,revision)))
             # Keep publication dependencies out of all pinned inference runtimes.
             pdfenv=dict(os.environ,PYTHONPATH='/tmp/bpg_pdf_deps_20261203:'+str(Path.cwd()))
@@ -205,7 +219,10 @@ def main():
     p.add_argument('--review');p.add_argument('--dashboard-port',type=int,default=18747);p.add_argument('--execute',action='store_true');a=p.parse_args()
     protect_archive(a.out)
     if a.stage=='offline':
-        result=offline(a.out);print(json.dumps(dict(gpu_calls=0,gate_pass=result['gate_pass'],matrix=result['matrix']),indent=2));return
+        result=offline(a.out,a.config)
+        print(json.dumps(dict(gpu_calls=0,gate_pass=result['gate_pass'],matrix=result['matrix']),indent=2))
+        if result.get('protocol')=='slm_ab_unified_v1' and not result['gate_pass']:raise SystemExit(1)
+        return
     if not a.execute:
         from .campaign import plan
         m,_=plan(json.loads(Path(a.config).read_text()),a.stage)

@@ -32,7 +32,7 @@ def split_plan(config,stage):
     if len(tr)!=len(train) or len(te)!=len(legacy) or tr&te:raise ValueError('Duplicate/overlapping item ids')
     dev=[r for r in train if int(hashlib.md5(str(r['item_id']).encode()).hexdigest(),16)%config['dev_fold_mod']==config['dev_fold']]
     spec=config['stages'][stage];is_legacy=spec.get('pool')=='legacy'
-    if config.get('protocol') in ('slm_dev78_v1','slm_ab_fusion_v1') and is_legacy:raise ValueError('First-128 execution is prohibited in this campaign')
+    if config.get('protocol') in ('slm_dev78_v1','slm_ab_fusion_v1','slm_ab_unified_v1') and is_legacy:raise ValueError('First-128 execution is prohibited in this campaign')
     pool=legacy if is_legacy else stratified_order(dev,config['campaign_seed'])
     if spec['items']>len(pool):raise ValueError(f"Requested {spec['items']}, available {len(pool)}")
     offset=spec.get('offset',0)
