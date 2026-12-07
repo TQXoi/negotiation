@@ -334,7 +334,7 @@ class UtilityTrustRegionPlanner:
         if belief.last_verbal_ask is not None:anchors.append((belief.last_verbal_ask-.01,'verbal_probe'))
         anchors.extend([(lo,'coverage_low'),(hi,'coverage_high')])
         bank=anchored_candidates(s,anchors,lo,hi,hold,
-            accept_limit=(.98 if s.round==s.horizon else .96)*s.budget,k=6)
+            accept_limit=(.98 if s.round==s.horizon else .96)*s.budget,k=11)
         return bank,dict(region,lo_dollar=lo,hi_dollar=hi,cap_hold=hold)
 
     def objective(self,ev,action,s,region):

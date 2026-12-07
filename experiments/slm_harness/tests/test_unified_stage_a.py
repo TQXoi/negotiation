@@ -57,6 +57,21 @@ def test_synthetic_unified_mechanisms():
     assert all(k not in source for k in ('corridor_base','upper_braking','unlock_strength','confidence_threshold'))
 
 
+def test_utility_bank_wide_interval_has_eleven_unique_offers_near_anchor():
+    s=state(round=3,history=(dict(role='buyer',round=2,action='offer',price=30,talk=''),
+                           dict(role='seller',round=2,action='reject',price=None,talk='')))
+    belief=ResponseBelief();belief.observations=1
+    planner=UtilityTrustRegionPlanner();bank,region=planner.bank(s,belief)
+    prices=[a.price for a in bank if a.kind=='offer']
+    anchor=round((1-planner.u_anchor(s))*s.budget,2)
+    width=region['hi_dollar']-region['lo_dollar']
+    assert width>.5*s.budget
+    assert len(prices)==len(set(prices))==11
+    assert all(a.valid(s) for a in bank)
+    assert anchor in prices
+    assert min(abs(p-anchor) for p in prices if p!=anchor)<=width/10+.01
+
+
 @pytest.mark.parametrize('action,expected',[(Action('offer',30),.7),(Action('accept',80),.2),(Action('walk'),.15)])
 def test_utility_and_certain_action_penalty(action,expected):
     s=state();assert self_utility(action,s,batna=.15)==pytest.approx(expected)
